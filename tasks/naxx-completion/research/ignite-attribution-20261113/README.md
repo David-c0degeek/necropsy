@@ -55,6 +55,26 @@ The best model (`pi-inst`) splits each Ignite tick:
 - Thaddius, 1 row (Macherie, −2.7 against a bound of ±1.17): remainder or rounding.
 - Faerlina, 1 Frost row (三月灬初七丶): the model gives 0, but published needs its own logged Ignite (1,686).
 
+## Unexplained rows after D033 (2026-12-13)
+
+The freezer residuals (published minus ranked damage) of the 6 Mage rows still
+refused: Gothik 小兰 −1,181.9, 十月的微风 −678.9, 绵羊骑士 +519.1, 木浔与森 +5.1;
+Four Horsemen Bigherm +427.1; Thaddius Macherie −2.7. At Gothik only the boss and
+the living-side adds carry Ignite, and every tick has a `targetInstance`. These
+`simulate.py` variants were tried on the fitted and holdout rows; each matched
+fewer rows than `pi-inst` (78/85, 94/102) and none fixed a Gothik row:
+
+| Variant | Fitted | Holdout |
+|---|---|---|
+| `pi-inst-cum`: only crits before the tick | 35 | 62 |
+| `pi-inst-reset`: pool reset when the Ignite debuff drops | 19 | 58 |
+| `pi-inst-alive`: dead mages leave the pool | 75 | 91 |
+| `pi-inst-allmage`: any mage, not only Fire-spec | 63 | 88 |
+| `pi-inst-remmax`: remainder to the highest ID | 78 | — |
+| `pi-inst-droprem`: remainder dropped | 35 | — |
+
+`--by-encounter` prints the matches per boss.
+
 ## Limits
 
 - The model was fitted on the same 85 rows it is scored on. The 2026-12-13

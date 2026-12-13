@@ -17,6 +17,7 @@ ap.add_argument(
 )
 ap.add_argument("--rows", type=Path, default=HERE / "rows.json")
 ap.add_argument("--raw", default="tests/golden/raids/raw/naxx-*/*.zip")
+ap.add_argument("--by-encounter", action="store_true")
 args = ap.parse_args()
 rows = json.loads(args.rows.read_text(encoding="utf-8"))
 want = {(r["report"], r["fight"], r["player"]): r for r in rows if r["cat"] == "Fire" or r["ign"]}
@@ -30,6 +31,7 @@ for p in sorted(Path().glob(args.raw)):
             arch.setdefault((f["reportID"], f["fightID"]), p)
 variants = args.variants
 res = collections.Counter()
+per_enc = collections.defaultdict(collections.Counter)
 miss = collections.defaultdict(list)
 for (code, fid, player), r in want.items():
     p = arch.get((code, fid))
@@ -109,6 +111,7 @@ for (code, fid, player), r in want.items():
                 )
             continue
         if v.startswith("pi"):
+            pool_set = (mages if "allmage" in v else fire) & infight
             per = collections.defaultdict(set)
             key = (
                 (lambda e: (e.get("targetID"), e.get("targetInstance")))
@@ -118,16 +121,37 @@ for (code, fid, player), r in want.items():
             for e in evs:
                 if (
                     e.get("type") == "damage"
-                    and e.get("sourceID") in fire & infight
+                    and e.get("sourceID") in pool_set
                     and e.get("hitType") == 2
                     and school.get(e.get("abilityGameID")) == "4"
                     and e.get("abilityGameID") != IGN
                 ):
                     per[key(e)].add(e["sourceID"])
             cf = Fraction(0) if "frac" in v else 0
+            seq = collections.defaultdict(set)
+            dead = set()
             for e in evs:
+                if "alive" in v and e.get("type") == "death":
+                    dead.add(e.get("targetID"))
+                if ("cum" in v or "reset" in v) and (
+                    e.get("type") == "damage"
+                    and e.get("sourceID") in pool_set
+                    and e.get("hitType") == 2
+                    and school.get(e.get("abilityGameID")) == "4"
+                    and e.get("abilityGameID") != IGN
+                ):
+                    seq[key(e)].add(e["sourceID"])
+                if (
+                    "reset" in v
+                    and e.get("abilityGameID") == IGN
+                    and e.get("type") == "removedebuff"
+                ):
+                    seq[key(e)] = set()
                 if e.get("type") == "damage" and e.get("abilityGameID") == IGN:
-                    pl = per[key(e)] or {e["sourceID"]}
+                    src = seq if ("cum" in v or "reset" in v) else per
+                    pl = src[key(e)] or {e["sourceID"]}
+                    if "alive" in v:
+                        pl = (pl - dead) or {e["sourceID"]}
                     if "owner" in v:
                         pl = pl | {e["sourceID"]}
                     k = len(pl)
@@ -139,11 +163,16 @@ for (code, fid, player), r in want.items():
                             sh = amt // k
                             rem = amt - sh * k
                             holder = e["sourceID"] if e["sourceID"] in pl else min(pl)
+                            if "remmax" in v:
+                                holder = e["sourceID"] if e["sourceID"] in pl else max(pl)
+                            if "droprem" in v:
+                                rem = 0
                             cf += sh + (rem if me == holder else 0)
             good = abs((Fraction(r["nonign"]) + cf) * 1000 / r["d"] - Fraction(pub)) < Fraction(
                 1, 10**dec
             )
             res[(v, good)] += 1
+            per_enc[r["enc"]][(v, good)] += 1
             if not good:
                 miss[v].append(
                     (
@@ -285,6 +314,9 @@ for (code, fid, player), r in want.items():
             miss[v].append((r["enc"], player, round(r["need"], 1), cf, round(r["need"] - cf, 1)))
 for k, n in sorted(res.items()):
     print(n, k)
+if args.by_encounter:
+    for enc, n in sorted(per_enc.items()):
+        print("enc", enc, dict(n))
 for v in variants:
     print("--", v)
     for x in miss[v][:15]:
