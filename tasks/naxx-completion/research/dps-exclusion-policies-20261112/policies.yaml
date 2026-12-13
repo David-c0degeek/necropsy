@@ -785,6 +785,268 @@
   tested_exclusions:
   - 16036
   - 16037
+- rule: naxx-anubrekhan-fire-mage-alliance-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51107
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Alliance
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Anub'Rekhan Fire Mage Alliance rows (3 distinct non-subject
+    players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions; 5 boss-level
+    list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-anubrekhan-fire-mage-alliance.json
+  tested_exclusions:
+  - 16698
+- rule: naxx-gluth-fire-mage-alliance-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51108
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Alliance
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Gluth Fire Mage Alliance rows (3 distinct non-subject
+    players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions; 4 boss-level
+    list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-gluth-fire-mage-alliance.json
+  tested_exclusions:
+  - 16360
+- rule: naxx-faerlina-fire-mage-alliance-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51110
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Alliance
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Grand Widow Faerlina Fire Mage Alliance rows (3 distinct
+    non-subject players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions;
+    37 boss-level list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-faerlina-fire-mage-alliance.json
+  tested_exclusions:
+  - 16506
+- rule: naxx-heigan-fire-mage-alliance-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51112
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Alliance
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Heigan the Unclean Fire Mage Alliance rows (3 distinct
+    non-subject players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions;
+    4 boss-level list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-heigan-fire-mage-alliance.json
+  tested_exclusions:
+  - 16036
+  - 16037
+- rule: naxx-razuvious-fire-mage-alliance-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51113
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Alliance
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Instructor Razuvious Fire Mage Alliance rows (3 distinct
+    non-subject players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions;
+    30 boss-level list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-razuvious-fire-mage-alliance.json
+  tested_exclusions:
+  - 16803
+- rule: naxx-anubrekhan-fire-mage-horde-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51107
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Horde
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Anub'Rekhan Fire Mage Horde rows (3 distinct non-subject
+    players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions; 5 boss-level
+    list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-anubrekhan-fire-mage-horde.json
+  tested_exclusions:
+  - 16698
+- rule: naxx-gluth-fire-mage-horde-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51108
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Horde
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Gluth Fire Mage Horde rows (3 distinct non-subject players,
+    0 exercising the list); 0 ownership refusals, unknown; 0 contradictions; 4 boss-level
+    list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-gluth-fire-mage-horde.json
+  tested_exclusions:
+  - 16360
+- rule: naxx-faerlina-fire-mage-horde-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51110
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Horde
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Grand Widow Faerlina Fire Mage Horde rows (3 distinct
+    non-subject players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions;
+    37 boss-level list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-faerlina-fire-mage-horde.json
+  tested_exclusions:
+  - 16506
+- rule: naxx-heigan-fire-mage-horde-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51112
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Horde
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Heigan the Unclean Fire Mage Horde rows (3 distinct
+    non-subject players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions;
+    4 boss-level list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-heigan-fire-mage-horde.json
+  tested_exclusions:
+  - 16036
+  - 16037
+- rule: naxx-razuvious-fire-mage-horde-dps-v1
+  basis: empirical
+  scope:
+    encounter_id: 51113
+    class_id: 4
+    category: Fire
+    metric: dps
+    faction: Horde
+  formula: WCL DPS equals the actor's damage plus its listed owned units' damage, less damage
+    to the actor or its owned units and less damage to the encounter's production-excluded
+    target game IDs, divided by the fight duration.
+  conditions:
+  - unique-name-realm-identity
+  - complete-source-target-streams
+  - owned-unit-listing-present
+  - owner-and-owned-unit-targets-subtracted
+  - ranking-duration-equals-fight-duration
+  - production-ranking-exclusions-exercised
+  bound: Within one unit of the published last decimal place; the upstream rounding mode is
+    not established.
+  validated: 3 admitted of 3 in-scope Instructor Razuvious Fire Mage Horde rows (3 distinct
+    non-subject players, 0 exercising the list); 0 ownership refusals, unknown; 0 contradictions;
+    30 boss-level list witnesses. policy-exclusions-20261112.
+  evidence: tests/golden/raids/dps-ranking-naxx-razuvious-fire-mage-horde.json
+  tested_exclusions:
+  - 16803
 - rule: naxx-anubrekhan-marksmanship-hunter-horde-dps-v1
   basis: empirical
   scope:

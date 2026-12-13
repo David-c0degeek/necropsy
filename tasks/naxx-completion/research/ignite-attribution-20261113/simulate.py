@@ -1,5 +1,6 @@
 """Ignite credit: per tick, equal floor split among contributors of the current instance."""
 
+import argparse
 import collections
 import json
 import sys
@@ -10,17 +11,24 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 IGN = 12654
 HERE = Path(__file__).resolve().parent
-rows = json.loads((HERE / "rows.json").read_text(encoding="utf-8"))
+ap = argparse.ArgumentParser()
+ap.add_argument(
+    "variants", nargs="*", default=["instance-fire", "instance-any", "instance-fire-noreset"]
+)
+ap.add_argument("--rows", type=Path, default=HERE / "rows.json")
+ap.add_argument("--raw", default="tests/golden/raids/raw/naxx-*/*.zip")
+args = ap.parse_args()
+rows = json.loads(args.rows.read_text(encoding="utf-8"))
 want = {(r["report"], r["fight"], r["player"]): r for r in rows if r["cat"] == "Fire" or r["ign"]}
 arch = {}
-for p in sorted(Path("tests/golden/raids/raw").glob("naxx-*/*.zip")):
+for p in sorted(Path().glob(args.raw)):
     with zipfile.ZipFile(p) as z:
         m = json.loads(z.read("necropsy-snapshot.json"))
         if m["subject"]["class_id"] != 4:
             continue
         for f in m["fights"]:
             arch.setdefault((f["reportID"], f["fightID"]), p)
-variants = sys.argv[1:] or ["instance-fire", "instance-any", "instance-fire-noreset"]
+variants = args.variants
 res = collections.Counter()
 miss = collections.defaultdict(list)
 for (code, fid, player), r in want.items():

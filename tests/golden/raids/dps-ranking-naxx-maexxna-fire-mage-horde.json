@@ -1,0 +1,140 @@
+{
+  "version": 3,
+  "rule": "naxx-maexxna-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51116,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "VRLZBdKqmWyP1XpM-9-29",
+      "purpose": "policy-scope",
+      "report": "VRLZBdKqmWyP1XpM",
+      "fight": 9,
+      "actor": 29,
+      "player": "Trollussy",
+      "realm": "Smolderweb",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51116_Maexxna.json",
+      "page": 1,
+      "row": 3,
+      "owned_actor_ids": [],
+      "duration_ms": 34917,
+      "published": "2628.26",
+      "totals": {
+        "raw": 146252,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 91771,
+        "ignite": 83063
+      },
+      "residual": "2279/1745850",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 182,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "86ca0db168274e6eab1694038ec6533e7a189cecbfa1f52aeacee80b33335296"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jPBcQJDZ2M17bNYm-7-11",
+      "purpose": "policy-scope",
+      "report": "jPBcQJDZ2M17bNYm",
+      "fight": 7,
+      "actor": 11,
+      "player": "Iggynite",
+      "realm": "Anathema",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51116_Maexxna.json",
+      "page": 1,
+      "row": 4,
+      "owned_actor_ids": [],
+      "duration_ms": 32081,
+      "published": "2541.54",
+      "totals": {
+        "raw": 54257,
+        "self": 724,
+        "excluded": 0,
+        "ranked": 81535,
+        "ignite": 0
+      },
+      "residual": "-7237/1604050",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 255,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "913e72e6664d1fa85e4dee7166f99872377cd87b6c984832b3366737d37e6c40"
+          ]
+        },
+        {
+          "pet": 303,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "913e72e6664d1fa85e4dee7166f99872377cd87b6c984832b3366737d37e6c40"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jmyLvMY7Rr3FfVTp-7-28",
+      "purpose": "policy-scope",
+      "report": "jmyLvMY7Rr3FfVTp",
+      "fight": 7,
+      "actor": 28,
+      "player": "Stradivari",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51116_Maexxna.json",
+      "page": 1,
+      "row": 9,
+      "owned_actor_ids": [],
+      "duration_ms": 31571,
+      "published": "2364.2",
+      "totals": {
+        "raw": 123467,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 74640,
+        "ignite": 75305
+      },
+      "residual": "-791/157855",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 141,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "68696523575df7f311ea0c2a2d741fd1ec0c45bf600b55aa09af707cfec91af7"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

@@ -67,12 +67,16 @@ def rec(spec, base, metric="dps"):
 
 
 dps.compute = rec
-register = json.loads(REGISTER.read_bytes())
-for a in sorted({c["archive"]["path"] for c in register["cells"]}):
+if len(sys.argv) > 2:
+    target, archives = Path(sys.argv[1]), sorted(sys.argv[2:])
+else:
+    register = json.loads(REGISTER.read_bytes())
+    target, archives = HERE / "rows.json", sorted({c["archive"]["path"] for c in register["cells"]})
+for a in archives:
     with zipfile.ZipFile(a) as z:
         s = json.loads(z.read("necropsy-snapshot.json"))["subject"]
     if s["class_id"] == 4 and s.get("ranking_metric", "dps") == "dps":
         fu.cells(Path(a))
 text = json.dumps(out, ensure_ascii=False, default=str) + "\n"
-(HERE / "rows.json").write_text(text, encoding="utf-8")
+target.write_text(text, encoding="utf-8", newline="\n")
 print(len(out))

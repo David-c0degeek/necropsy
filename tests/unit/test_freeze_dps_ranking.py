@@ -849,3 +849,142 @@ def test_a_catalog_pet_seen_in_the_fight_or_an_unproven_scope_is_refused(
     spec = catalog_case(tmp_path, mutation)
     with pytest.raises(ValueError, match=reason):
         dps.compute(spec, tmp_path)
+
+
+def ignite_case(tmp_path: Path, published: float = 31.6, *, scope: bool = True) -> dict[str, Any]:
+    """D033: Fire mages 1 (the owner) and 2 crit target 3 instance 1; Ignite ticks there
+    are split between them, a tick on instance 2 (no crit) stays with its source."""
+    spec = case(tmp_path)
+    path = tmp_path / spec["archive"]
+    with zipfile.ZipFile(path) as z:
+        files = {n: z.read(n) for n in z.namelist()}
+
+    def hit(source: int, ability: int, amount: int, stamp: int, **more: Any) -> dict[str, Any]:
+        return {
+            "type": "damage",
+            "sourceID": source,
+            "targetID": 3,
+            "targetInstance": 1,
+            "abilityGameID": ability,
+            "amount": amount,
+            "timestamp": stamp,
+            "fight": 7,
+            **more,
+        }
+
+    own = [hit(1, 133, 50, 500, hitType=2), hit(1, dps.IGNITE, 31, 600)]
+    others = [
+        hit(2, 133, 60, 510, hitType=2),
+        hit(2, dps.IGNITE, 20, 700),
+        hit(2, dps.IGNITE, 40, 800, targetInstance=2),
+    ]
+    source_name = "events/ABC/fight_7/player_1_Example/source_001.json"
+    rows = json.loads(files[source_name])["data"] + own
+    files[source_name] = json.dumps({"data": rows, "nextPageTimestamp": None}).encode()
+    marker = json.loads(files["necropsy-snapshot.json"])
+    for proof in marker["streams"]:
+        if (proof["actor_id"], proof["direction"]) == (1, "source"):
+            proof["pages"] = [hashlib.sha256(files[source_name]).hexdigest()]
+    whole = json.dumps(
+        {"data": sorted(rows + others, key=lambda r: r["timestamp"]), "nextPageTimestamp": None}
+    ).encode()
+    files["events/ABC/fight_7/encounter/all_001.json"] = whole
+    identity = {
+        **next(p for p in marker["streams"] if p["direction"] == "source")["identity"],
+        "actor_id": None,
+        "role": "encounter",
+        "direction": "all",
+    }
+    marker["encounter_streams"] = (
+        [
+            {
+                "report": "ABC",
+                "fight": 7,
+                "role": "encounter",
+                "actor_id": None,
+                "direction": "all",
+                "identity": identity,
+                "pages": [hashlib.sha256(whole).hexdigest()],
+            }
+        ]
+        if scope
+        else []
+    )
+    report = json.loads(files["reports/ABC/bundle.json"])["reportData"]["report"]
+    report["masterData"]["actors"][0]["subType"] = "Mage"
+    report["masterData"]["actors"].append(
+        {
+            "id": 2,
+            "type": "Player",
+            "gameID": 102,
+            "name": "Other",
+            "server": "Realm",
+            "subType": "Mage",
+        }
+    )
+    report["masterData"]["abilities"] = [
+        {"gameID": 1, "type": "1"},
+        {"gameID": 133, "type": "4"},
+        {"gameID": dps.IGNITE, "type": "4"},
+    ]
+    report["playerDetails"] = {
+        "data": {
+            "playerDetails": {
+                "dps": [{"id": i, "type": "Mage", "specs": [{"spec": "Fire"}]} for i in (1, 2)]
+            }
+        }
+    }
+    report["fights"][0]["friendlyPlayers"].append(2)
+    files["reports/ABC/bundle.json"] = json.dumps({"reportData": {"report": report}}).encode()
+    canonical = json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    marker["report_sets"][0]["sha256"] = hashlib.sha256(canonical.encode()).hexdigest()
+    boss_key = marker["bosses"][0]["key"]
+    for key, value in {"class_name": "Mage", "spec": "Fire", "role": "dps"}.items():
+        boss_key[key]["value"] = value
+    marker["fights"][0]["participants"][0]["spec"] = "Fire"
+    files["necropsy-snapshot.json"] = json.dumps(marker).encode()
+    board = json.loads(files["leaderboards/51118_Patchwerk.json"])
+    board["pages"][0]["characterRankings"]["rankings"][0].update(
+        {"class": "Mage", "spec": "Fire", "amount": published}
+    )
+    files["leaderboards/51118_Patchwerk.json"] = json.dumps(board).encode()
+    with zipfile.ZipFile(path, "w") as z:
+        for name, raw in files.items():
+            z.writestr(name, raw)
+    return spec | {
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "class": "Mage",
+        "category": "Fire",
+        "role": "dps",
+    }
+
+
+def test_ignite_ticks_are_split_among_fire_mages_with_a_crit_on_the_target_instance(
+    tmp_path: Path,
+) -> None:
+    """31 split 16/15 (remainder to the logged owner), 20 split 10/10, 40 on an
+    instance nobody crit stays with mage 2: 26 credited instead of the logged 31."""
+    result = dps.compute(ignite_case(tmp_path), tmp_path)
+    assert result["totals"] == {
+        "raw": 361,
+        "self": 10,
+        "excluded": 30,
+        "ranked": 316,
+        "ignite": 31,
+    }
+    record = result["ignite_credit"]
+    assert record["rule"] == "ignite-split-v1" and record["fire_mages"] == [1, 2]
+    assert record["credited"] == {"ranked": 26}
+    assert [s["share"] for s in record["shares"]] == [16, 10]
+
+
+def test_crediting_the_logged_ignite_owner_contradicts_the_published_amount(
+    tmp_path: Path,
+) -> None:
+    with pytest.raises(dps.ArithmeticMismatch):
+        dps.compute(ignite_case(tmp_path, 32.1), tmp_path)
+
+
+def test_an_ignite_split_without_encounter_pages_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="encounter scope not unique"):
+        dps.compute(ignite_case(tmp_path, scope=False), tmp_path)

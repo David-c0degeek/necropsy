@@ -209,7 +209,7 @@ def build() -> dict[Path, str]:
             ]
             n = len(rows) + len(refusals)
             evidence = {
-                "version": 2,  # D032: totals count damage a shield absorbed
+                "version": 3,  # D032 absorbed damage; D033 Ignite credited by its split
                 "rule": rule,
                 "scope": scope,
                 "method": METHOD,

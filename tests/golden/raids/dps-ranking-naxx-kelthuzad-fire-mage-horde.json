@@ -1,0 +1,137 @@
+{
+  "version": 3,
+  "rule": "naxx-kelthuzad-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51114,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "ZQnbacXytm24Y6NC-41-15",
+      "purpose": "policy-scope",
+      "report": "ZQnbacXytm24Y6NC",
+      "fight": 41,
+      "actor": 15,
+      "player": "Tesnjak",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51114_Kel_Thuzad.json",
+      "page": 1,
+      "row": 10,
+      "owned_actor_ids": [],
+      "duration_ms": 99181,
+      "published": "1861.83",
+      "totals": {
+        "raw": 281252,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 184658,
+        "ignite": 196335
+      },
+      "residual": "-16123/9918100",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 264,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "ad38174a4e37f76f58d54fa5635fd6e77b0c56ea27d9d204cf937405c3280df5",
+            "170e1e6bb854461f7cf09ffa042d49ee443bd9e55c6624eb93243a9fc82bf941",
+            "20da36e0fa95b2295a7c961f86ab0804536895a5de640d6b6d3316c585d1b1ce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qmr6QkgK7VJ8dv9h-35-23",
+      "purpose": "policy-scope",
+      "report": "qmr6QkgK7VJ8dv9h",
+      "fight": 35,
+      "actor": 23,
+      "player": "Souldoubt",
+      "realm": "Smolderweb",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51114_Kel_Thuzad.json",
+      "page": 1,
+      "row": 9,
+      "owned_actor_ids": [],
+      "duration_ms": 77304,
+      "published": "1875.23",
+      "totals": {
+        "raw": 71873,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 144963,
+        "ignite": 0
+      },
+      "residual": "917/322100",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 145,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "5098c1d36fb8533d0bc97b45bdd1ccb0526222c7d816f1d4b70df153bdc034b4",
+            "5e9bd791ce4f28f8755a6fffed0ad22b2a9ca634935d2e54f0c3a03047f85582"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qmr6QkgK7VJ8dv9h-35-19",
+      "purpose": "policy-scope",
+      "report": "qmr6QkgK7VJ8dv9h",
+      "fight": 35,
+      "actor": 19,
+      "player": "Dats",
+      "realm": "Smolderweb",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51114_Kel_Thuzad.json",
+      "page": 1,
+      "row": 15,
+      "owned_actor_ids": [],
+      "duration_ms": 77304,
+      "published": "1812.04",
+      "totals": {
+        "raw": 284914,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 140078,
+        "ignite": 217945
+      },
+      "residual": "187/241575",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 141,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "5098c1d36fb8533d0bc97b45bdd1ccb0526222c7d816f1d4b70df153bdc034b4",
+            "5e9bd791ce4f28f8755a6fffed0ad22b2a9ca634935d2e54f0c3a03047f85582"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

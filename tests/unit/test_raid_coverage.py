@@ -236,7 +236,7 @@ def test_scoped_dps_policy_validates_only_its_exact_cell() -> None:
         "naxxramas/51115/2/Balance/dps/Horde",  # Loatheb: 2 admitted players
         "naxxramas/51118/2/Feral/dps/Alliance",  # Patchwerk: 2 admitted players
         "naxxramas/51115/2/Balance/hps/Alliance",  # Loatheb HPS: 2 admitted players
-        "naxxramas/51108/4/Fire/dps/Alliance",  # Gluth: Fire contradictions, stays open
+        "naxxramas/51109/4/Fire/dps/Alliance",  # Gothik: Ignite split unexplained, stays open
         "naxxramas/51118/2/Balance/dps/Alliance",  # Patchwerk: no admitted row
     ):
         assert coverage_check.ranking_problem(_cell(key)) == "ranking policy remains unvalidated"

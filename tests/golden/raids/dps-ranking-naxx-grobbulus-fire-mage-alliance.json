@@ -1,0 +1,126 @@
+{
+  "version": 3,
+  "rule": "naxx-grobbulus-fire-mage-alliance-dps-v1",
+  "scope": {
+    "encounter_id": 51111,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Alliance"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
+    "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "Ld276naAvBWrcXjG-19-35",
+      "purpose": "policy-scope",
+      "report": "Ld276naAvBWrcXjG",
+      "fight": 19,
+      "actor": 35,
+      "player": "Pumpmage",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51111_Grobbulus.json",
+      "page": 1,
+      "row": 1,
+      "owned_actor_ids": [],
+      "duration_ms": 51285,
+      "published": "2973.72",
+      "totals": {
+        "raw": 56469,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 152507,
+        "ignite": 0
+      },
+      "residual": "-1151/256425"
+    },
+    {
+      "id": "hdG9f7pzNjwW8QKA-20-44",
+      "purpose": "policy-scope",
+      "report": "hdG9f7pzNjwW8QKA",
+      "fight": 20,
+      "actor": 44,
+      "player": "Ignitegoesbr",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51111_Grobbulus.json",
+      "page": 1,
+      "row": 0,
+      "owned_actor_ids": [],
+      "duration_ms": 51782,
+      "published": "3068.9",
+      "totals": {
+        "raw": 259095,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 158914,
+        "ignite": 200376
+      },
+      "residual": "1101/258910",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 135,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "cc78a5aad5709a78cfb26295e99667527c9647e587fcae5e013fb968adb64c72",
+            "74dffd27bfd37bedc01feb37c1a872fc5613b0b74d2b5083dd34089f46b748ee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdG9f7pzNjwW8QKA-20-25",
+      "purpose": "policy-scope",
+      "report": "hdG9f7pzNjwW8QKA",
+      "fight": 20,
+      "actor": 25,
+      "player": "Fijou",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51111_Grobbulus.json",
+      "page": 1,
+      "row": 2,
+      "owned_actor_ids": [],
+      "duration_ms": 51782,
+      "published": "2953.94",
+      "totals": {
+        "raw": 52780,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 152961,
+        "ignite": 0
+      },
+      "residual": "1973/1294550",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 155,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "cc78a5aad5709a78cfb26295e99667527c9647e587fcae5e013fb968adb64c72",
+            "74dffd27bfd37bedc01feb37c1a872fc5613b0b74d2b5083dd34089f46b748ee"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

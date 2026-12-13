@@ -1,10 +1,10 @@
 {
   "kind": "Naxx cell-scoped DPS policy matrix at bosses with production exclusions (D027)",
   "inputs": {
-    "register_sha256": "cd3469b92198f174f53196f3842af82bc0b31c6904f5fc62379f551949b2de12",
-    "builder_sha256": "1dd7c50fcaafb6db9a8db55bc720779d0e5c53be782e2e3b430e86b5bdb08766",
-    "base_builder_sha256": "68c877e4652edb3a623834a9fbe8f4891a9706b2e1e5e9bf3925fc191617833e",
-    "freezer_sha256": "096d6ea5b01a07783eff7082de67b1f23991317ea8ef537a9572960c047164d0"
+    "register_sha256": "a8f52d6f0efc88c9748af50d9a64eef5174f5024d6da5d375ecb6d58bfc8bae7",
+    "builder_sha256": "00c2e2274c70f8289998cf9f4c90ff9790403aab323cfaae4fd8be2fda8babb8",
+    "base_builder_sha256": "6f19d1469c2001c49ad1c07e7085d217b492179aa4563c08087595d4b8a36597",
+    "freezer_sha256": "cd8a991e3f8d0c5ef550de8546c26183dc9b07c0d8ba364dd28f60aace96a842"
   },
   "minimum_matched_players": 3,
   "minimum_list_witnesses": 3,
@@ -686,13 +686,14 @@
       },
       "boss": "Anub'Rekhan",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-anubrekhan-fire-mage-alliance-dps-v1"
     },
     {
       "scope": {
@@ -704,13 +705,14 @@
       },
       "boss": "Gluth",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-gluth-fire-mage-alliance-dps-v1"
     },
     {
       "scope": {
@@ -722,13 +724,14 @@
       },
       "boss": "Grand Widow Faerlina",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-faerlina-fire-mage-alliance-dps-v1"
     },
     {
       "scope": {
@@ -740,13 +743,14 @@
       },
       "boss": "Heigan the Unclean",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
-      "matched": 2,
-      "matched_distinct_players": 2,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 1,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 1 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-heigan-fire-mage-alliance-dps-v1"
     },
     {
       "scope": {
@@ -758,13 +762,14 @@
       },
       "boss": "Instructor Razuvious",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-razuvious-fire-mage-alliance-dps-v1"
     },
     {
       "scope": {
@@ -776,13 +781,14 @@
       },
       "boss": "Anub'Rekhan",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
-      "matched": 1,
-      "matched_distinct_players": 1,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 2,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 2 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-anubrekhan-fire-mage-horde-dps-v1"
     },
     {
       "scope": {
@@ -794,13 +800,14 @@
       },
       "boss": "Gluth",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-gluth-fire-mage-horde-dps-v1"
     },
     {
       "scope": {
@@ -812,13 +819,14 @@
       },
       "boss": "Grand Widow Faerlina",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-faerlina-fire-mage-horde-dps-v1"
     },
     {
       "scope": {
@@ -830,13 +838,14 @@
       },
       "boss": "Heigan the Unclean",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
-      "matched": 1,
-      "matched_distinct_players": 1,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 2,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 2 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-heigan-fire-mage-horde-dps-v1"
     },
     {
       "scope": {
@@ -848,13 +857,14 @@
       },
       "boss": "Instructor Razuvious",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
-      "matched": 0,
-      "matched_distinct_players": 0,
+      "matched": 3,
+      "matched_distinct_players": 3,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 3,
+      "contradictions": 0,
       "other_refusals": [],
-      "decision": "OPEN: 3 contradiction(s) retained"
+      "decision": "POLICY",
+      "rule": "naxx-razuvious-fire-mage-horde-dps-v1"
     },
     {
       "scope": {
@@ -2314,13 +2324,13 @@
       },
       "boss": "Grand Widow Faerlina",
       "archive": "tests/golden/raids/raw/naxx-production-20261111/83910414-2006-20261105T054215.zip",
-      "matched": 1,
-      "matched_distinct_players": 1,
+      "matched": 2,
+      "matched_distinct_players": 2,
       "exercising_rows": 0,
       "refused": 0,
-      "contradictions": 2,
+      "contradictions": 1,
       "other_refusals": [],
-      "decision": "OPEN: 2 contradiction(s) retained"
+      "decision": "OPEN: 1 contradiction(s) retained"
     },
     {
       "scope": {
@@ -2456,7 +2466,7 @@
       "rule": "naxx-razuvious-frost-mage-alliance-dps-v1"
     }
   ],
-  "policies": 99,
+  "policies": 109,
   "limits": [
     "Raw-to-published arithmetic for exactly each cell scope; no engine emission, product score, grade or COMPLETE cell.",
     "The list is tested per boss across configurations, not per cell.",

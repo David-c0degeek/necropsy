@@ -1,0 +1,124 @@
+{
+  "version": 3,
+  "rule": "naxx-noth-fire-mage-alliance-dps-v1",
+  "scope": {
+    "encounter_id": 51117,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Alliance"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
+    "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "DxH9G4kYRaAqLBZy-19-6",
+      "purpose": "policy-scope",
+      "report": "DxH9G4kYRaAqLBZy",
+      "fight": 19,
+      "actor": 6,
+      "player": "Ignitegoesbr",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51117_Noth_the_Plaguebringer.json",
+      "page": 1,
+      "row": 0,
+      "owned_actor_ids": [],
+      "duration_ms": 41480,
+      "published": "2865.45",
+      "totals": {
+        "raw": 66256,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 118859,
+        "ignite": 8300
+      },
+      "residual": "67/20740",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 141,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "29b263dec1f6f2fc33c61c7e2f1d2f6a3d6895905ccf34cfd695693df68d9e98"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DxH9G4kYRaAqLBZy-19-33",
+      "purpose": "policy-scope",
+      "report": "DxH9G4kYRaAqLBZy",
+      "fight": 19,
+      "actor": 33,
+      "player": "Fijou",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51117_Noth_the_Plaguebringer.json",
+      "page": 1,
+      "row": 1,
+      "owned_actor_ids": [],
+      "duration_ms": 41480,
+      "published": "2475.24",
+      "totals": {
+        "raw": 155276,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 102673,
+        "ignite": 113510
+      },
+      "residual": "28/25925"
+    },
+    {
+      "id": "H76WDpkzJhKZYNrF-77-1",
+      "purpose": "policy-scope",
+      "report": "H76WDpkzJhKZYNrF",
+      "fight": 77,
+      "actor": 1,
+      "player": "Maithanet",
+      "realm": "Mankrik",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51117_Noth_the_Plaguebringer.json",
+      "page": 1,
+      "row": 2,
+      "owned_actor_ids": [],
+      "duration_ms": 51356,
+      "published": "2179.57",
+      "totals": {
+        "raw": 54493,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 111934,
+        "ignite": 4362
+      },
+      "residual": "77/1283900",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 182,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "a98903a5754b03cf1e6b842a01507d5a2d3e2f94f489ed39f4f26055d0a3d3e1"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

@@ -1,0 +1,116 @@
+{
+  "version": 3,
+  "rule": "naxx-grobbulus-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51111,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "7mN9YpZCvn1FyTfM-42-43",
+      "purpose": "policy-scope",
+      "report": "7mN9YpZCvn1FyTfM",
+      "fight": 42,
+      "actor": 43,
+      "player": "羅博而",
+      "realm": "哈霍兰",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51111_Grobbulus.json",
+      "page": 1,
+      "row": 35,
+      "owned_actor_ids": [],
+      "duration_ms": 86001,
+      "published": "2213.43",
+      "totals": {
+        "raw": 190357,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 190357,
+        "ignite": 120193
+      },
+      "residual": "-19343/8600100"
+    },
+    {
+      "id": "KwjB7kT6t8xMDHQP-26-11",
+      "purpose": "policy-scope",
+      "report": "KwjB7kT6t8xMDHQP",
+      "fight": 26,
+      "actor": 11,
+      "player": "丨满船清梦丨",
+      "realm": "哈霍兰",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51111_Grobbulus.json",
+      "page": 1,
+      "row": 27,
+      "owned_actor_ids": [],
+      "duration_ms": 100727,
+      "published": "2347.63",
+      "totals": {
+        "raw": 236470,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 236470,
+        "ignite": 157143
+      },
+      "residual": "27299/10072700"
+    },
+    {
+      "id": "yYf21Q9dZJxFGWB8-47-36",
+      "purpose": "policy-scope",
+      "report": "yYf21Q9dZJxFGWB8",
+      "fight": 47,
+      "actor": 36,
+      "player": "Kipr",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51111_Grobbulus.json",
+      "page": 1,
+      "row": 40,
+      "owned_actor_ids": [],
+      "duration_ms": 79401,
+      "published": "2199.46",
+      "totals": {
+        "raw": 71369,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 174639,
+        "ignite": 0
+      },
+      "residual": "-5391/1323350",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 144,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "4dd7777c2aea0802be47462cc2aac1c746c8d5e64cfd5f14c28a74462a4ac275",
+            "3cce9d6e9d82a8a2a1d3ffda6e79a8ffd2d49cfda966859f96679d66656f638c"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

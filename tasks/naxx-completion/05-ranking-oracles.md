@@ -131,3 +131,9 @@ not adopted yet.
 2026-11-13 · D032 absorbed damage · A damage event's `absorbed` amount counts
 as damage done. One register row depended on it. 276 DPS policies; golden
 re-proof 1,596 checks (C1 version-1 evidence checked without absorbed damage).
+
+2026-12-13 · D033 Ignite split · The model held on 102 AQ40/BWL Fire Mage rows
+it never saw (94 match; logged owner 49), `research/ignite-holdout-20261213/`.
+The freezer and the golden re-proof both credit Ignite by the split; the golden
+test checks that the logged-owner amount fails where it differs. 298 DPS
+policies; golden re-proof 1,684 checks.

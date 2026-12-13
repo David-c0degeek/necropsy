@@ -1,0 +1,117 @@
+{
+  "version": 3,
+  "rule": "naxx-thaddius-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51120,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "LFxqVYHjXJtMg1hm-23-22",
+      "purpose": "policy-scope",
+      "report": "LFxqVYHjXJtMg1hm",
+      "fight": 23,
+      "actor": 22,
+      "player": "Souldoubt",
+      "realm": "Smolderweb",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51120_Thaddius.json",
+      "page": 1,
+      "row": 9,
+      "owned_actor_ids": [],
+      "duration_ms": 122342,
+      "published": "6624.32",
+      "totals": {
+        "raw": 1465238,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 810432,
+        "ignite": 1291942
+      },
+      "residual": "-104/22825",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 142,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "d3f01363e0664df406032a59ebe348117df4bf6c508cd02cf686bfa846867bce",
+            "209e3b0caa21c624b3161f0fb80e58291fa8608d50b928d4a41db2430f9e3327",
+            "aa9744e58f04ed2efeef2c0d702a25e8c2355c6fdc6cb305d44013ae40e22043"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Th8b1WNPRXfdLHqv-26-33",
+      "purpose": "policy-scope",
+      "report": "Th8b1WNPRXfdLHqv",
+      "fight": 26,
+      "actor": 33,
+      "player": "Tesnjaak",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51120_Thaddius.json",
+      "page": 1,
+      "row": 11,
+      "owned_actor_ids": [],
+      "duration_ms": 108990,
+      "published": "6546.77",
+      "totals": {
+        "raw": 191765,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 713533,
+        "ignite": 36802
+      },
+      "residual": "5377/1089900"
+    },
+    {
+      "id": "Th8b1WNPRXfdLHqv-26-10",
+      "purpose": "policy-scope",
+      "report": "Th8b1WNPRXfdLHqv",
+      "fight": 26,
+      "actor": 10,
+      "player": "Tesnjak",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51120_Thaddius.json",
+      "page": 1,
+      "row": 12,
+      "owned_actor_ids": [],
+      "duration_ms": 108990,
+      "published": "6484.65",
+      "totals": {
+        "raw": 1228530,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 706762,
+        "ignite": 1080335
+      },
+      "residual": "-1/31140"
+    }
+  ],
+  "refusals": []
+}

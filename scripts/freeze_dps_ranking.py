@@ -131,6 +131,10 @@ EFFECT_TYPES = {"dps": frozenset({"damage"}), "hps": frozenset({"heal", "absorbe
 MIND_CONTROL_AURAS = frozenset({28410})
 AURA_ON = frozenset({"applydebuff", "applybuff"})
 AURA_OFF = frozenset({"removedebuff", "removebuff"})
+# D033: published DPS splits each Ignite tick among the fight's Fire-spec mages with a
+# fire-school critical hit (Ignite itself excepted) on the tick's target instance.
+IGNITE = 12654
+FIRE_SCHOOL = "4"
 
 
 def effect_amount(event: dict[str, Any], metric: str) -> int:
@@ -218,6 +222,74 @@ def mind_control_intervals(
     for target, stamp in opened.items():
         intervals.setdefault(target, []).append((stamp, end))
     return intervals
+
+
+def fire_mages(report: dict[str, Any], fight: dict[str, Any]) -> set[int]:
+    """The fight's Fire-spec mages, from the report's certified playerDetails."""
+    details = report.get("playerDetails", {}).get("data", {}).get("playerDetails")
+    require(isinstance(details, dict), "missing player details")
+    fire = set()
+    for role in details.values():
+        require(isinstance(role, list), "invalid player details")
+        for player in role:
+            require(integer(player.get("id"), positive=True), "invalid player details")
+            specs = player.get("specs") or []
+            if player.get("type") == "Mage" and any(s.get("spec") == "Fire" for s in specs):
+                fire.add(player["id"])
+    return fire & set(fight["friendlyPlayers"])
+
+
+def ability_schools(report: dict[str, Any]) -> dict[Any, Any]:
+    schools: dict[int, Any] = {}
+    for ability in report["masterData"].get("abilities") or ():
+        game_id, school = ability.get("gameID"), ability.get("type")
+        require(type(game_id) is int, "invalid ability catalog")
+        require(schools.setdefault(game_id, school) == school, "ability catalog disagrees")
+    return schools
+
+
+def ignite_shares(
+    scope: list[tuple[dict[str, Any], str, int]],
+    owner: int,
+    fire: set[int],
+    schools: dict[Any, Any],
+) -> list[tuple[dict[str, Any], int, str, int]]:
+    """The owner's share of each Ignite tick in the encounter-All pages (D033).
+
+    A tick's pool is the Fire-spec mages with a fire-school critical hit, other than
+    Ignite, on its (targetID, targetInstance) at any time in the fight; an empty pool
+    is the logged source alone. Each member gets floor(amount / pool size); the
+    remainder goes to the logged source when it is in the pool, else to the lowest
+    actor ID. Ticks that give the owner nothing are left out."""
+    pools: dict[tuple[Any, Any], set[Any]] = {}
+    for event, _, _ in scope:
+        ability = event.get("abilityGameID")
+        if (
+            event.get("type") == "damage"
+            and event.get("sourceID") in fire
+            and event.get("hitType") == 2
+            and ability != IGNITE
+            and schools.get(ability) == FIRE_SCHOOL
+        ):
+            key = (event.get("targetID"), event.get("targetInstance"))
+            pools.setdefault(key, set()).add(event["sourceID"])
+    shares = []
+    for event, name, index in scope:
+        if event.get("type") != "damage" or event.get("abilityGameID") != IGNITE:
+            continue
+        source = event.get("sourceID")
+        require(type(source) is int, "Ignite source unresolved")
+        require(integer(event.get("amount")), "damage amount missing/noninteger/negative")
+        pool = pools.get((event.get("targetID"), event.get("targetInstance"))) or {source}
+        if owner not in pool:
+            continue
+        amount = effect_amount(event, "dps")
+        share = amount // len(pool)
+        if owner == (source if source in pool else min(pool)):
+            share += amount - share * len(pool)
+        if share:
+            shares.append((event, share, name, index))
+    return shares
 
 
 def compute_hps(spec: dict[str, Any], base: Path) -> dict[str, Any]:
@@ -677,8 +749,27 @@ def compute(spec: dict[str, Any], base: Path, metric: str = "dps") -> dict[str, 
         totals = {"raw": 0, "self": 0, "excluded": 0, "ranked": 0}
         controlled: dict[int, list[tuple[int, int]]] = {}
         friendly_record: dict[str, Any] | None = None
+        ignite_record: dict[str, Any] | None = None
+        ticks: list[tuple[dict[str, Any], int, str, int]] = []
+        if metric == "dps":
+            logged = any(read_json(k.encode()).get("abilityGameID") == IGNITE for k in combined)
+            fire = fire_mages(report, fight) if logged or spec["class"] == "Mage" else set()
+            if logged or owner in fire:
+                if not scope:
+                    scope, scope_pages = encounter_scope(code, fid, report["revision"], start, end)
+                ticks = ignite_shares(scope, owner, fire, ability_schools(report))
+                ignite_record = {
+                    "rule": "ignite-split-v1",
+                    "ability": IGNITE,
+                    "fire_mages": sorted(fire),
+                    "pages": scope_pages,
+                }
+                totals["ignite"] = 0
         others = friendly - own
-        if metric == "dps" and any(read_json(k.encode())["targetID"] in others for k in combined):
+        targets = [read_json(k.encode())["targetID"] for k in combined]
+        if metric == "dps" and any(
+            t in others for t in [*targets, *(e["targetID"] for e, *_ in ticks)]
+        ):
             if not scope:
                 scope, scope_pages = encounter_scope(code, fid, report["revision"], start, end)
             controlled = mind_control_intervals(scope, others, end)
@@ -687,27 +778,31 @@ def compute(spec: dict[str, Any], base: Path, metric: str = "dps") -> dict[str, 
                 "auras": sorted(MIND_CONTROL_AURAS),
                 "pages": scope_pages,
             }
+
+        def place(event: dict[str, Any]) -> str:
+            target = event["targetID"]
+            if target in own:
+                return "self"
+            if target in others:
+                stamp = event["timestamp"]
+                controlled_now = any(a <= stamp <= b for a, b in controlled.get(target, ()))
+                return "ranked" if controlled_now else "friendly"
+            if actors[target]["gameID"] in spec["excluded_game_ids"]:
+                return "excluded"
+            return "ranked"
+
         events = []
         for key, count in sorted(combined.items()):
             event = read_json(key.encode())
-            target = event["targetID"]
             if metric == "hps":
                 marked = event.get("targetIsFriendly")
                 require(marked is None or type(marked) is bool, "targetIsFriendly not boolean")
-                disposition = "ranked" if target in friendly or marked is True else "excluded"
-            elif target in own:
-                disposition = "self"
-            elif target in others:
-                stamp = event["timestamp"]
-                disposition = (
-                    "ranked"
-                    if any(a <= stamp <= b for a, b in controlled.get(target, ()))
-                    else "friendly"
-                )
-            elif actors[target]["gameID"] in spec["excluded_game_ids"]:
-                disposition = "excluded"
+                recipient = event["targetID"] in friendly or marked is True
+                disposition = "ranked" if recipient else "excluded"
+            elif ignite_record is not None and event.get("abilityGameID") == IGNITE:
+                disposition = "ignite"  # D033: credited below by its split, not as logged
             else:
-                disposition = "ranked"
+                disposition = place(event)
             value = effect_amount(event, metric) * count
             totals["raw"] += value
             totals[disposition] = totals.get(disposition, 0) + value
@@ -719,6 +814,22 @@ def compute(spec: dict[str, Any], base: Path, metric: str = "dps") -> dict[str, 
                     "locators": observations[key],
                 }
             )
+        if ignite_record is not None:
+            credited: Counter[str] = Counter()
+            shares = []
+            for event, share, name, index in ticks:
+                require(
+                    type(event.get("targetID")) is int and event["targetID"] in actors,
+                    "damage target unresolved",
+                )
+                disposition = place(event)
+                credited[disposition] += share
+                shares.append(
+                    {"member": name, "index": index, "share": share, "disposition": disposition}
+                )
+            totals["ranked"] += credited["ranked"]
+            ignite_record["credited"] = dict(sorted(credited.items()))
+            ignite_record["shares"] = shares
         require(
             bool(events),
             "no observed outgoing damage" if metric == "dps" else "no observed healing",
@@ -792,6 +903,8 @@ def compute(spec: dict[str, Any], base: Path, metric: str = "dps") -> dict[str, 
                 str(t): [list(i) for i in iv] for t, iv in sorted(controlled.items())
             }
             result["friendly_target_damage"] = friendly_record
+        if ignite_record is not None:
+            result["ignite_credit"] = ignite_record
         if active:
             result["fight_active_catalog_units"] = [
                 {"unit": unit, "rule": "catalog-unit-active-in-fight-v1"} for unit in active

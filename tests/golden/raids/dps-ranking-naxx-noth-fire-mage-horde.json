@@ -1,0 +1,124 @@
+{
+  "version": 3,
+  "rule": "naxx-noth-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51117,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "FMhtXC3rv1B8bNdm-34-11",
+      "purpose": "policy-scope",
+      "report": "FMhtXC3rv1B8bNdm",
+      "fight": 34,
+      "actor": 11,
+      "player": "热血青年",
+      "realm": "哈霍兰",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51117_Noth_the_Plaguebringer.json",
+      "page": 1,
+      "row": 11,
+      "owned_actor_ids": [],
+      "duration_ms": 68841,
+      "published": "1893.93",
+      "totals": {
+        "raw": 130380,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 130380,
+        "ignite": 96668
+      },
+      "residual": "-1171/2294700"
+    },
+    {
+      "id": "R7rG1K42WxDLancy-43-10",
+      "purpose": "policy-scope",
+      "report": "R7rG1K42WxDLancy",
+      "fight": 43,
+      "actor": 10,
+      "player": "Tesnjak",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51117_Noth_the_Plaguebringer.json",
+      "page": 1,
+      "row": 5,
+      "owned_actor_ids": [],
+      "duration_ms": 45779,
+      "published": "2021.67",
+      "totals": {
+        "raw": 48985,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 92550,
+        "ignite": 3428
+      },
+      "residual": "-3093/4577900",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 243,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "319441e1564539b41eac85e2cf49e5a6e26772d0669e4075236831a6b1ea908c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VQZtWbq72xzBcJmP-8-5",
+      "purpose": "policy-scope",
+      "report": "VQZtWbq72xzBcJmP",
+      "fight": 8,
+      "actor": 5,
+      "player": "Frostfumes",
+      "realm": "Thunderfury",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51117_Noth_the_Plaguebringer.json",
+      "page": 1,
+      "row": 15,
+      "owned_actor_ids": [],
+      "duration_ms": 36475,
+      "published": "1864.21",
+      "totals": {
+        "raw": 115128,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 67997,
+        "ignite": 71227
+      },
+      "residual": "-239/145900",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 88,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "d35622942670fb035ab4e8794fb780710127262de243a1c5f274e7dff64a21d5"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

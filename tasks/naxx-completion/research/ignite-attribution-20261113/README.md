@@ -1,6 +1,7 @@
 # How published Naxx DPS credits Ignite, 2026-11-13
 
-Research only. No freezer, register or policy change follows from this note.
+Research note. Adopted as D033 on 2026-12-13 after the holdout in
+`../ignite-holdout-20261213/` (94 of 102 AQ40 and BWL rows).
 
 ## Question
 
@@ -56,7 +57,10 @@ The best model (`pi-inst`) splits each Ignite tick:
 
 ## Limits
 
-- The model was fitted on the same 85 rows it is scored on; there is no holdout.
+- The model was fitted on the same 85 rows it is scored on. The 2026-12-13
+  holdout (`../ignite-holdout-20261213/`) scores it on 102 unseen rows.
+- `collect.py OUT ARCHIVE...` and `simulate.py --rows OUT --raw GLOB` run the
+  same steps on other archives; without arguments they reproduce this note.
 - The spec comes from report-level `playerDetails`; a mage who changed spec
   between fights would be misclassified.
 - WCL documents none of this. It is an inferred reconstruction.

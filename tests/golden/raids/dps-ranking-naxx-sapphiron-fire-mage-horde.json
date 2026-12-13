@@ -1,0 +1,128 @@
+{
+  "version": 3,
+  "rule": "naxx-sapphiron-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51119,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "M1pK96JwzAPGNjgq-30-10",
+      "purpose": "policy-scope",
+      "report": "M1pK96JwzAPGNjgq",
+      "fight": 30,
+      "actor": 10,
+      "player": "Englaivedpls",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51119_Sapphiron.json",
+      "page": 1,
+      "row": 11,
+      "owned_actor_ids": [
+        258
+      ],
+      "duration_ms": 20556,
+      "published": "8815.72",
+      "totals": {
+        "raw": 384854,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 181216,
+        "ignite": 305461
+      },
+      "residual": "373/128475"
+    },
+    {
+      "id": "fvZD9BMR463JkGhg-33-11",
+      "purpose": "policy-scope",
+      "report": "fvZD9BMR463JkGhg",
+      "fight": 33,
+      "actor": 11,
+      "player": "Stradivari",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51119_Sapphiron.json",
+      "page": 1,
+      "row": 0,
+      "owned_actor_ids": [],
+      "duration_ms": 18449,
+      "published": "10484.9",
+      "totals": {
+        "raw": 327123,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 193435,
+        "ignite": 267380
+      },
+      "residual": "-9201/184490",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 143,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "7daa26d64e505ec59e6b351103127d3fc5e9fae1c811c61d9ccd17992b477745"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fvZD9BMR463JkGhg-33-3",
+      "purpose": "policy-scope",
+      "report": "fvZD9BMR463JkGhg",
+      "fight": 33,
+      "actor": 3,
+      "player": "Mouseratx",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51119_Sapphiron.json",
+      "page": 1,
+      "row": 1,
+      "owned_actor_ids": [
+        289
+      ],
+      "duration_ms": 18449,
+      "published": "10194.8",
+      "totals": {
+        "raw": 54395,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 188083,
+        "ignite": 0
+      },
+      "residual": "-4326/92245",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 255,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "7daa26d64e505ec59e6b351103127d3fc5e9fae1c811c61d9ccd17992b477745"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

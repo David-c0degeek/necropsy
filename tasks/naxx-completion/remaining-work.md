@@ -1,5 +1,11 @@
 # Remaining Naxx work — 2026-10-23
 
+Ignite, 2026-12-13 (D033): the Ignite split held on a holdout of 102 AQ40/BWL
+Fire Mage rows (94 match) and is in the freezer. 298 DPS policies; 390 Naxx
+policies in all (298 DPS, 92 HPS) of 510 cells. DPS contradictions left: 7
+(Gothik 4 Fire rows, Four Horsemen 1, Thaddius 1, Smallduke at Kel'Thuzad).
+155 cells need follow-up comparisons (from 177).
+
 Friendly-target and absorbed damage, 2026-11-13 (D031, D032): 276 DPS
 policies; 368 Naxx policies in all (276 DPS, 92 HPS) of 510 cells. DPS
 contradictions left: 73 Fire Mage rows (Ignite), 2 Frost Mage rows at Faerlina

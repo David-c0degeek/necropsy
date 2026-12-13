@@ -34,6 +34,7 @@ ZONE = load_rules("classic_era", "zones/naxxramas")
 POLICIES = {p["rule"]: p for p in ZONE["ranking_metric_policies"] if p["rule"].startswith("naxx-")}
 EFFECTS = {"dps": frozenset({"damage"}), "hps": frozenset({"heal", "absorbed"})}
 MINIMUM_ADMITTED = 3
+IGNITE = 12654
 # The first admitted row with positive owned-unit damage: Frelserboom's Servant of
 # Weldon Barov (actor 81) on Maexxna. Hunter and Warlock policies add more.
 OWNED_WITNESS = ("g8f9nGyRTpNLMqWm", 9, 442)
@@ -227,13 +228,57 @@ def _measure(
                 assert _key(event) not in merged
                 merged[_key(event)] += 1
         events = [(json.loads(k), n) for k, n in merged.items()]
+        # D033: each Ignite tick in the encounter-All pages is split equally (floor)
+        # among the Fire-spec mages with a fire-school crit on its target instance,
+        # the remainder to the logged source if it shares, else the lowest ID.
+        fire = {
+            p["id"]
+            for role in report["playerDetails"]["data"]["playerDetails"].values()
+            for p in role
+            if p["type"] == "Mage" and any(s["spec"] == "Fire" for s in p.get("specs", ()))
+        } & set(fight["friendlyPlayers"])
+        split = metric == "dps" and (
+            actor in fire or any(e.get("abilityGameID") == IGNITE for e, _ in events)
+        )
+        shares: list[tuple[dict[str, Any], int]] = []
+        if split:
+            prefix = f"events/{row['report']}/fight_{row['fight']}/encounter/all_"
+            ticks_scope = [
+                e
+                for name in sorted(n for n in z.namelist() if n.startswith(prefix))
+                for e in _read(z, name)["data"]
+            ]
+            assert ticks_scope
+            fire_school = {
+                a["gameID"] for a in report["masterData"]["abilities"] if a["type"] == "4"
+            }
+            pool: dict[tuple[Any, Any], set[int]] = {}
+            for e in ticks_scope:
+                if (
+                    e.get("type") == "damage"
+                    and e.get("hitType") == 2
+                    and e["sourceID"] in fire
+                    and e["abilityGameID"] in fire_school - {IGNITE}
+                ):
+                    pool.setdefault((e["targetID"], e.get("targetInstance")), set()).add(
+                        e["sourceID"]
+                    )
+            for e in ticks_scope:
+                if e.get("type") != "damage" or e.get("abilityGameID") != IGNITE:
+                    continue
+                members = pool.get((e["targetID"], e.get("targetInstance"))) or {e["sourceID"]}
+                if actor in members:
+                    amount = e["amount"] + e.get("absorbed", 0)
+                    share, rest = divmod(amount, len(members))
+                    holder = e["sourceID"] if e["sourceID"] in members else min(members)
+                    shares.append((e, share + (rest if actor == holder else 0)))
         board = _read(z, row["leaderboard_member"])
         page = next(p for p in board["pages"] if p["page"] == row["page"])
         published = page["characterRankings"]["rankings"][row["row"]]
         friendly = set(fight["friendlyPlayers"]) | {p["id"] for p in fight["friendlyPets"]} | known
         raiders = friendly - known
         windows: dict[int, list[tuple[int, int]]] = {}
-        if metric == "dps" and any(e["targetID"] in raiders for e, _ in events):
+        if metric == "dps" and any(e["targetID"] in raiders for e, _ in [*events, *shares]):
             # D031: damage to another raider counts only while Chains of Kel'Thuzad
             # (28410) mind-controls it, per the fight's encounter-All pages.
             if not scope_events:
@@ -255,7 +300,8 @@ def _measure(
                 windows.setdefault(t, []).append((begin, fight["endTime"]))
     by_target: Counter[int] = Counter()
     by_source: Counter[int] = Counter()
-    controlled = outside = 0
+    controlled = outside = logged = 0
+    logged_targets: Counter[int] = Counter()
 
     def worth(event: dict[str, Any]) -> int:
         """D032: DPS counts damage a shield absorbed (`absorbed`) as damage done."""
@@ -267,6 +313,10 @@ def _measure(
 
     for event, n in events:
         by_source[event["sourceID"]] += worth(event) * n
+        if split and event.get("abilityGameID") == IGNITE:
+            logged += worth(event) * n
+            logged_targets[actors[event["targetID"]].get("gameID")] += worth(event) * n
+            continue
         if event["targetID"] in raiders and metric == "dps":
             hit = event["timestamp"]
             if any(a <= hit <= b for a, b in windows.get(event["targetID"], ())):
@@ -276,7 +326,7 @@ def _measure(
         elif event["targetID"] not in known:
             by_target[actors[event["targetID"]].get("gameID")] += worth(event) * n
     raw = sum(by_source.values())
-    marked = 0
+    marked = credit = 0
     if metric == "hps":
         # HPS: every effect on a friendly recipient, the actor itself included; no
         # target exclusions. Overheal is never in "amount".
@@ -295,13 +345,23 @@ def _measure(
         )
         totals = {"raw": raw, "self": 0, "excluded": raw - ranked, "ranked": ranked}
     else:
+        for e, share in shares:
+            if e["targetID"] in raiders:
+                hit = e["timestamp"]
+                if any(a <= hit <= b for a, b in windows.get(e["targetID"], ())):
+                    credit += share
+            elif e["targetID"] not in known:
+                if actors[e["targetID"]].get("gameID") not in excluded_ids:
+                    credit += share
         others = sum(by_target.values())
         excluded = sum(v for g, v in by_target.items() if g in excluded_ids)
-        ranked = others - excluded + controlled
-        self_damage = raw - others - controlled - outside
+        ranked = others - excluded + controlled + credit
+        self_damage = raw - others - controlled - outside - logged
         totals = {"raw": raw, "self": self_damage, "excluded": excluded, "ranked": ranked}
         if outside:
             totals["friendly"] = outside
+        if split:
+            totals["ignite"] = logged
     return {
         "marked_friendly": marked,
         "controlled": controlled,
@@ -313,6 +373,8 @@ def _measure(
         "overheal": sum(e.get("overheal", 0) * n for e, n in events if e["type"] == "heal"),
         "owned_damage": sum(v for s, v in by_source.items() if s != actor),
         "by_target": by_target,
+        "ignite_credit": credit,
+        "ignite_logged": sum(v for g, v in logged_targets.items() if g not in excluded_ids),
         "duration_ms": fight["endTime"] - fight["startTime"],
         "published": published,
     }
@@ -419,6 +481,9 @@ def test_published_amount_matches_raw_owner_and_owned_unit_effects(
         assert not _consistent(ranked + m["outside"], duration, amount)
     if m["controlled"]:
         assert not _consistent(ranked - m["controlled"], duration, amount)
+    if m["ignite_credit"] != m["ignite_logged"]:  # D033: the logged Ignite owner is wrong
+        logged_rule = ranked - m["ignite_credit"] + m["ignite_logged"]
+        assert not _consistent(logged_rule, duration, amount)
     bosses = set(_encounter(policy["scope"]["encounter_id"])["boss_game_ids"])
     others = {g: v for g, v in m["by_target"].items() if g not in bosses and v}
     if others:
@@ -458,6 +523,7 @@ def test_every_wrong_policy_is_exercised_by_some_admitted_row() -> None:
         k for k, m in measured.items() if len([v for v in m["by_target"].values() if v]) > 1
     ]
     assert multi_target
+    assert any(m["ignite_credit"] != m["ignite_logged"] for m in measured.values())  # D033
 
 
 def test_every_wrong_hps_policy_is_exercised_by_some_admitted_row() -> None:

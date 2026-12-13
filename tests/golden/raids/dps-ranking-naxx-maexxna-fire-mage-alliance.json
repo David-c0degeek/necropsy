@@ -1,0 +1,124 @@
+{
+  "version": 3,
+  "rule": "naxx-maexxna-fire-mage-alliance-dps-v1",
+  "scope": {
+    "encounter_id": 51116,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Alliance"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
+    "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "Y4QR72WVxzfPHGth-10-40",
+      "purpose": "policy-scope",
+      "report": "Y4QR72WVxzfPHGth",
+      "fight": 10,
+      "actor": 40,
+      "player": "Serwa",
+      "realm": "Mankrik",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51116_Maexxna.json",
+      "page": 1,
+      "row": 0,
+      "owned_actor_ids": [],
+      "duration_ms": 34186,
+      "published": "2846.72",
+      "totals": {
+        "raw": 127133,
+        "self": 710,
+        "excluded": 0,
+        "ranked": 97318,
+        "ignite": 62788
+      },
+      "residual": "376/427325"
+    },
+    {
+      "id": "fAJZX7KV9H3t4D6P-11-8",
+      "purpose": "policy-scope",
+      "report": "fAJZX7KV9H3t4D6P",
+      "fight": 11,
+      "actor": 8,
+      "player": "Ignitegoesbr",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51116_Maexxna.json",
+      "page": 1,
+      "row": 1,
+      "owned_actor_ids": [],
+      "duration_ms": 38815,
+      "published": "2772.36",
+      "totals": {
+        "raw": 60922,
+        "self": 520,
+        "excluded": 0,
+        "ranked": 107609,
+        "ignite": 0
+      },
+      "residual": "-767/194075",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 129,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "74ee8429cf48c65fc6e2a669eba843780e94bae59effee5fda4d70a0fcab46b9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fQTGcC2FVg8w6akj-9-10",
+      "purpose": "policy-scope",
+      "report": "fQTGcC2FVg8w6akj",
+      "fight": 9,
+      "actor": 10,
+      "player": "Maithanet",
+      "realm": "Mankrik",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51116_Maexxna.json",
+      "page": 1,
+      "row": 2,
+      "owned_actor_ids": [],
+      "duration_ms": 29145,
+      "published": "2684.54",
+      "totals": {
+        "raw": 114109,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 78241,
+        "ignite": 74480
+      },
+      "residual": "817/291450",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 144,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "70ab3e4b49005ffb29a2d4dae98f5bc3240a3dfb2f85b21ccc34c6021401621d"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

@@ -1,0 +1,136 @@
+{
+  "version": 3,
+  "rule": "naxx-kelthuzad-fire-mage-alliance-dps-v1",
+  "scope": {
+    "encounter_id": 51114,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Alliance"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
+    "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "3kxCJ9bvTa7Rgrfc-34-23",
+      "purpose": "policy-scope",
+      "report": "3kxCJ9bvTa7Rgrfc",
+      "fight": 34,
+      "actor": 23,
+      "player": "Fijou",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51114_Kel_Thuzad.json",
+      "page": 1,
+      "row": 1,
+      "owned_actor_ids": [],
+      "duration_ms": 80591,
+      "published": "1957.61",
+      "totals": {
+        "raw": 75229,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 157766,
+        "ignite": 3658
+      },
+      "residual": "3607/1151300",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 134,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "0139a15c46296ce437cc01a1a97b5e43cfe088d4e439357784bb46260149a6f9",
+            "00566281ede308ffea7156b94f2bc47c0f89121017009b0c324d9484ddb94dc0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KLVzDxBc4mNpThHv-39-32",
+      "purpose": "policy-scope",
+      "report": "KLVzDxBc4mNpThHv",
+      "fight": 39,
+      "actor": 32,
+      "player": "Ignitegoesbr",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51114_Kel_Thuzad.json",
+      "page": 1,
+      "row": 2,
+      "owned_actor_ids": [],
+      "duration_ms": 92976,
+      "published": "1944.8",
+      "totals": {
+        "raw": 85047,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 180820,
+        "ignite": 0
+      },
+      "residual": "86/29055",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 140,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "3371912c0887695870bae7d113297acfe37536367ca6a16c8f7e4331cdfd1593",
+            "bdcdf86522c8bdaa49eb9437aecbd86985396e3cf657746332963c6cb6c3cfd0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pac8WnjG13BdtCFg-45-14",
+      "purpose": "policy-scope",
+      "report": "pac8WnjG13BdtCFg",
+      "fight": 45,
+      "actor": 14,
+      "player": "Inamess",
+      "realm": "Firemaw",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51114_Kel_Thuzad.json",
+      "page": 1,
+      "row": 0,
+      "owned_actor_ids": [],
+      "duration_ms": 89382,
+      "published": "2070.35",
+      "totals": {
+        "raw": 93158,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 185052,
+        "ignite": 5712
+      },
+      "residual": "-79/297940",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 132,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "c665554c1f4c6ef08ba2addd011348ca6d25bbb539944d09c00f4f153271d120",
+            "b854ce8297b384cf5903083e4485609d998b3b20bdf8f8a03975fe75507629af"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

@@ -1,0 +1,137 @@
+{
+  "version": 3,
+  "rule": "naxx-horsemen-fire-mage-horde-dps-v1",
+  "scope": {
+    "encounter_id": 51121,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Horde"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+    "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "gXhKF4TkD1a8wBfx-25-3",
+      "purpose": "policy-scope",
+      "report": "gXhKF4TkD1a8wBfx",
+      "fight": 25,
+      "actor": 3,
+      "player": "Jajawarrior",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51121_The_Four_Horsemen.json",
+      "page": 1,
+      "row": 3,
+      "owned_actor_ids": [],
+      "duration_ms": 84615,
+      "published": "1154.11",
+      "totals": {
+        "raw": 50327,
+        "self": 790,
+        "excluded": 0,
+        "ranked": 97655,
+        "ignite": 1238
+      },
+      "residual": "-353/1692300",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 99,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "0eb422b4f89cacff8f88ea05093be405a92f33daaeb010b01cf061ee5f84e2aa",
+            "08c024595dd04062f1906954a362a19c29e94c309a7445c92fa2e328d8e41ac2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gXhKF4TkD1a8wBfx-25-6",
+      "purpose": "policy-scope",
+      "report": "gXhKF4TkD1a8wBfx",
+      "fight": 25,
+      "actor": 6,
+      "player": "Zulan",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51121_The_Four_Horsemen.json",
+      "page": 1,
+      "row": 9,
+      "owned_actor_ids": [],
+      "duration_ms": 84615,
+      "published": "1067.56",
+      "totals": {
+        "raw": 138450,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 90332,
+        "ignite": 96254
+      },
+      "residual": "2053/423075",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 227,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "0eb422b4f89cacff8f88ea05093be405a92f33daaeb010b01cf061ee5f84e2aa",
+            "08c024595dd04062f1906954a362a19c29e94c309a7445c92fa2e328d8e41ac2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qpfV7ZhNK3xc2bGW-25-33",
+      "purpose": "policy-scope",
+      "report": "qpfV7ZhNK3xc2bGW",
+      "fight": 25,
+      "actor": 33,
+      "player": "Loxosceles",
+      "realm": "Rattlegore",
+      "kind": "cohort",
+      "faction": "Horde",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51121_The_Four_Horsemen.json",
+      "page": 1,
+      "row": 7,
+      "owned_actor_ids": [],
+      "duration_ms": 94292,
+      "published": "1077.83",
+      "totals": {
+        "raw": 61186,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 101631,
+        "ignite": 3580
+      },
+      "residual": "6341/2357300",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 170,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "fd178492e9b13ff4fd00128c153e3ad43b97126bc2e1fc0e0ec571f53c439ebe",
+            "5067d2b0a16fb21d89e0b72044f04c657615d992b9b84086811bdb592bd5fcce",
+            "bec9200ad4fde82d14e913034470d28e6ad3c2bbec10aefaaa69293b510161fb"
+          ]
+        }
+      ]
+    }
+  ],
+  "refusals": []
+}

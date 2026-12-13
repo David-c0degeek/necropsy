@@ -7944,15 +7944,13 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "dcQ9ZTFXLWnkxb2y",
      "fight": 35,
      "player": "Xmage",
      "realm": "Ashkandi",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16698
      ]
@@ -7962,7 +7960,7 @@
      "fight": 35,
      "player": "Winterly",
      "realm": "Mankrik",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16698
      ]
@@ -7972,17 +7970,19 @@
      "fight": 35,
      "player": "Lumberyak",
      "realm": "Mankrik",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16698
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -7998,15 +7998,13 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "fAJZX7KV9H3t4D6P",
      "fight": 20,
      "player": "Fijou",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16360
      ]
@@ -8016,7 +8014,7 @@
      "fight": 20,
      "player": "Ignitegoesbr",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16360
      ]
@@ -8026,17 +8024,19 @@
      "fight": 23,
      "player": "Pumpmage",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16360
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8052,7 +8052,14 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
+   "admitted": [
+    {
+     "report": "fAJZX7KV9H3t4D6P",
+     "fight": 33,
+     "player": "Ignitegoesbr",
+     "realm": "Firemaw"
+    }
+   ],
    "refused": [
     {
      "report": "8fGcwW1CLDYh3Vzk",
@@ -8067,21 +8074,14 @@
      "player": "木浔与森",
      "realm": "哈霍兰",
      "reason": "published DPS contradicts raw"
-    },
-    {
-     "report": "fAJZX7KV9H3t4D6P",
-     "fight": 33,
-     "player": "Ignitegoesbr",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
     }
    ],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 1,
    "minimum": 3,
    "needs_followup": true,
    "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "reason": "1 admitted comparisons, fewer than 3"
   },
   {
    "configuration": {
@@ -8097,15 +8097,13 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "cH168rNhAmaMqYbj",
      "fight": 5,
      "player": "Skipzx",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16506
      ]
@@ -8115,7 +8113,7 @@
      "fight": 6,
      "player": "Koldskaal",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16506
      ]
@@ -8125,17 +8123,19 @@
      "fight": 6,
      "player": "Phenomenon",
      "realm": "Ashbringer",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16506
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8151,36 +8151,33 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "Ld276naAvBWrcXjG",
      "fight": 19,
      "player": "Pumpmage",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "hdG9f7pzNjwW8QKA",
      "fight": 20,
      "player": "Ignitegoesbr",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "hdG9f7pzNjwW8QKA",
      "fight": 20,
      "player": "Fijou",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8209,6 +8206,17 @@
      ]
     },
     {
+     "report": "9m2rThwCtLjZ7D1g",
+     "fight": 82,
+     "player": "Ronkuby",
+     "realm": "Pagle",
+     "exclusion_neutral": true,
+     "applied_exclusions": [
+      16036,
+      16037
+     ]
+    },
+    {
      "report": "VMd4DWrwYvGhF1zN",
      "fight": 35,
      "player": "小月亮",
@@ -8221,24 +8229,12 @@
     }
    ],
    "refused": [],
-   "unverified": [
-    {
-     "report": "9m2rThwCtLjZ7D1g",
-     "fight": 82,
-     "player": "Ronkuby",
-     "realm": "Pagle",
-     "reason": "arithmetic mismatch under the untested production exclusions",
-     "applied_exclusions": [
-      16036,
-      16037
-     ]
-    }
-   ],
-   "admitted_distinct_players": 2,
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "2 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8254,15 +8250,13 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "YHt9gCd1bQPcJj6W",
      "fight": 29,
      "player": "Koldskaal",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16803
      ]
@@ -8272,7 +8266,7 @@
      "fight": 31,
      "player": "Ignitegoesbr",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16803
      ]
@@ -8282,17 +8276,19 @@
      "fight": 34,
      "player": "Inamess",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16803
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8308,36 +8304,33 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "3kxCJ9bvTa7Rgrfc",
      "fight": 34,
      "player": "Fijou",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "KLVzDxBc4mNpThHv",
      "fight": 39,
      "player": "Ignitegoesbr",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "pac8WnjG13BdtCFg",
      "fight": 45,
      "player": "Inamess",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8397,36 +8390,33 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "Y4QR72WVxzfPHGth",
      "fight": 10,
      "player": "Serwa",
-     "realm": "Mankrik",
-     "reason": "published DPS contradicts raw"
+     "realm": "Mankrik"
     },
     {
      "report": "fAJZX7KV9H3t4D6P",
      "fight": 11,
      "player": "Ignitegoesbr",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "fQTGcC2FVg8w6akj",
      "fight": 9,
      "player": "Maithanet",
-     "realm": "Mankrik",
-     "reason": "published DPS contradicts raw"
+     "realm": "Mankrik"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8442,36 +8432,33 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "DxH9G4kYRaAqLBZy",
      "fight": 19,
      "player": "Ignitegoesbr",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "DxH9G4kYRaAqLBZy",
      "fight": 19,
      "player": "Fijou",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "H76WDpkzJhKZYNrF",
      "fight": 77,
      "player": "Maithanet",
-     "realm": "Mankrik",
-     "reason": "published DPS contradicts raw"
+     "realm": "Mankrik"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8532,36 +8519,33 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "ChqVy8AacMbt2ZP7",
      "fight": 33,
      "player": "Notcoffi",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     },
     {
      "report": "GdwvxN4J6Qjmy8Fa",
      "fight": 32,
      "player": "Hetfièld",
-     "realm": "Bigglesworth",
-     "reason": "published DPS contradicts raw"
+     "realm": "Bigglesworth"
     },
     {
      "report": "M69TZ7GrpCQc1kJV",
      "fight": 2,
      "player": "阿光三号",
-     "realm": "哈霍兰",
-     "reason": "published DPS contradicts raw"
+     "realm": "哈霍兰"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8577,22 +8561,21 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "8RYnFXpQdxJ1bjcM",
      "fight": 22,
      "player": "Skipzx",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "8RYnFXpQdxJ1bjcM",
      "fight": 22,
      "player": "Koldskaal",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
-    },
+     "realm": "Firemaw"
+    }
+   ],
+   "refused": [
     {
      "report": "RfYc8TWrhpZq9DaG",
      "fight": 21,
@@ -8602,11 +8585,11 @@
     }
    ],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 2,
    "minimum": 3,
    "needs_followup": true,
    "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "reason": "2 admitted comparisons, fewer than 3"
   },
   {
    "configuration": {
@@ -8622,22 +8605,21 @@
     "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "71Kmc9tzVbgRMAdp",
      "fight": 15,
      "player": "Auuro",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "71Kmc9tzVbgRMAdp",
      "fight": 15,
      "player": "Ligure",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
-    },
+     "realm": "Firemaw"
+    }
+   ],
+   "refused": [
     {
      "report": "74nwxCNLJFfcyhp8",
      "fight": 24,
@@ -8647,11 +8629,11 @@
     }
    ],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 2,
    "minimum": 3,
    "needs_followup": true,
    "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "reason": "2 admitted comparisons, fewer than 3"
   },
   {
    "configuration": {
@@ -8669,6 +8651,26 @@
    "archive_depth": 3,
    "admitted": [
     {
+     "report": "Jw9YgNaAvXc6WtTM",
+     "fight": 1,
+     "player": "Trixyz",
+     "realm": "Whitemane",
+     "exclusion_neutral": true,
+     "applied_exclusions": [
+      16698
+     ]
+    },
+    {
+     "report": "aKxpAFb94jXd26yN",
+     "fight": 1,
+     "player": "Farengar",
+     "realm": "Thunderfury",
+     "exclusion_neutral": true,
+     "applied_exclusions": [
+      16698
+     ]
+    },
+    {
      "report": "fb3n9pJ1Xz7TB2tr",
      "fight": 25,
      "player": "古典蟲蟲",
@@ -8680,33 +8682,12 @@
     }
    ],
    "refused": [],
-   "unverified": [
-    {
-     "report": "Jw9YgNaAvXc6WtTM",
-     "fight": 1,
-     "player": "Trixyz",
-     "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
-     "applied_exclusions": [
-      16698
-     ]
-    },
-    {
-     "report": "aKxpAFb94jXd26yN",
-     "fight": 1,
-     "player": "Farengar",
-     "realm": "Thunderfury",
-     "reason": "arithmetic mismatch under the untested production exclusions",
-     "applied_exclusions": [
-      16698
-     ]
-    }
-   ],
-   "admitted_distinct_players": 1,
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "1 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8722,15 +8703,13 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "Ar6xq8V7CN3XTMJR",
      "fight": 42,
      "player": "Agyumloltwo",
      "realm": "Kurinnaxx",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16360
      ]
@@ -8740,7 +8719,7 @@
      "fight": 33,
      "player": "Trixyz",
      "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16360
      ]
@@ -8750,17 +8729,19 @@
      "fight": 30,
      "player": "Stradivari",
      "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16360
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8776,7 +8757,14 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
+   "admitted": [
+    {
+     "report": "VYAXZ1LrCQMfKNyt",
+     "fight": 40,
+     "player": "千郁大人",
+     "realm": "哈霍兰"
+    }
+   ],
    "refused": [
     {
      "report": "6qKzGaMvYWy1C9Px",
@@ -8791,21 +8779,14 @@
      "player": "绵羊骑士",
      "realm": "法琳娜",
      "reason": "published DPS contradicts raw"
-    },
-    {
-     "report": "VYAXZ1LrCQMfKNyt",
-     "fight": 40,
-     "player": "千郁大人",
-     "realm": "哈霍兰",
-     "reason": "published DPS contradicts raw"
     }
    ],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 1,
    "minimum": 3,
    "needs_followup": true,
    "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "reason": "1 admitted comparisons, fewer than 3"
   },
   {
    "configuration": {
@@ -8821,15 +8802,13 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "FdLkz7B19W8ycMaf",
      "fight": 6,
      "player": "Lolipopp",
      "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16506
      ]
@@ -8839,7 +8818,7 @@
      "fight": 4,
      "player": "Otixx",
      "realm": "Firemaw",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16506
      ]
@@ -8849,17 +8828,19 @@
      "fight": 6,
      "player": "Robrro",
      "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16506
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8887,23 +8868,21 @@
      "fight": 26,
      "player": "丨满船清梦丨",
      "realm": "哈霍兰"
-    }
-   ],
-   "refused": [
+    },
     {
      "report": "yYf21Q9dZJxFGWB8",
      "fight": 47,
      "player": "Kipr",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 2,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "2 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8921,6 +8900,28 @@
    "archive_depth": 3,
    "admitted": [
     {
+     "report": "D1Lfc6T3qZvFYJnV",
+     "fight": 16,
+     "player": "Trollussy",
+     "realm": "Smolderweb",
+     "exclusion_neutral": true,
+     "applied_exclusions": [
+      16036,
+      16037
+     ]
+    },
+    {
+     "report": "TjxqrHfBXDk68P3m",
+     "fight": 15,
+     "player": "Stradivari",
+     "realm": "Whitemane",
+     "exclusion_neutral": true,
+     "applied_exclusions": [
+      16036,
+      16037
+     ]
+    },
+    {
      "report": "kMgL9VNy1dRC6a4m",
      "fight": 37,
      "player": "不是冰法",
@@ -8933,35 +8934,12 @@
     }
    ],
    "refused": [],
-   "unverified": [
-    {
-     "report": "D1Lfc6T3qZvFYJnV",
-     "fight": 16,
-     "player": "Trollussy",
-     "realm": "Smolderweb",
-     "reason": "arithmetic mismatch under the untested production exclusions",
-     "applied_exclusions": [
-      16036,
-      16037
-     ]
-    },
-    {
-     "report": "TjxqrHfBXDk68P3m",
-     "fight": 15,
-     "player": "Stradivari",
-     "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
-     "applied_exclusions": [
-      16036,
-      16037
-     ]
-    }
-   ],
-   "admitted_distinct_players": 1,
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "1 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -8977,15 +8955,13 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [],
-   "unverified": [
+   "admitted": [
     {
      "report": "1WFAxvY6z48tcnjg",
      "fight": 17,
      "player": "Loxosceles",
      "realm": "Rattlegore",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16803
      ]
@@ -8995,7 +8971,7 @@
      "fight": 29,
      "player": "Trixyz",
      "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16803
      ]
@@ -9005,17 +8981,19 @@
      "fight": 29,
      "player": "Kryotik",
      "realm": "Whitemane",
-     "reason": "arithmetic mismatch under the untested production exclusions",
+     "exclusion_neutral": true,
      "applied_exclusions": [
       16803
      ]
     }
    ],
-   "admitted_distinct_players": 0,
+   "refused": [],
+   "unverified": [],
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "admission-missing",
-   "reason": "unverified: no admission available yet"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -9031,36 +9009,33 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "ZQnbacXytm24Y6NC",
      "fight": 41,
      "player": "Tesnjak",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "qmr6QkgK7VJ8dv9h",
      "fight": 35,
      "player": "Souldoubt",
-     "realm": "Smolderweb",
-     "reason": "published DPS contradicts raw"
+     "realm": "Smolderweb"
     },
     {
      "report": "qmr6QkgK7VJ8dv9h",
      "fight": 35,
      "player": "Dats",
-     "realm": "Smolderweb",
-     "reason": "published DPS contradicts raw"
+     "realm": "Smolderweb"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -9121,36 +9096,33 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "VRLZBdKqmWyP1XpM",
      "fight": 9,
      "player": "Trollussy",
-     "realm": "Smolderweb",
-     "reason": "published DPS contradicts raw"
+     "realm": "Smolderweb"
     },
     {
      "report": "jPBcQJDZ2M17bNYm",
      "fight": 7,
      "player": "Iggynite",
-     "realm": "Anathema",
-     "reason": "published DPS contradicts raw"
+     "realm": "Anathema"
     },
     {
      "report": "jmyLvMY7Rr3FfVTp",
      "fight": 7,
      "player": "Stradivari",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -9172,30 +9144,27 @@
      "fight": 34,
      "player": "热血青年",
      "realm": "哈霍兰"
-    }
-   ],
-   "refused": [
+    },
     {
      "report": "R7rG1K42WxDLancy",
      "fight": 43,
      "player": "Tesnjak",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "VQZtWbq72xzBcJmP",
      "fight": 8,
      "player": "Frostfumes",
-     "realm": "Thunderfury",
-     "reason": "published DPS contradicts raw"
+     "realm": "Thunderfury"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 1,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "1 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -9211,22 +9180,21 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "A823vLQHxVXkTrKp",
      "fight": 17,
      "player": "Tesnjak",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "A823vLQHxVXkTrKp",
      "fight": 17,
      "player": "Tesnjaak",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
-    },
+     "realm": "Firemaw"
+    }
+   ],
+   "refused": [
     {
      "report": "FVMnr4q9Lzf78mp6",
      "fight": 14,
@@ -9236,11 +9204,11 @@
     }
    ],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 2,
    "minimum": 3,
    "needs_followup": true,
    "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "reason": "2 admitted comparisons, fewer than 3"
   },
   {
    "configuration": {
@@ -9256,36 +9224,33 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "M1pK96JwzAPGNjgq",
      "fight": 30,
      "player": "Englaivedpls",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     },
     {
      "report": "fvZD9BMR463JkGhg",
      "fight": 33,
      "player": "Stradivari",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     },
     {
      "report": "fvZD9BMR463JkGhg",
      "fight": 33,
      "player": "Mouseratx",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -9301,36 +9266,33 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "LFxqVYHjXJtMg1hm",
      "fight": 23,
      "player": "Souldoubt",
-     "realm": "Smolderweb",
-     "reason": "published DPS contradicts raw"
+     "realm": "Smolderweb"
     },
     {
      "report": "Th8b1WNPRXfdLHqv",
      "fight": 26,
      "player": "Tesnjaak",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     },
     {
      "report": "Th8b1WNPRXfdLHqv",
      "fight": 26,
      "player": "Tesnjak",
-     "realm": "Firemaw",
-     "reason": "published DPS contradicts raw"
+     "realm": "Firemaw"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -9346,36 +9308,33 @@
     "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
    },
    "archive_depth": 3,
-   "admitted": [],
-   "refused": [
+   "admitted": [
     {
      "report": "gXhKF4TkD1a8wBfx",
      "fight": 25,
      "player": "Jajawarrior",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     },
     {
      "report": "gXhKF4TkD1a8wBfx",
      "fight": 25,
      "player": "Zulan",
-     "realm": "Whitemane",
-     "reason": "published DPS contradicts raw"
+     "realm": "Whitemane"
     },
     {
      "report": "qpfV7ZhNK3xc2bGW",
      "fight": 25,
      "player": "Loxosceles",
-     "realm": "Rattlegore",
-     "reason": "published DPS contradicts raw"
+     "realm": "Rattlegore"
     }
    ],
+   "refused": [],
    "unverified": [],
-   "admitted_distinct_players": 0,
+   "admitted_distinct_players": 3,
    "minimum": 3,
-   "needs_followup": true,
-   "followup": "more-comparisons",
-   "reason": "0 admitted comparisons, fewer than 3"
+   "needs_followup": false,
+   "followup": null,
+   "reason": null
   },
   {
    "configuration": {
@@ -22609,9 +22568,19 @@
    "archive_depth": 3,
    "admitted": [
     {
-     "report": "jTDpHvLAqF6cC2y4",
-     "fight": 11,
-     "player": "三月灬初七丶",
+     "report": "VrgRJbPk7KL8XtNa",
+     "fight": 10,
+     "player": "王方晗日",
+     "realm": "哈霍兰",
+     "exclusion_neutral": true,
+     "applied_exclusions": [
+      16506
+     ]
+    },
+    {
+     "report": "nfJFXWcVM6G4NBHg",
+     "fight": 5,
+     "player": "王佰万",
      "realm": "哈霍兰",
      "exclusion_neutral": true,
      "applied_exclusions": [
@@ -22622,19 +22591,9 @@
    "refused": [],
    "unverified": [
     {
-     "report": "VrgRJbPk7KL8XtNa",
-     "fight": 10,
-     "player": "王方晗日",
-     "realm": "哈霍兰",
-     "reason": "arithmetic mismatch under the untested production exclusions",
-     "applied_exclusions": [
-      16506
-     ]
-    },
-    {
-     "report": "nfJFXWcVM6G4NBHg",
-     "fight": 5,
-     "player": "王佰万",
+     "report": "jTDpHvLAqF6cC2y4",
+     "fight": 11,
+     "player": "三月灬初七丶",
      "realm": "哈霍兰",
      "reason": "arithmetic mismatch under the untested production exclusions",
      "applied_exclusions": [
@@ -22642,11 +22601,11 @@
      ]
     }
    ],
-   "admitted_distinct_players": 1,
+   "admitted_distinct_players": 2,
    "minimum": 3,
    "needs_followup": true,
    "followup": "more-comparisons",
-   "reason": "1 admitted comparisons, fewer than 3"
+   "reason": "2 admitted comparisons, fewer than 3"
   },
   {
    "configuration": {
@@ -23842,7 +23801,7 @@
    "reason": null
   }
  ],
- "needs_followup": 177,
+ "needs_followup": 155,
  "limits": [
   "Meeting the minimum does not make a cell complete.",
   "Unverified comparisons are not counted as zero valid players.",

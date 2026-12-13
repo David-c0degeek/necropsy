@@ -1,0 +1,117 @@
+{
+  "version": 3,
+  "rule": "naxx-sapphiron-fire-mage-alliance-dps-v1",
+  "scope": {
+    "encounter_id": 51119,
+    "class_id": 4,
+    "category": "Fire",
+    "metric": "dps",
+    "faction": "Alliance"
+  },
+  "method": "Freezer admission (scripts/freeze_dps_ranking.py) through the comparison follow-up register; the golden test re-enumerates every row from raw pages without freezer, analyzer or metric code. A row is consistent when |ranked * 1000 / duration - published| < 10^-(published decimals) and the ranking duration equals the fight duration.",
+  "archive": {
+    "path": "tests/golden/raids/raw/naxx-production-20261111/62428883-2006-20261104T171719.zip",
+    "sha256": "b887a4cf00d399171bf15023caae084a8eea139c3886ec76e4fbb29c3c3ab370"
+  },
+  "dispositions": {
+    "n": 3,
+    "k": 3,
+    "r": 0,
+    "c": 0
+  },
+  "rows": [
+    {
+      "id": "ChqVy8AacMbt2ZP7-33-22",
+      "purpose": "policy-scope",
+      "report": "ChqVy8AacMbt2ZP7",
+      "fight": 33,
+      "actor": 22,
+      "player": "Notcoffi",
+      "realm": "Whitemane",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51119_Sapphiron.json",
+      "page": 1,
+      "row": 2,
+      "owned_actor_ids": [
+        57
+      ],
+      "duration_ms": 19422,
+      "published": "9717.43",
+      "totals": {
+        "raw": 314067,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 188732,
+        "ignite": 250671
+      },
+      "residual": "3727/971100",
+      "catalog_pets_out_of_scope": [
+        {
+          "pet": 132,
+          "rule": "catalog-pet-absent-from-fight-v1",
+          "pages": [
+            "e45aafc91c45a6b185a091de1294d81c90152e3d0789f7e3c2e87d1d7e9bc300"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GdwvxN4J6Qjmy8Fa-32-9",
+      "purpose": "policy-scope",
+      "report": "GdwvxN4J6Qjmy8Fa",
+      "fight": 32,
+      "actor": 9,
+      "player": "Hetfièld",
+      "realm": "Bigglesworth",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51119_Sapphiron.json",
+      "page": 1,
+      "row": 4,
+      "owned_actor_ids": [],
+      "duration_ms": 17973,
+      "published": "9156.68",
+      "totals": {
+        "raw": 58895,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 164573,
+        "ignite": 0
+      },
+      "residual": "-241/449325"
+    },
+    {
+      "id": "M69TZ7GrpCQc1kJV-2-20",
+      "purpose": "policy-scope",
+      "report": "M69TZ7GrpCQc1kJV",
+      "fight": 2,
+      "actor": 20,
+      "player": "阿光三号",
+      "realm": "哈霍兰",
+      "kind": "cohort",
+      "faction": "Alliance",
+      "faction_status": "observed",
+      "status": "arithmetic-match",
+      "leaderboard_member": "leaderboards/51119_Sapphiron.json",
+      "page": 1,
+      "row": 3,
+      "owned_actor_ids": [],
+      "duration_ms": 22681,
+      "published": "9278.38",
+      "totals": {
+        "raw": 283674,
+        "self": 0,
+        "excluded": 0,
+        "ranked": 210443,
+        "ignite": 201475
+      },
+      "residual": "3161/1134050"
+    }
+  ],
+  "refusals": []
+}
