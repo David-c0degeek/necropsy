@@ -39,7 +39,18 @@ uv run pytest -m golden
 ```
 
 The raw export is about 80 MB and requires authorized LFS access. The golden
-CI workflow is manual, avoiding that download on every push. Acceptance checks
+CI workflow is manual, avoiding that download on every push.
+
+New raw evidence is no longer added to Git LFS. It lives in the maintainer's
+NAS evidence store, pinned by `tests/golden/raids/evidence-store.json` (path,
+SHA-256 and size). With SSH access to that store:
+
+```sh
+uv run python scripts/evidence_store.py fetch
+uv run python scripts/evidence_store.py verify
+```
+
+`put PATH...` adds a file; an existing pin never changes. Acceptance checks
 the register rather than replaying raw events; run golden verification too when
 changing facts or rules.
 
