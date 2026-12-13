@@ -176,7 +176,7 @@ class V1Snapshot(V0Snapshot):
                     report,
                     e["player"],
                     next(iter(servers)) if len(servers) == 1 else None,
-                    CLASS_NAMES[live.subject.class_id],
+                    self._class_name(),
                 )
                 if actor is None:
                     raise SnapshotError("combatant context actor cannot be resolved")
@@ -253,12 +253,8 @@ class V1Snapshot(V0Snapshot):
             ):
                 raise SnapshotError(f"{member}: original and combined fight bounds/revision differ")
             for p in fight.participants:
-                actor, _ = player_actor(
-                    report, p.player, p.server, CLASS_NAMES[self._file().subject.class_id]
-                )
-                other, _ = player_actor(
-                    combined, p.player, p.server, CLASS_NAMES[self._file().subject.class_id]
-                )
+                actor, _ = player_actor(report, p.player, p.server, self._class_name())
+                other, _ = player_actor(combined, p.player, p.server, self._class_name())
                 if actor is None or actor != other:
                     raise SnapshotError(f"{member}: fight metadata actor differs")
             found.add((fight.reportID, fight.fightID))
@@ -267,6 +263,14 @@ class V1Snapshot(V0Snapshot):
             fid = report["fights"][0]["id"]
             if (report["code"], fid) not in found:
                 yield member, report
+
+    def _class_name(self) -> str:
+        """The class every participant must belong to."""
+        return CLASS_NAMES[self._file().subject.class_id]
+
+    def _faction(self) -> Faction:
+        """The faction every same-faction participant must belong to."""
+        return _FACTIONS[self._file().subject.faction]
 
     def _file(self) -> LiveSnapshotFile:
         if self._live is None:
@@ -405,7 +409,7 @@ class V1Snapshot(V0Snapshot):
         codes = {f.reportID for f in live.fights}
         if codes != set(sets):
             raise SnapshotError("report sets do not match the fights' reports")
-        subject_faction = _FACTIONS[live.subject.faction]
+        subject_faction = self._faction()
         for code, rset in sets.items():
             report = self._bundle(code)
             if rset.endpoint != live.endpoint:
@@ -433,12 +437,10 @@ class V1Snapshot(V0Snapshot):
                 for p in f.participants:
                     if fights[f.fightID].get("encounterID") != p.encounterID:
                         raise SnapshotError(f"{code} fight {f.fightID} is another encounter")
-                    actor, why = player_actor(
-                        report, p.player, p.server, CLASS_NAMES[live.subject.class_id]
-                    )
+                    actor, why = player_actor(report, p.player, p.server, self._class_name())
                     if actor is None:
                         raise SnapshotError(f"{p.player} in {code} fight {f.fightID}: {why}")
-                    verdict = faction_verdict(report, actor, CLASS_NAMES[live.subject.class_id])
+                    verdict = faction_verdict(report, actor, self._class_name())
                     if verdict.status != "observed" or verdict.faction is None:
                         raise SnapshotError(
                             f"{p.player}'s faction is not observed: {verdict.reason}"
@@ -641,9 +643,7 @@ class V1Snapshot(V0Snapshot):
             base = f"events/{f.reportID}/fight_{f.fightID}/"
             dirs = self._dirs_under(base)
             for p in f.participants:
-                actor_id, why = player_actor(
-                    report, p.player, p.server, CLASS_NAMES[live.subject.class_id]
-                )
+                actor_id, why = player_actor(report, p.player, p.server, self._class_name())
                 if actor_id is None:
                     raise SnapshotError(f"{p.player}: {why}")
                 mine = [d for d in dirs if d.startswith(f"player_{actor_id}_")]

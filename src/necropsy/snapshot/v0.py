@@ -130,7 +130,7 @@ class V0Snapshot:
         self._archive = archive
         self._names = archive.names()
         self._issues: list[str] = []
-        self._descriptor = self._build_descriptor()
+        self._fights, self._source_errors = self._selection()
         self._prefixes: dict[_StreamKey, str] = {}
         self._expected = self._build_expected_streams()
         self._check_members()
@@ -139,6 +139,11 @@ class V0Snapshot:
 
     def descriptor(self) -> SnapshotDescriptor:
         return self._descriptor
+
+    def _selection(self) -> tuple[tuple[SelectedFight, ...], tuple[dict[str, Any], ...]]:
+        """The selected fights and source errors every stream proof reads."""
+        self._descriptor = self._build_descriptor()
+        return self._descriptor.fights, self._descriptor.source_errors
 
     def _build_descriptor(self) -> SnapshotDescriptor:
         manifest = self._archive.read_json("manifest.json")
@@ -221,7 +226,7 @@ class V0Snapshot:
     # -- reports and rankings --------------------------------------------------
 
     def _report_codes(self) -> list[str]:
-        return sorted({f.report_code for f in self._descriptor.fights})
+        return sorted({f.report_code for f in self._fights})
 
     def reports(self) -> Iterator[dict[str, Any]]:
         for code in self._report_codes():
@@ -237,7 +242,7 @@ class V0Snapshot:
 
     def _ranking_scope(self) -> set[str]:
         """Boss names whose ranking documents are in scope."""
-        return {p.boss for f in self._descriptor.fights for p in f.participants}
+        return {p.boss for f in self._fights for p in f.participants}
 
     def rankings(self) -> Iterator[tuple[str, dict[str, Any]]]:
         bosses = self._ranking_scope()
@@ -267,7 +272,7 @@ class V0Snapshot:
 
     def _build_expected_streams(self) -> list[StreamRef]:
         refs: dict[tuple[Any, ...], StreamRef] = {}
-        for fight in self._descriptor.fights:
+        for fight in self._fights:
             base = _fight_dir(fight.report_code, fight.fight_id)
             dirs = self._dirs_under(base)
             player_dirs = {
@@ -438,7 +443,7 @@ class V0Snapshot:
         return StreamRead(ref, status, len(pages), events, ambiguities, detail)
 
     def _source_error(self, ref: StreamRef) -> str | None:
-        for err in self._descriptor.source_errors:
+        for err in self._source_errors:
             if err.get("report") != ref.report_code:
                 continue
             fights = err.get("fightIDs") or [err.get("fightID")]
@@ -464,7 +469,7 @@ class V0Snapshot:
     # -- issues ----------------------------------------------------------------
 
     def _check_members(self) -> None:
-        in_scope = {_fight_dir(f.report_code, f.fight_id) for f in self._descriptor.fights}
+        in_scope = {_fight_dir(f.report_code, f.fight_id) for f in self._fights}
         listed = {p.rsplit("/", 1)[0] + "/" for p in self._prefixes.values()}
         for name in self._names:
             if name in self._top_level:

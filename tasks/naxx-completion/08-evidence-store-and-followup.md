@@ -44,3 +44,40 @@ nas").
 | PM-56 | Medium | Golden tests silently skip when store objects are absent | Missing objects fail with the fetch command in the message |
 | PM-57 | Medium | Supplement captures compete with the campaign for WCL quota | No live use before 08.7; serialized under one account owner |
 | PM-58 | Medium | Windows writers change pinned bytes (CRLF) | Objects are binary; manifest written with LF; CRLF gate |
+
+## 08.3 result (2026-12-13)
+
+Two neutral hooks, no behaviour change:
+
+- `V0Snapshot._selection()` returns the selected fights and source errors
+  (by default from `_build_descriptor()`); every stream method reads
+  `self._fights` / `self._source_errors` instead of the descriptor.
+- `V1Snapshot._class_name()` and `_faction()` replace the six direct
+  `live.subject` reads in the proof paths (`_prove_actors`, `_check_reports`,
+  `scoped_reports`, `combatant_contexts`).
+
+## 08.4 design notes (for the next session)
+
+- Writer: reuse `v1_writer.build_members(acquisition, store)` for the raw
+  members and proofs of the candidates, then replace the marker with the
+  supplement marker. No second writer of raw members.
+- Marker: the V4 proof body (zone, endpoint, fights with `kind: "top"`
+  participants only, bosses with cohort entries only, streams,
+  encounter_streams, report_sets, limitations) plus the D023 fields (source,
+  contract, cell, ledger, budget, candidates, stop, source_admitted), and no
+  `subject`, `top_n` or `cohort`.
+- Typing: split a subject-free base model (`LiveProofs`) out of
+  `LiveSnapshotFile`/`V2`/`V3`/`V4` so the proof methods take `LiveProofs`;
+  `LiveSnapshotFile` adds subject, cohort and top_n. Narrowing `subject` in a
+  subclass is not allowed (Liskov), so the split is required.
+- Reader: `SupplementReader(V4Snapshot)` overrides `_file` (supplement model),
+  `_selection` (fights from the marker; no descriptor), `descriptor()` (raises
+  SnapshotError), `_class_name`/`_faction` (from `cell`), `_canonical` (zone
+  and encounter names, no subject) and runs the D023 relationship checks from the
+  parked patch (`workspace/parked-d023-20261027/slice-a.patch`,
+  `_relationships`). `open_snapshot` refuses the supplement kind.
+- Freezer: `compute` accepts the supplement kind and binds the spec to the
+  candidate row and the cell (parked patch hunk, rebased on D028–D033 and v4).
+- Acquisition: `acquire._acquire_comparisons` and `Run` already take one
+  candidate at a time; the orchestrator (08.5) drives them without a subject
+  entry.
