@@ -154,10 +154,15 @@ class V4Snapshot(V3Snapshot):
         assert derivation is not None
         parents = [
             p
-            for p in self._file().encounter_streams
+            for p in self._proofs().encounter_streams
             if (p.report, p.fight, p.role) == (code, fight, "encounter")
         ]
-        if len(parents) != 1 or parents[0].identity is None or parents[0].derivation is not None:
+        if (
+            len(parents) != 1
+            or not isinstance(parents[0], EncounterStreamV4)
+            or parents[0].identity is None
+            or parents[0].derivation is not None
+        ):
             raise SnapshotError("projection needs one requested encounter-All parent")
         parent = parents[0]
         if derivation.parent != parent.identity or derivation.parent_pages != parent.pages:

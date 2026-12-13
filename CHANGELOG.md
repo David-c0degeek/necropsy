@@ -8,6 +8,11 @@ Development changes appear under **Unreleased** until built and published.
 
 ## Unreleased
 
+- Development: a follow-up supplement archive (`necropsy.live-supplement`) can hold
+  extra comparison candidates for one ranking cell. Its reader proves raw evidence like
+  format 4 and binds every candidate to the saved leaderboard; snapshot readers refuse
+  it. The DPS/HPS freezer accepts it for its listed candidates. Nothing captures
+  supplements yet.
 - Rankings-bearing Warcraft Logs queries wait up to 240 s per request instead
   of 30 s. Abandoned slow requests were still billed, so retrying them paid
   for the same database work several times per report.

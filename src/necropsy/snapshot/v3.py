@@ -88,7 +88,7 @@ class V3Snapshot(V2Snapshot):
             raise SnapshotError(f"stream {key}: only target streams may be derived")
         parents = [
             p
-            for p in self._file().encounter_streams
+            for p in self._proofs().encounter_streams
             if (p.report, p.fight, p.role) == (code, fight, "encounter")
         ]
         if len(parents) != 1:

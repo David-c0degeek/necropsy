@@ -21,7 +21,7 @@ from necropsy.snapshot.model import (
     StreamRef,
     StreamStatus,
 )
-from necropsy.snapshot.v1 import MARKER, LiveSnapshotFile, V1Snapshot, _Strict
+from necropsy.snapshot.v1 import MARKER, LiveProofs, LiveSnapshotFile, V1Snapshot, _Strict
 
 FORMAT = "necropsy-live-snapshot-v2"
 
@@ -37,7 +37,11 @@ class EncounterStream(_Strict):
     meta: dict[str, Any]
 
 
-class LiveSnapshotFileV2(LiveSnapshotFile):
+class LiveProofsV2(LiveProofs):
+    encounter_streams: tuple[EncounterStream, ...]
+
+
+class LiveSnapshotFileV2(LiveSnapshotFile, LiveProofsV2):
     formatVersion: int = Field(ge=2, le=2)
     encounter_streams: tuple[EncounterStream, ...]
 
@@ -64,6 +68,9 @@ class V2Snapshot(V1Snapshot):
                 raise SnapshotError(f"{MARKER} is not a valid live snapshot v2: {error}") from None
         assert isinstance(self._live, LiveSnapshotFileV2)
         return self._live
+
+    def _proofs(self) -> LiveProofsV2:
+        return self._file()
 
     def _canonical(self, live: LiveSnapshotFile) -> None:
         super()._canonical(live)
@@ -96,7 +103,7 @@ class V2Snapshot(V1Snapshot):
                     role=ActorRole(p.role),
                     direction=Direction.ALL,
                 )
-                for p in self._file().encounter_streams
+                for p in self._proofs().encounter_streams
             ),
         ]
 
@@ -106,7 +113,7 @@ class V2Snapshot(V1Snapshot):
         proof = next(
             (
                 p
-                for p in self._file().encounter_streams
+                for p in self._proofs().encounter_streams
                 if (p.report, p.fight, p.role, p.actor_id, p.direction)
                 == (
                     ref.report_code,
@@ -123,11 +130,11 @@ class V2Snapshot(V1Snapshot):
         return self._read_pages(ref, self._names_for(proof))
 
     def _prove_encounter_streams(self) -> None:
-        proofs = self._file().encounter_streams
+        proofs = self._proofs().encounter_streams
         keys = {(p.report, p.fight, p.role) for p in proofs}
         wanted = {
             (f.reportID, f.fightID, role)
-            for f in self._file().fights
+            for f in self._proofs().fights
             for role in ("encounter", "critical")
         }
         if len(keys) != len(proofs) or keys != wanted:
@@ -148,7 +155,7 @@ class V2Snapshot(V1Snapshot):
         if actual != listed:
             raise SnapshotError("encounter members differ from certified page scope")
         refs = self.expected_streams()
-        for fight in self._file().fights:
+        for fight in self._proofs().fights:
             scoped = [
                 r for r in refs if (r.report_code, r.fight_id) == (fight.reportID, fight.fightID)
             ]

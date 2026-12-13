@@ -988,3 +988,91 @@ def test_crediting_the_logged_ignite_owner_contradicts_the_published_amount(
 def test_an_ignite_split_without_encounter_pages_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="encounter scope not unique"):
         dps.compute(ignite_case(tmp_path, scope=False), tmp_path)
+
+
+def supplement_case(tmp_path: Path, mutation: str = "") -> dict[str, Any]:
+    """The same capture as a follow-up supplement listing its one candidate (D023)."""
+    spec = case(tmp_path)
+    path = tmp_path / spec["archive"]
+    with zipfile.ZipFile(path) as z:
+        files = {n: z.read(n) for n in z.namelist()}
+    base = json.loads(files["necropsy-snapshot.json"])
+    candidate = {
+        "name": spec["player"],
+        "server": spec["realm"],
+        "report": spec["report"],
+        "fight": spec["fight"],
+        "actor_id": spec["actor"],
+        "admission": "admitted",
+        "reason": None,
+        "leaderboard_member": spec["leaderboard_member"],
+        "page": spec["page"],
+        "row": spec["row"],
+    }
+    if mutation == "unlisted":
+        candidate["name"] = "SomeoneElse"
+    cell = {
+        "zone_id": 2006,
+        "partition": 1,
+        "class_id": 11 if mutation == "class" else 2,
+        "category": "Feral" if mutation == "category" else spec["category"],
+        "metric": "dps",
+        "faction": "Alliance",
+        "encounter_id": spec["encounter"],
+    }
+    boss = base["bosses"][0]
+    for name, value in {
+        "faction": "Horde" if mutation == "faction" else "Alliance",
+        "zone": 2006,
+        "encounter": spec["encounter"],
+    }.items():
+        boss["key"][name] = {"status": "enforced", "value": value}
+    marker = {
+        "kind": "necropsy.live-supplement",
+        "formatVersion": 1,
+        "stream_format": 1 if mutation == "stream_format" else 2,
+        "cell": cell,
+        "candidates": [candidate, candidate] if mutation == "twice" else [candidate],
+        "zone": {"id": 2006, "name": "Naxxramas", "partition": 2 if mutation == "zone" else 1},
+        "endpoint": base["endpoint"],
+        "fights": base["fights"],
+        "bosses": [boss],
+        "streams": base["streams"],
+        "report_sets": base["report_sets"],
+    }
+    if mutation == "subject":
+        marker["subject"] = {"name": "Example"}
+    files["necropsy-snapshot.json"] = json.dumps(marker).encode()
+    with zipfile.ZipFile(path, "w") as z:
+        for name, raw in files.items():
+            z.writestr(name, raw)
+    return spec | {"sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def test_a_supplement_candidate_gets_the_same_independent_arithmetic(tmp_path: Path) -> None:
+    (tmp_path / "live").mkdir()
+    (tmp_path / "supplement").mkdir()
+    live = dps.compute(case(tmp_path / "live"), tmp_path / "live")
+    supplement = dps.compute(supplement_case(tmp_path / "supplement"), tmp_path / "supplement")
+    assert supplement["totals"] == live["totals"] and supplement["residual"] == live["residual"]
+
+
+@pytest.mark.parametrize(
+    ("mutation", "reason"),
+    [
+        ("unlisted", "candidate not uniquely listed in supplement"),
+        ("twice", "candidate not uniquely listed in supplement"),
+        ("class", "supplement cell mismatch"),
+        ("category", "supplement cell mismatch"),
+        ("zone", "supplement cell mismatch"),
+        ("faction", "snapshot selected faction mismatch"),
+        ("subject", "unsupported supplement"),
+        ("stream_format", "unsupported supplement"),
+    ],
+)
+def test_a_supplement_without_its_candidate_or_cell_is_refused(
+    tmp_path: Path, mutation: str, reason: str
+) -> None:
+    spec = supplement_case(tmp_path, mutation)
+    with pytest.raises(ValueError, match=reason):
+        dps.compute(spec, tmp_path)

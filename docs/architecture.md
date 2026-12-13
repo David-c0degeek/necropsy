@@ -137,6 +137,13 @@ stream identities and page proofs. The writer reads back its finished archive
 before publishing the ZIP, member manifest and checksum companions under a set
 lock. A malformed live marker never falls back to the historical reader.
 
+A follow-up supplement (`necropsy.live-supplement`, development only) holds extra
+comparison candidates for one class, category, metric, faction, zone, partition
+and encounter. It has no subject or cohort, so `open_snapshot` refuses it. Its
+reader runs the same raw proofs as format 4. It also requires its ledger to be
+the saved leaderboard rows in order, and its candidates, participants and
+complete entries to be the same players one for one.
+
 The database is disposable derived state. Schema 2 records origin mode,
 limitations and acquisition provenance. An older database is rebuilt from the
 same verified archive rather than migrated in place. Archive identity, open WAL

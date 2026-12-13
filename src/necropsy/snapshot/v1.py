@@ -54,6 +54,8 @@ COHORT = "same-faction-deep"
 _FACTIONS = {"Alliance": Faction.ALLIANCE, "Horde": Faction.HORDE}
 MARKER = "necropsy-snapshot.json"
 KIND = "necropsy.live-snapshot"
+SUPPLEMENT_KIND = "necropsy.live-supplement"
+"""A follow-up supplement (`necropsy.snapshot.supplement`): never opened as a snapshot."""
 FORMAT_VERSION = 1
 FORMAT = "necropsy-live-snapshot-v1"
 
@@ -124,23 +126,32 @@ class LiveReportSet(_Strict):
     """SHA-256 of the canonical acquired report object wrapped in reports/<code>/bundle.json."""
 
 
-class LiveSnapshotFile(_Strict):
-    kind: Literal["necropsy.live-snapshot"]
-    formatVersion: int = Field(ge=FORMAT_VERSION, le=FORMAT_VERSION)
-    subject: LiveSubject
+class LiveProofs(_Strict):
+    """What the raw proofs read: selected fights, boss records, stream and report provenance.
+
+    Subject-free, so an archive of comparison candidates only (a follow-up
+    supplement) is proven by the same code as a snapshot.
+    """
+
     zone: LiveZone
-    cohort: str
-    top_n: int = Field(gt=0)
     endpoint: Literal["client", "user"]
-    cross_faction: bool
-    comparison_order: tuple[int, ...] = ()
-    metadata_order: tuple[int, ...] = ()
-    stopped: str | None
     fights: tuple[LiveFight, ...]
     bosses: tuple[dict[str, Any], ...]
     streams: tuple[LiveStream, ...]
     report_sets: tuple[LiveReportSet, ...]
     limitations: tuple[str, ...]
+
+
+class LiveSnapshotFile(LiveProofs):
+    kind: Literal["necropsy.live-snapshot"]
+    formatVersion: int = Field(ge=FORMAT_VERSION, le=FORMAT_VERSION)
+    subject: LiveSubject
+    cohort: str
+    top_n: int = Field(gt=0)
+    cross_faction: bool
+    comparison_order: tuple[int, ...] = ()
+    metadata_order: tuple[int, ...] = ()
+    stopped: str | None
 
 
 class V1Snapshot(V0Snapshot):
@@ -157,7 +168,7 @@ class V1Snapshot(V0Snapshot):
         list(self.combatant_contexts())
 
     def combatant_contexts(self) -> Iterator[tuple[str, dict[str, Any]]]:
-        live = self._file()
+        live = self._proofs()
         for boss in live.bosses:
             for e in [boss.get("subject"), *(boss.get("cohort") or []), boss.get("cross_faction")]:
                 if not e or e.get("status") != "complete":
@@ -215,7 +226,7 @@ class V1Snapshot(V0Snapshot):
     def scoped_reports(self) -> Iterator[tuple[str, dict[str, Any]]]:
         """Validate original fight generations before using any scoped metadata."""
         generations: dict[tuple[str, int], dict[str, Any]] = {}
-        for boss in self._file().bosses:
+        for boss in self._proofs().bosses:
             entries = [boss.get("subject"), *(boss.get("cohort") or []), boss.get("cross_faction")]
             for e in entries:
                 if e and e.get("status") == "complete" and e.get("bundle_generation"):
@@ -225,7 +236,7 @@ class V1Snapshot(V0Snapshot):
                         raise SnapshotError("fight metadata generations disagree")
                     generations[key] = generation
         found = set()
-        for fight in self._file().fights:
+        for fight in self._proofs().fights:
             member = f"reports/{fight.reportID}/fight_{fight.fightID}.json"
             if member not in self._archive:
                 continue
@@ -236,7 +247,7 @@ class V1Snapshot(V0Snapshot):
             original = self._archive.read_json(member)
             report = original.get("report") or {}
             if (
-                original.get("endpoint") != self._file().endpoint
+                original.get("endpoint") != self._proofs().endpoint
                 or report.get("code") != fight.reportID
                 or report.get("revision") != generation.get("revision")
                 or generation.get("report") != fight.reportID
@@ -263,6 +274,17 @@ class V1Snapshot(V0Snapshot):
             fid = report["fights"][0]["id"]
             if (report["code"], fid) not in found:
                 yield member, report
+
+    def _proofs(self) -> LiveProofs:
+        """The marker the raw proofs read."""
+        return self._file()
+
+    def _cross_faction(self) -> bool:
+        """Whether one other-faction #1 ranked entry may be selected."""
+        return self._file().cross_faction
+
+    def _subject_name(self) -> str:
+        return self._file().subject.name
 
     def _class_name(self) -> str:
         """The class every participant must belong to."""
@@ -401,7 +423,7 @@ class V1Snapshot(V0Snapshot):
             raise SnapshotError(f"{member} has no report {code}")
         return report
 
-    def _check_reports(self, live: LiveSnapshotFile) -> None:
+    def _check_reports(self, live: LiveProofs) -> None:
         """Each fight and participant against the acquired combined report it came from."""
         sets = {s.report: s for s in live.report_sets}
         if len(sets) != len(live.report_sets):
@@ -446,16 +468,17 @@ class V1Snapshot(V0Snapshot):
                             f"{p.player}'s faction is not observed: {verdict.reason}"
                         )
                     same = verdict.faction is subject_faction
-                    ceiling = live.cross_faction and p.kind == "top" and p.leaderboardPosition == 1
+                    ceiling = (
+                        self._cross_faction() and p.kind == "top" and p.leaderboardPosition == 1
+                    )
                     if not same and not ceiling:
                         raise SnapshotError(f"{p.player} is not the subject's faction")
-                    if p.kind == "you" and (p.player != live.subject.name or not same):
+                    if p.kind == "you" and (p.player != self._subject_name() or not same):
                         raise SnapshotError(f"the subject entry in {code} is not the subject")
 
-    def _build_descriptor(self) -> SnapshotDescriptor:
-        live = self._file()
-        self._canonical(live)
-        self._check_reports(live)
+    @staticmethod
+    def _selected_fights(live: LiveProofs) -> tuple[SelectedFight, ...]:
+        """The marker's fights in report/fight order; none and no participant listed twice."""
         seen: set[tuple[str, int]] = set()
         fights = []
         for f in live.fights:
@@ -486,6 +509,13 @@ class V1Snapshot(V0Snapshot):
                     ),
                 )
             )
+        return tuple(sorted(fights, key=lambda f: (f.report_code, f.fight_id)))
+
+    def _build_descriptor(self) -> SnapshotDescriptor:
+        live = self._file()
+        self._canonical(live)
+        self._check_reports(live)
+        fights = self._selected_fights(live)
         assert self._archive.sha256 is not None
         subject = live.subject
         return SnapshotDescriptor(
@@ -502,7 +532,7 @@ class V1Snapshot(V0Snapshot):
             zone=Zone(id=live.zone.id, name=live.zone.name, partition=live.zone.partition),
             cohort=live.cohort,
             top_n=live.top_n,
-            fights=tuple(sorted(fights, key=lambda f: (f.report_code, f.fight_id))),
+            fights=fights,
             source_fight_count=len(fights),
             source_errors=(),
             mode="live",
@@ -538,10 +568,10 @@ class V1Snapshot(V0Snapshot):
 
     def _ranking_scope(self) -> set[str]:
         """Every requested boss, including those with no acquired fight."""
-        return {str(b.get("boss")) for b in self._file().bosses if b.get("boss")}
+        return {str(b.get("boss")) for b in self._proofs().bosses if b.get("boss")}
 
     def rankings(self) -> Iterator[tuple[str, dict[str, Any]]]:
-        live = self._file()
+        live = self._proofs()
         expected = {b["encounter_id"]: b["boss"] for b in live.bosses}
         for source, document in super().rankings():
             if source.startswith("leaderboards/"):
@@ -586,7 +616,7 @@ class V1Snapshot(V0Snapshot):
         self, key: tuple[str, int, str, int | None, str], identity: dict[str, Any], names: list[str]
     ) -> None:
         """The certified request must be this report revision's exact fight and contract."""
-        live = self._file()
+        live = self._proofs()
         code, fight, role, actor, direction = key
         rset = next((s for s in live.report_sets if s.report == code), None)
         if rset is None:
@@ -632,7 +662,7 @@ class V1Snapshot(V0Snapshot):
 
     def _prove_actors(self) -> None:
         """Each participant's actor dir is the report's actor; pet lists match ownership."""
-        live = self._file()
+        live = self._proofs()
         for f in live.fights:
             report = self._bundle(f.reportID)
             fight = next(
@@ -698,7 +728,7 @@ class V1Snapshot(V0Snapshot):
 
     def _prove_streams(self) -> None:
         """Every participant has its actor; every stream's pages match certified digests."""
-        live = self._file()
+        live = self._proofs()
         proofs: dict[tuple[str, int, str, int, str], LiveStream] = {
             (s.report, s.fight, s.role, s.actor_id, s.direction): s for s in live.streams
         }
@@ -739,6 +769,8 @@ def open_snapshot(archive: VerifiedArchive) -> V0Snapshot:
     """Dispatch explicit live format versions; otherwise read the historical v6 export."""
     if MARKER in archive:
         marker = archive.read_json(MARKER)
+        if isinstance(marker, dict) and marker.get("kind") == SUPPLEMENT_KIND:
+            raise SnapshotError("a follow-up supplement is not a snapshot; it has no subject")
         if (
             isinstance(marker, dict)
             and type(marker.get("formatVersion")) is int

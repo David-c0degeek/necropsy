@@ -27,6 +27,7 @@ import os
 import re
 import unicodedata
 import zipfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -726,44 +727,68 @@ def archive_bytes(members: dict[str, tuple[bytes, EntryOrigin]]) -> bytes:
     return buffer.getvalue()
 
 
-def _validate(out_dir: Path, stem: str, data: bytes, entries: str) -> None:
-    """Open the finished archive with the live reader; any refusal publishes nothing."""
+def write_snapshot(acquisition: Acquisition, store: Cache, out_dir: Path, stem: str) -> Written:
+    """Publish `<stem>.zip`, `<stem>.entries` and `<stem>.sha256` in `out_dir`, or nothing."""
+    return write_members(out_dir, stem, lambda: build_members(acquisition, store), open_snapshot)
+
+
+def write_members(
+    out_dir: Path,
+    stem: str,
+    build: Callable[[], dict[str, tuple[bytes, EntryOrigin]]],
+    read_back: Callable[[VerifiedArchive], object],
+    kind: str = "snapshot",
+) -> Written:
+    """Publish the built members as one archive, only if `read_back` accepts the archive."""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", stem) or stem.startswith("."):
+        raise WriteError(f"unsafe {kind} name {stem!r}")
+    if not out_dir.is_dir() or is_link(out_dir):
+        raise WriteError(f"{out_dir} must be an existing, real directory (not a link)")
+    with item_lock(out_dir / f".{stem}.lock"):
+        return _write_locked(out_dir, stem, build, read_back, kind)
+
+
+def _validate(
+    out_dir: Path,
+    stem: str,
+    data: bytes,
+    entries: str,
+    read_back: Callable[[VerifiedArchive], object],
+    kind: str,
+) -> None:
+    """Open the finished archive with its strict reader; any refusal publishes nothing."""
     check = out_dir / f".{stem}.{os.getpid()}.{os.urandom(4).hex()}.check.zip"
     try:
         with check.open("xb") as handle:
             handle.write(data)
         with VerifiedArchive(check, entries=parse_entries_manifest(entries)) as archive:
-            open_snapshot(archive)
+            read_back(archive)
     except (SnapshotError, ArchiveError) as error:
-        raise WriteError(f"the snapshot would not read back: {error}") from None
+        raise WriteError(f"the {kind} would not read back: {error}") from None
     finally:
         with contextlib.suppress(FileNotFoundError):
             check.unlink()
 
 
-def write_snapshot(acquisition: Acquisition, store: Cache, out_dir: Path, stem: str) -> Written:
-    """Publish `<stem>.zip`, `<stem>.entries` and `<stem>.sha256` in `out_dir`, or nothing."""
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", stem) or stem.startswith("."):
-        raise WriteError(f"unsafe snapshot name {stem!r}")
-    if not out_dir.is_dir() or is_link(out_dir):
-        raise WriteError(f"{out_dir} must be an existing, real directory (not a link)")
-    with item_lock(out_dir / f".{stem}.lock"):
-        return _write_locked(acquisition, store, out_dir, stem)
-
-
-def _write_locked(acquisition: Acquisition, store: Cache, out_dir: Path, stem: str) -> Written:
+def _write_locked(
+    out_dir: Path,
+    stem: str,
+    build: Callable[[], dict[str, tuple[bytes, EntryOrigin]]],
+    read_back: Callable[[VerifiedArchive], object],
+    kind: str,
+) -> Written:
     targets = [out_dir / f"{stem}.zip", out_dir / f"{stem}.entries", out_dir / f"{stem}.sha256"]
     for target in targets:
         if os.path.lexists(target):
-            raise WriteError(f"{target} already exists; snapshots are never replaced")
-    members = build_members(acquisition, store)
+            raise WriteError(f"{target} already exists; {kind}s are never replaced")
+    members = build()
     data = archive_bytes(members)
     digest = hashlib.sha256(data).hexdigest()
     entries = format_entries_manifest(
         EntryDigest(name, len(body), hashlib.sha256(body).hexdigest(), origin)
         for name, (body, origin) in members.items()
     )
-    _validate(out_dir, stem, data, entries)
+    _validate(out_dir, stem, data, entries, read_back, kind)
     contents = [data, entries.encode("utf-8"), f"{digest}  {stem}.zip\n".encode()]
     published: list[tuple[Path, int, int, bytes]] = []
     try:
@@ -804,5 +829,6 @@ __all__ = [
     "archive_bytes",
     "build_members",
     "safe_name",
+    "write_members",
     "write_snapshot",
 ]

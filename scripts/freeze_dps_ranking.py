@@ -148,6 +148,18 @@ def effect_amount(event: dict[str, Any], metric: str) -> int:
 
 
 """Counted event types. A heal event's amount excludes overheal."""
+# WCL Classic Era class IDs (the supplement cell names its class by ID).
+CLASS_IDS = {
+    "Druid": 2,
+    "Hunter": 3,
+    "Mage": 4,
+    "Paladin": 6,
+    "Priest": 7,
+    "Rogue": 8,
+    "Shaman": 9,
+    "Warlock": 10,
+    "Warrior": 11,
+}
 ROLES = {
     "dps": frozenset({"balance-dps", "feral-dps", "feral-tank", "dps", "tank"}),
     "hps": frozenset({"restoration", "healer"}),
@@ -323,12 +335,76 @@ def compute(spec: dict[str, Any], base: Path, metric: str = "dps") -> dict[str, 
             return read_json(content, decimal_text=decimals)
 
         marker = read("necropsy-snapshot.json")
-        require(marker.get("kind") == "necropsy.live-snapshot", "not a live snapshot")
-        require(
-            type(marker.get("formatVersion")) is int and marker["formatVersion"] in (1, 2, 3, 4),
-            "unsupported snapshot version",
-        )
         code, fid, owner = spec["report"], spec["fight"], spec["actor"]
+        supplement = marker.get("kind") == "necropsy.live-supplement"
+        bound: dict[str, Any] = {}
+        if supplement:
+            # A follow-up supplement (D023) holds the same raw proofs for its own
+            # candidates only, bound to one typed cell; it has no subject or cohort.
+            require(
+                type(marker.get("formatVersion")) is int
+                and marker["formatVersion"] == 1
+                and type(marker.get("stream_format")) is int
+                and marker["stream_format"] in (2, 3, 4)
+                and not {"subject", "cohort", "top_n"} & set(marker),
+                "unsupported supplement",
+            )
+            cell, zone = marker.get("cell") or {}, marker.get("zone") or {}
+            require(
+                all(
+                    type(cell.get(k)) is int
+                    for k in ("zone_id", "partition", "class_id", "encounter_id")
+                )
+                and cell["encounter_id"] == spec["encounter"]
+                and cell["class_id"] == CLASS_IDS.get(spec["class"])
+                and cell.get("category") == spec["category"]
+                and cell.get("metric") == metric
+                and cell.get("faction") in ("Alliance", "Horde")
+                and cell["partition"] == 1
+                and (zone.get("id"), zone.get("partition")) == (cell["zone_id"], cell["partition"]),
+                "supplement cell mismatch",
+            )
+            one(
+                [
+                    c
+                    for c in marker.get("candidates") or ()
+                    if (
+                        c.get("name"),
+                        c.get("server"),
+                        c.get("report"),
+                        c.get("fight"),
+                        c.get("actor_id"),
+                        c.get("leaderboard_member"),
+                        c.get("page"),
+                        c.get("row"),
+                    )
+                    == (
+                        spec["player"],
+                        spec["realm"],
+                        code,
+                        fid,
+                        owner,
+                        spec["leaderboard_member"],
+                        spec["page"],
+                        spec["row"],
+                    )
+                ],
+                "candidate not uniquely listed in supplement",
+            )
+            bound = {
+                "faction": cell["faction"],
+                "zone": cell["zone_id"],
+                "encounter": cell["encounter_id"],
+            }
+            # Stream proofs are checked against the live format they were captured in.
+            marker = {**marker, "formatVersion": marker["stream_format"]}
+        else:
+            require(marker.get("kind") == "necropsy.live-snapshot", "not a live snapshot")
+            require(
+                type(marker.get("formatVersion")) is int
+                and marker["formatVersion"] in (1, 2, 3, 4),
+                "unsupported snapshot version",
+            )
         require(marker.get("endpoint") in {"user", "client"}, "unknown snapshot endpoint")
         selected = one(
             [
@@ -365,6 +441,7 @@ def compute(spec: dict[str, Any], base: Path, metric: str = "dps") -> dict[str, 
             "spec": spec["category"],
             "role": spec["role"],
             "partition": 1,
+            **bound,
         }.items():
             require(
                 boss["key"][key] == {"status": "enforced", "value": value},

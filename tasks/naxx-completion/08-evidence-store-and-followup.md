@@ -56,7 +56,33 @@ Two neutral hooks, no behaviour change:
   `live.subject` reads in the proof paths (`_prove_actors`, `_check_reports`,
   `scoped_reports`, `combatant_contexts`).
 
-## 08.4 design notes (for the next session)
+## 08.4 result (2026-12-13)
+
+- `LiveProofs` (subject-free: zone, endpoint, fights, bosses, streams, report
+  sets, limitations) is the base of `LiveSnapshotFile`; `LiveProofsV2` adds
+  encounter streams. Proof methods read `_proofs()`; snapshot-only checks keep
+  `_file()`. New V1 hooks `_cross_faction()` and `_subject_name()`, and
+  `_selected_fights()` shared by the descriptor and the supplement.
+- `v1_writer.write_members` is the one publish path (read-back, set lock,
+  rollback) for snapshots and supplements.
+- `necropsy/snapshot/supplement.py`: `Supplement` declaration, `SupplementFile`
+  marker (`LiveProofsV2` + declaration, V4 stream types, `stream_format` 2–4),
+  `SupplementReader(V4Snapshot)`, `read_supplement`, `write_supplement`.
+  `open_snapshot` refuses the kind. Ledger rows are (page, 0-based row) of the
+  saved leaderboard and must be its rows in order; a repeated identity may be
+  recorded as `skipped`. Candidates, captured ledger rows, participants and
+  complete boss entries are bijective; failed boss entries are the
+  `attempted-here` rows. Cell metric may be `dps` or `hps`.
+- Freezer: `compute` accepts the supplement kind for a uniquely listed
+  candidate and binds the cell (class by WCL ID, category, metric, zone,
+  partition 1) and the boss key (faction, zone, encounter). Raw faction is
+  proven by the strict reader, not the freezer. Freezer SHA pins in both DPS
+  matrices updated (cd8a991e… → 97bc7e4e…).
+- Tests: tests/integration/test_supplement_archive.py (round trip, refused
+  candidate kept, 16 declaration refusals, digest pins, 15 read-side tampers
+  incl. the three mailbox-131 accepts), 10 freezer supplement cases.
+
+## 08.4 design notes
 
 - Writer: reuse `v1_writer.build_members(acquisition, store)` for the raw
   members and proofs of the candidates, then replace the marker with the
