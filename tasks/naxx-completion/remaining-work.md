@@ -4,7 +4,13 @@ Ignite, 2026-12-13 (D033): the Ignite split held on a holdout of 102 AQ40/BWL
 Fire Mage rows (94 match) and is in the freezer. 298 DPS policies; 390 Naxx
 policies in all (298 DPS, 92 HPS) of 510 cells. DPS contradictions left: 7
 (Gothik 4 Fire rows, Four Horsemen 1, Thaddius 1, Smallduke at Kel'Thuzad).
-155 cells need follow-up comparisons (from 177).
+Open cells by the policy matrices: DPS 92 of 390 (85 below 3 admitted
+players, 7 with a contradiction); HPS 28 of 120 (18 below the minimum, 10 with
+"wrong encounter or not a kill" refusals). The register flags 155 cells for
+follow-up because it is exclusion-neutral (D025); 12 of those are
+admission-missing at exclusion bosses but already have D027 policies.
+Closing the below-minimum cells needs the targeted follow-up (D023, deferred
+by D024).
 
 Friendly-target and absorbed damage, 2026-11-13 (D031, D032): 276 DPS
 policies; 368 Naxx policies in all (276 DPS, 92 HPS) of 510 cells. DPS
