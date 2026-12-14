@@ -14,6 +14,10 @@ Development changes appear under **Unreleased** until built and published.
   admits each new candidate with the ranking freezer and stops at the minimum or at
   its limits. A quota stop resumes from a checkpoint without charging a capture
   slot twice. It has not been run against Warcraft Logs yet.
+- Development: the comparison follow-up register takes `--supplement` archives and
+  recounts each cell from its source plus its supplement chain. It re-admits every
+  candidate itself and refuses a forked chain or a false ledger claim. Without
+  supplements the register is unchanged.
 - Captures check each comparison or subject entry against its fight's encounter-All
   events before using it. Cached streams of one fight can come from fetches days apart,
   and Warcraft Logs can change event content (such as aura labels) without a new report

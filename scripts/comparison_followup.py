@@ -22,7 +22,14 @@ A cell needs follow-up when its admitted comparisons are fewer than the
 packaged minimum (`live_cohort.min_same_faction`), whatever depth the archive
 was captured at. Meeting the minimum never makes a cell complete.
 
+Follow-up supplements (`--supplement`, D023) add comparisons to their source cell.
+They are read strictly, must form one chain per cell in order, and their ledger
+claims about the source and the chain are checked. Every candidate is
+re-admitted here from the supplement's bytes; the capture's own verdict is never
+counted. Without supplements the register is exactly as before.
+
 Usage: uv run python scripts/comparison_followup.py ARCHIVE [ARCHIVE ...] --out FILE
+    [--supplement SUPPLEMENT.zip ...]
 """
 
 from __future__ import annotations
@@ -30,6 +37,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -44,6 +52,8 @@ from necropsy.analysis.class_catalog import CLASS_NAMES  # noqa: E402
 from necropsy.analysis.roles import ranking_policy  # noqa: E402
 from necropsy.raids import raid_for_zone  # noqa: E402
 from necropsy.rules import load_rules  # noqa: E402
+from necropsy.snapshot.archive import VerifiedArchive, load_entries_manifest  # noqa: E402
+from necropsy.snapshot.supplement import read_supplement  # noqa: E402
 from scripts import freeze_dps_ranking as dps  # noqa: E402
 
 GAME = "classic_era"
@@ -59,6 +69,54 @@ def _exclusions(zone_id: int) -> dict[int, list[int]]:
         int(e["id"]): [int(x["game_id"]) for x in e.get("ranking_exclusions") or ()]
         for e in zone["encounters"]
     }
+
+
+def identity(name: str, realm: Any) -> tuple[str, Any]:
+    """A comparison player's identity across archives: name and realm, never a rank."""
+    return name.strip().casefold(), dps.realm_key(realm)
+
+
+def source_identities(boss: dict[str, Any], board: dict[str, Any]) -> dict[tuple[str, Any], str]:
+    """Identity -> `retained-in-source` or `attempted-in-source` for one boss record.
+
+    Coverage entries carry no realm; it comes from the entry's saved leaderboard row.
+    """
+    realms = {
+        (r["name"], r["report"]["code"], r["report"]["fightID"]): (r.get("server") or {}).get(
+            "name"
+        )
+        for page in board["pages"]
+        for r in page["characterRankings"]["rankings"]
+        if isinstance(r.get("report"), dict)
+    }
+    known: dict[tuple[str, Any], str] = {}
+    for e in boss.get("cohort") or ():
+        where = (e["player"], e["report"], e["fight"])
+        if where not in realms:
+            raise ValueError(f"source entry {e['player']} has no saved leaderboard row")
+        ident = identity(str(e["player"]), realms[where])
+        if known.get(ident) != "retained-in-source":
+            complete = e.get("status") == "complete"
+            known[ident] = "retained-in-source" if complete else "attempted-in-source"
+    return known
+
+
+def classify(cell: dict[str, Any], admitted: set[tuple[str, Any]], judged: bool) -> None:
+    """Set the distinct admitted count and the follow-up verdict of one cell."""
+    floor = minimum()
+    cell["admitted_distinct_players"] = len(admitted)
+    cell["minimum"] = floor
+    cell["needs_followup"] = len(admitted) < floor
+    if not cell["needs_followup"]:
+        cell["followup"] = None
+        cell["reason"] = None
+    elif not judged:
+        # Nothing was judged: an admission is missing, not a comparison shortage.
+        cell["followup"] = "admission-missing"
+        cell["reason"] = "unverified: no admission available yet"
+    else:
+        cell["followup"] = "more-comparisons"
+        cell["reason"] = f"{len(admitted)} admitted comparisons, fewer than {floor}"
 
 
 def judge(
@@ -250,33 +308,156 @@ def cells(archive: Path) -> list[dict[str, Any]]:
             )
             cell[verdict].append(judged)
     scratch.cleanup()
-    floor = minimum()
     out = []
     for cell in by_boss.values():
         distinct = {(a["player"], a["realm"]) for a in cell["admitted"]}
-        cell["admitted_distinct_players"] = len(distinct)
-        cell["minimum"] = floor
-        cell["needs_followup"] = len(distinct) < floor
-        if not cell["needs_followup"]:
-            cell["followup"] = None
-            cell["reason"] = None
-        elif cell["unverified"] and not cell["admitted"] and not cell["refused"]:
-            # Nothing was judged: an admission is missing, not a comparison shortage.
-            cell["followup"] = "admission-missing"
-            cell["reason"] = "unverified: no admission available yet"
-        else:
-            cell["followup"] = "more-comparisons"
-            cell["reason"] = f"{len(distinct)} admitted comparisons, fewer than {floor}"
+        classify(
+            cell,
+            distinct,
+            not (cell["unverified"] and not cell["admitted"] and not cell["refused"]),
+        )
         out.append(cell)
     return sorted(out, key=lambda c: (c["configuration"]["class"], c["encounter_id"]))
+
+
+def _strict_supplement(path: Path) -> tuple[str, Any, dict[str, Any]]:
+    """SHA-256, strictly read declaration and saved leaderboard of one supplement."""
+    entries = path.with_suffix(".entries")
+    with VerifiedArchive(path, entries=load_entries_manifest(entries)) as archive:
+        declared = read_supplement(archive)
+        [member] = [n for n in archive.names() if n.startswith("leaderboards/")]
+        board = archive.read_json(member)
+    return hashlib.sha256(path.read_bytes()).hexdigest(), declared, board
+
+
+def apply_supplements(found: list[dict[str, Any]], paths: list[Path]) -> None:
+    """Recount the cells that have follow-up supplements, from the supplements' bytes.
+
+    Each supplement must strictly read and belong to a cell built from one of the
+    given source archives. The supplements of one cell must form one chain, each
+    naming exactly the earlier ones in order. Ledger claims about the source and
+    the chain are checked against them. Every candidate is re-admitted here with
+    the current freezer, never taken from the capture's record. A player already
+    in the source or the chain may not be a candidate again.
+    """
+    chains: dict[tuple[str, Any], list[tuple[Path, str, Any, dict[str, Any]]]] = {}
+    for path in paths:
+        digest, declared, board = _strict_supplement(path)
+        key = (declared.source.archive_sha256, declared.cell)
+        chains.setdefault(key, []).append((path, digest, declared, board))
+    work = Path(tempfile.mkdtemp(prefix="followup-chain-"))
+    try:
+        for (source_sha, cell_decl), members in chains.items():
+            cls = CLASS_NAMES[cell_decl.class_id]
+            matches = [
+                c
+                for c in found
+                if c["archive"]["sha256"] == source_sha
+                and c["encounter_id"] == cell_decl.encounter_id
+                and c["configuration"]
+                == {
+                    "class": cls,
+                    "category": cell_decl.category,
+                    "metric": cell_decl.metric,
+                    "faction": cell_decl.faction,
+                }
+            ]
+            if len(matches) != 1:
+                raise ValueError("a supplement has no source cell among the given archives")
+            cell = matches[0]
+            members.sort(key=lambda m: len(m[2].source.chain))
+            for i, (path, _digest, declared, _board) in enumerate(members):
+                if declared.source.chain != tuple(m[1] for m in members[:i]):
+                    raise ValueError(f"{path.name} does not continue its cell's chain in order")
+            source = Path(cell["archive"]["path"])
+            with zipfile.ZipFile(source) as z:
+                marker = json.loads(z.read("necropsy-snapshot.json"))
+                [name] = [
+                    n
+                    for n in z.namelist()
+                    if n.startswith(f"leaderboards/{cell_decl.encounter_id}_")
+                ]
+                source_board = json.loads(z.read(name))
+            [boss] = [b for b in marker["bosses"] if b["encounter_id"] == cell_decl.encounter_id]
+            known = source_identities(boss, source_board)
+            admitted = {(a["player"], a["realm"]) for a in cell["admitted"]}
+            distinct = {identity(*a) for a in admitted}
+            policy = ranking_policy(cell_decl.class_id, cell_decl.category, cell_decl.metric)
+            applied = (
+                (_exclusions(cell_decl.zone_id).get(cell_decl.encounter_id) or [])
+                if cell_decl.metric == "dps"
+                else []
+            )
+            here: set[tuple[str, Any]] = set()
+            judged = bool(cell["admitted"] or cell["refused"])
+            cell["supplements"] = []
+            for path, digest, declared, board in members:
+                for row in declared.ledger:
+                    ident = identity(row.name, row.server)
+                    claim = row.status
+                    if claim in ("retained-in-source", "attempted-in-source"):
+                        ok = known.get(ident) == claim
+                    elif claim == "attempted-in-chain":
+                        ok = ident in here
+                    elif claim in ("attempted-here", "captured-here"):
+                        ok = ident not in known and ident not in here
+                    else:
+                        ok = True
+                    if not ok:
+                        raise ValueError(
+                            f"{path.name}: ledger claim {claim} for {row.name} is false"
+                        )
+                record: dict[str, Any] = {
+                    "path": path.as_posix(),
+                    "sha256": digest,
+                    "admitted": [],
+                    "refused": [],
+                    "unverified": [],
+                }
+                for c in declared.candidates:
+                    who = {
+                        "report": c.report,
+                        "fight": c.fight,
+                        "player": c.name,
+                        "realm": c.server,
+                    }
+                    verdict, entry = judge(
+                        path,
+                        digest,
+                        who,
+                        actor=c.actor_id,
+                        cls=cls,
+                        category=cell_decl.category,
+                        metric=cell_decl.metric,
+                        role=policy.role,
+                        encounter=cell_decl.encounter_id,
+                        board=(c.leaderboard_member, board),
+                        applied=applied,
+                        work=work,
+                    )
+                    record[verdict].append(entry | {"ledger": [c.page, c.row]})
+                    judged = judged or verdict != "unverified"
+                    if verdict == "admitted":
+                        distinct.add(identity(c.name, c.server))
+                for row in declared.ledger:
+                    if row.status in ("attempted-here", "captured-here"):
+                        here.add(identity(row.name, row.server))
+                cell["supplements"].append(record)
+            classify(cell, distinct, judged)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", nargs="+", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--supplement", type=Path, action="append", default=[], help="follow-up supplement"
+    )
     args = parser.parse_args(argv)
     found = [cell for archive in args.archives for cell in cells(archive)]
+    apply_supplements(found, args.supplement)
     register = {
         "kind": "Comparison follow-up register; conditional on admitted evidence only",
         "minimum": minimum(),

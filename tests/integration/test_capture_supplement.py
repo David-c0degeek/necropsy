@@ -16,6 +16,7 @@ from necropsy.snapshot.supplement import Candidate, Supplement, read_supplement
 from necropsy.snapshot.v1_writer import Written
 from necropsy.wcl.cache import Cache
 from scripts import capture_supplement as cs
+from scripts import comparison_followup as followup
 from tests.integration.test_encounter_snapshot import NaxxEncounterWcl, _naxx_capture
 from tests.integration.test_live_snapshot import _client
 from tests.unit.test_wcl_acquire import PATCHWERK, Player
@@ -292,7 +293,7 @@ def test_a_chain_must_continue_the_same_cell_in_order(
     register = tmp / "register.json"
     plan = cs.preflight(register, CONFIGURATION, PATCHWERK, [first.archive])
     assert plan.source.chain == (first.sha256,)
-    assert plan.known[cs.identity("Ally3", "Whitemane")] == "attempted-in-chain"
+    assert plan.known[followup.identity("Ally3", "Whitemane")] == "attempted-in-chain"
     other = _register(tmp / "out", source)
     with pytest.raises(cs.Refused, match="another cell, source, register or chain order"):
         cs.preflight(other, CONFIGURATION, PATCHWERK, [first.archive, first.archive])
@@ -315,3 +316,91 @@ def test_the_real_freezer_judges_the_published_row(tmp: Path, source: Written) -
     assert cs.admit(plan, written, candidate) == (candidate.admission, candidate.reason)
     # The fake report is not public: the freezer itself refuses, with its own reason.
     assert (candidate.admission, candidate.reason) == ("refused", "wrong/private report")
+
+
+def _found(source: Written) -> list[dict[str, Any]]:
+    return [c for c in followup.cells(source.archive) if c["encounter_id"] == PATCHWERK]
+
+
+@pytest.fixture
+def admitted_names(monkeypatch: pytest.MonkeyPatch) -> set[str]:
+    """Stub the detector's freezer call: admit only these players."""
+    names: set[str] = set()
+
+    def judge(archive: Path, digest: str, who: dict[str, Any], **_: Any) -> Any:
+        if who["player"] in names:
+            return "admitted", who
+        return "refused", who | {"reason": "stub refusal"}
+
+    monkeypatch.setattr(followup, "judge", judge)
+    return names
+
+
+def test_the_detector_recounts_a_cell_from_its_supplement_bytes(
+    tmp: Path, source: Written, judged: dict[str, Any], admitted_names: set[str]
+) -> None:
+    written = _run(tmp, source, _fake(ALLIES))
+    admitted_names.update({"Ally0"})
+    found = _found(source)
+    assert found[0]["needs_followup"] and "supplements" not in found[0]
+    followup.apply_supplements(found, [])
+    assert "supplements" not in found[0]  # no supplements: the register is unchanged
+    admitted_names.update({"Ally3", "Ally4"})
+    followup.apply_supplements(found, [written.archive])
+    [cell] = found
+    assert (cell["admitted_distinct_players"], cell["needs_followup"]) == (3, False)
+    [record] = cell["supplements"]
+    assert record["sha256"] == written.sha256
+    assert [(a["player"], a["ledger"]) for a in record["admitted"]] == [
+        ("Ally3", [1, 3]),
+        ("Ally4", [1, 4]),
+    ]
+
+
+def test_the_detector_admits_nothing_it_did_not_re_admit(
+    tmp: Path, source: Written, judged: dict[str, Any], admitted_names: set[str]
+) -> None:
+    """The capture recorded both as admitted; the detector's own verdict wins."""
+    written = _run(tmp, source, _fake(ALLIES))
+    admitted_names.update({"Ally0", "Ally3"})
+    found = _found(source)
+    followup.apply_supplements(found, [written.archive])
+    assert (found[0]["admitted_distinct_players"], found[0]["needs_followup"]) == (2, True)
+    assert [r["player"] for r in found[0]["supplements"][0]["refused"]] == ["Ally4"]
+
+
+def test_the_detector_refuses_a_forked_chain(
+    tmp: Path, source: Written, judged: dict[str, Any], admitted_names: set[str]
+) -> None:
+    judged["refuse"] = set(ALLIES)
+    first = _run(tmp, source, _fake(ALLIES), limit=1)
+    other = tmp / "fork"
+    (other / "cache").mkdir(parents=True)
+    (other / "out").mkdir()
+    second = _run(other, source, _fake(ALLIES), limit=1)  # also chain (): a fork
+    with pytest.raises(ValueError, match="does not continue its cell's chain"):
+        followup.apply_supplements(_found(source), [first.archive, second.archive])
+    with pytest.raises(ValueError, match="no source cell"):
+        followup.apply_supplements([], [first.archive])
+
+
+def test_the_detector_refuses_a_false_ledger_claim(
+    tmp: Path, source: Written, judged: dict[str, Any], admitted_names: set[str]
+) -> None:
+    plan = cs.preflight(_register(tmp, source), CONFIGURATION, PATCHWERK, [])
+    plan.known[followup.identity("Ally3", "Whitemane")] = "retained-in-source"
+    client = _client(_fake(ALLIES))
+    try:
+        written = cs.capture(
+            plan,
+            client,
+            Cache(tmp / "cache"),
+            tmp / "out",
+            limit=2,
+            rows_limit=9,
+            endpoint="client",
+        )
+    finally:
+        client.close()
+    with pytest.raises(ValueError, match="ledger claim retained-in-source for Ally3 is false"):
+        followup.apply_supplements(_found(source), [written.archive])

@@ -22,7 +22,7 @@ nas").
 | 08.3 | D023 slice 0: the strict reader's raw proofs (actor dirs, pets, stream pages and request identity, encounter scopes) become functions over an archive and a provenance, used by V1–V4 unchanged | Every reader test, golden replay and the full gate pass with no output change |
 | 08.4 | D023 slice A: `necropsy.live-supplement` kind, writer and strict reader built on 08.3; freezer supplement path | Refusal tests for every proof the CHALLENGE (mailbox 131) listed |
 | 08.5 | D023 slice B: orchestrator and CLI (`scripts/capture_supplement.py`; DONE 2026-12-14), fake WCL tests (moved rank, guardian refusal, minimum met, exhaustion, quota resume, generation mismatch, stale register) | Offline only |
-| 08.6 | D023 slice C: the detector reads a source plus its chain and recounts from bytes | Register replay unchanged without supplements |
+| 08.6 | D023 slice C: the detector reads a source plus its chain and recounts from bytes (DONE 2026-12-14) | Register replay unchanged without supplements |
 | 08.7 | Runner and queue integration, then the owner's spending ceiling | Separate checkpoint, after the campaign ends (~2026-12-30) |
 
 ## Invariants
@@ -130,6 +130,30 @@ Two neutral hooks, no behaviour change:
 - Gap: no live run. Live use waits for 08.7 and the owner's ceiling.
 - 08.6 should reuse `preflight`'s source and chain identity reading when it
   recounts.
+
+## 08.6 result (2026-12-14)
+
+- `comparison_followup.apply_supplements` (CLI `--supplement`, repeatable) runs
+  after `cells`. For each supplement it:
+  - reads it strictly and groups it by source SHA-256 and cell;
+  - requires exactly one matching source cell among the given archives;
+  - orders the cell's supplements by chain length and requires each one's chain
+    to name exactly the earlier ones (a fork or a missing parent is refused);
+  - checks every ledger claim against the source's identities
+    (`source_identities`) and the earlier supplements;
+  - re-admits every candidate with `judge` from the supplement's bytes;
+  - sets `supplements` and recounts the cell with `classify`.
+- Source identity reading (`identity`, `source_identities`) and classification
+  (`classify`) are shared with `capture_supplement.preflight`.
+- The contract digests are not compared: candidates are re-admitted under the
+  current freezer, so an older contract cannot count. `min_same_faction` is the
+  current packaged value.
+- Tests (4 more in tests/integration/test_capture_supplement.py):
+  - a recount to minimum-met, with a no-supplement call unchanged;
+  - the detector's own verdict overrides the capture's;
+  - a fork and a missing source cell are refused;
+  - a false `retained-in-source` claim is refused.
+- Register golden replay: unchanged.
 
 ## 08.5 design notes (2026-12-14)
 

@@ -150,6 +150,9 @@ through the normal acquisition path. The ranking freezer admits each candidate,
 using the same judgement as `scripts/comparison_followup.py`. The walk stops
 when the cell reaches the minimum or at its limits. A quota stop resumes from a
 checkpoint. The script is a repository script because the freezer is one.
+`scripts/comparison_followup.py --supplement` recounts a cell from its source
+archive and its chain of supplements. It re-admits every candidate from the
+supplement's bytes and checks the ledger's claims about the source and the chain.
 
 The database is disposable derived state. Schema 2 records origin mode,
 limitations and acquisition provenance. An older database is rebuilt from the

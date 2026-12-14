@@ -50,7 +50,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from necropsy.analysis.class_catalog import CLASS_NAMES  # noqa: E402
-from necropsy.analysis.context import realm_key  # noqa: E402
 from necropsy.analysis.evidence import Faction  # noqa: E402
 from necropsy.analysis.roles import ranking_policy  # noqa: E402
 from necropsy.raids import (  # noqa: E402
@@ -128,10 +127,6 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def identity(name: str, server: str | None) -> tuple[str, Any]:
-    return name.strip().casefold(), realm_key(server)
-
-
 @dataclass(frozen=True)
 class Plan:
     """Everything the walk needs, fixed before any request."""
@@ -202,26 +197,13 @@ def preflight(
     boss = next((b for b in marker["bosses"] if b["encounter_id"] == encounter), None)
     if boss is None:
         raise Refused("the source archive has no record of this encounter")
-    # Coverage entries carry no realm: take it from the entry's saved leaderboard row.
-    realms = {
-        (r["name"], r["report"]["code"], r["report"]["fightID"]): (r.get("server") or {}).get(
-            "name"
-        )
-        for name, board in boards.items()
-        if name.startswith(f"leaderboards/{encounter}_")
-        for page in board["pages"]
-        for r in page["characterRankings"]["rankings"]
-        if isinstance(r.get("report"), dict)
-    }
-    known: dict[tuple[str, Any], str] = {}
-    for e in boss.get("cohort") or ():
-        status = "retained-in-source" if e.get("status") == "complete" else "attempted-in-source"
-        where = (e["player"], e["report"], e["fight"])
-        if where not in realms:
-            raise Refused(f"source entry {e['player']} has no saved leaderboard row")
-        ident = identity(str(e["player"]), realms[where])
-        if known.get(ident) != "retained-in-source":
-            known[ident] = status
+    board = next((b for n, b in boards.items() if n.startswith(f"leaderboards/{encounter}_")), None)
+    if board is None:
+        raise Refused("the source archive has no saved leaderboard for this encounter")
+    try:
+        known = followup.source_identities(boss, board)
+    except ValueError as error:
+        raise Refused(str(error)) from None
     cell = Cell(
         zone_id=zone["id"],
         partition=zone["partition"],
@@ -231,7 +213,7 @@ def preflight(
         faction=subject["faction"],
         encounter_id=encounter,
     )
-    admitted = {identity(a["player"], a["realm"]) for a in entry["admitted"]}
+    admitted = {followup.identity(a["player"], a["realm"]) for a in entry["admitted"]}
     earlier: list[str] = []
     for path in chain:
         digest = _read_archive(path)[0]
@@ -248,8 +230,10 @@ def preflight(
             raise Refused(f"{path.name} belongs to another cell, source, register or chain order")
         for row in s.ledger:
             if row.status in _HERE:
-                known[identity(row.name, row.server)] = "attempted-in-chain"
-        admitted |= {identity(c.name, c.server) for c in s.candidates if c.admission == "admitted"}
+                known[followup.identity(row.name, row.server)] = "attempted-in-chain"
+        admitted |= {
+            followup.identity(c.name, c.server) for c in s.candidates if c.admission == "admitted"
+        }
         earlier.append(digest)
     if len(admitted) >= minimum:
         raise Refused(f"the cell already has {len(admitted)} admitted comparisons")
@@ -462,7 +446,7 @@ def capture(
                 walk.stop = "rows-limit"
                 break
             c = row_candidate(position, page, row)
-            ident = identity(c.name, c.server)
+            ident = followup.identity(c.name, c.server)
             base = {"page": page, "row": index, "name": c.name, "server": c.server}
             prior = decided.get((page, index))
             status, reason = "skipped", None
