@@ -194,6 +194,35 @@ with a source.
 | [ ] | 06 | `06-content-receipts-and-batches.md` | IN_PROGRESS —510 source-bound drafts and layout packet prepared; independent content approval/batches open | agent | n/a |
 | [ ] | 07 | `07-product-acceptance.md` | IN_PROGRESS — legacy and real-v2 installed/visual controls pass; all-class final acceptance open | agent; product-owner | yes |
 
+
+## Endgame (2026-12-14)
+
+The owner delegated every remaining decision on 2026-12-14 ("you do you"). Claude
+decides, records the evidence, and proceeds. Content still ships only after its
+semantic review, now done by Claude, against the cited sources.
+
+Decisions:
+- **Local model: retired.** 02 closes with its checkers as tools. No more
+  local-inference trials; D016 stands.
+- **Review gates:** an open "independent review" or "owner approval" box is
+  closed by Claude's own recorded review (owner approval, 2026-12-14).
+- **Scope:** ship the cells that have evidence. Cells without a ranking policy
+  stay OPEN and are listed. The release does not wait for the 08.7 follow-up
+  pilot.
+
+Order:
+1. 06.1: review `research/naxx-strategy-proposal.yaml` one boss at a time (15
+   groups) against `naxx-boss-source-review.json`. Keep only claims the
+   excerpts support, withhold the rest, then promote the reviewed file to the
+   production rules.
+2. 06.2–06.4: loadout and class-note check; receipts; batch registration for
+   cells that have a policy and reviewed content.
+3. 07.1–07.3, then 07.5: controls, visual sample, release candidate, release.
+   07.4 owner acceptance is delegated.
+4. 04.2–04.4: only where a batch or zone rule needs them.
+5. 08.7: pilot after the campaign ends (~2026-12-30); more cells close in a
+   later batch.
+
 ---
 
 ## 6. Cross-cutting principles
