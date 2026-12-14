@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "batch": "naxx-mage-fire-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip",
+        "sha256": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.entries",
+        "sha256": "83d5faa71091d255fa48b744462526bc2a48a0db8c320ee6cd03f26ddb50a0fe"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-mage-fire-dps-horde-capture.json",
+        "sha256": "c4be7eb3c3fd02826f6e8fe63fd018de73af0056b6d358b55de5b2d014fe6617"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "Jw9YgNaAvXc6WtTM",
+      "fight": 1,
+      "actor": 13,
+      "content": "4757be892ca45088bd1c6654e00ddf7fe564ae582f3bf383df920133013cda76",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-mage-fire-dps-horde",
+          "digest": "5d658420952054387a9e8028a250edf32b262398e28672a1c01b622434118e10"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-anubrekhan-fire-mage-horde.json",
+        "sha256": "15d10bb22ad3758afb56f8b8f2b99b405969376c96a5db86da52fd22718b3d9c"
+      }
+    },
+    "naxxramas/51108/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "Ar6xq8V7CN3XTMJR",
+      "fight": 42,
+      "actor": 37,
+      "content": "f655f15c5d4b39212378f47edadb1e5fac03f1097dd0d413797e4e00e080795e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-mage-fire-dps-horde",
+          "digest": "9456132217013ba71b8701877c8aab23cd889fe24bd63a876dfe872ba8829ddf"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-fire-mage-horde.json",
+        "sha256": "1dd959a6ff7b03cdb898b59e44d82893dd13a3e062ad5bc30069a724776bb420"
+      }
+    },
+    "naxxramas/51110/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "FdLkz7B19W8ycMaf",
+      "fight": 6,
+      "actor": 35,
+      "content": "40a428365ec84de9d8c519e75806507d8c33fe336abf7e2a7bf5c556bbe642fd",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-mage-fire-dps-horde",
+          "digest": "a3827f81bbeed0d16161b19dcf81ec7b121f21b7a198497a7f51821f086e69cb"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-faerlina-fire-mage-horde.json",
+        "sha256": "8d6427f8fdd0304556c567eb0b5cfb54ec60fa48cd4f865c7ce7b5ef7fcb7c3a"
+      }
+    },
+    "naxxramas/51111/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "7mN9YpZCvn1FyTfM",
+      "fight": 42,
+      "actor": 43,
+      "content": "83bcc1f14054c5c32815dca1a7c23080cf8a96d22b014fe931e9d4f805752f73",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-mage-fire-dps-horde",
+          "digest": "9a3bb75090c9862cbe2770227277ae6e93512734e384e373af3ad898d1be2330"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-fire-mage-horde.json",
+        "sha256": "e0d4526105df69a9cea49b6940f30238205c19168447f310580f64216de7a53e"
+      }
+    },
+    "naxxramas/51112/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "D1Lfc6T3qZvFYJnV",
+      "fight": 16,
+      "actor": 41,
+      "content": "239047a0d8c1e6245600988c66434580747b424cf65d767f52cbbf7362e117d7",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-mage-fire-dps-horde",
+          "digest": "7023ddcd79baa6366026e388098a47f11f98846eecbd2a8700e1debb8b350fe5"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-fire-mage-horde.json",
+        "sha256": "7e6a57f8310b399742e51959b2f980bacb908bce4ee74c526bafb57d80ba820f"
+      }
+    },
+    "naxxramas/51113/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "1WFAxvY6z48tcnjg",
+      "fight": 17,
+      "actor": 40,
+      "content": "0154194365493028a2778c4d677444c2925ae85971c07964e12191cfab60d6ce",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-mage-fire-dps-horde",
+          "digest": "d89e8d65bef18912989dea15eadacc212cc043a1f4c2be6474d720513d5545ee"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-fire-mage-horde.json",
+        "sha256": "b9ff76a08010e5704499a2cbda8e8bff22be84ef18298eb78f540562ca8ad06d"
+      }
+    },
+    "naxxramas/51114/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "ZQnbacXytm24Y6NC",
+      "fight": 41,
+      "actor": 15,
+      "content": "fc90933ff305fe01c7836b4653372ad326a6fa94743b7f9fcd93fe1bd3d89ba8",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-mage-fire-dps-horde",
+          "digest": "fe17c11ba2ca379157a054f00297cd4a2dd80c0a23c901c6657cfff58bc5f776"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-fire-mage-horde.json",
+        "sha256": "aa29bc8b1ad2f2e8e658ea0756a0e8b891d46d39d3ea4328a608ce524a2b100d"
+      }
+    },
+    "naxxramas/51116/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "VRLZBdKqmWyP1XpM",
+      "fight": 9,
+      "actor": 29,
+      "content": "6640c2bdae348df18ddee11925e46ce77bd78d05b4e0ff799442e4f31285f320",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51116-mage-fire-dps-horde",
+          "digest": "624b8ded179b87306016764791af9df38ee3e601f442f4de471585908da5555c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-maexxna-fire-mage-horde.json",
+        "sha256": "0430fe5656a76564037df8293948c650dccd7c52c57255e80649c0a8a1a6be2d"
+      }
+    },
+    "naxxramas/51117/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "FMhtXC3rv1B8bNdm",
+      "fight": 34,
+      "actor": 11,
+      "content": "61e8e01ae33b6f63e343906d6c40d8eac2724f8cbeb8c3df776a3753467ea370",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-mage-fire-dps-horde",
+          "digest": "5b2651e25468b25d5de3ab40c6ee3b94a1269ea3764e7a94354d350a0befbea7"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-fire-mage-horde.json",
+        "sha256": "ec27ed240b32eb5ea40b916f1ba94c7ea337206377e4c73921f0070a83663c0f"
+      }
+    },
+    "naxxramas/51119/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "M1pK96JwzAPGNjgq",
+      "fight": 30,
+      "actor": 10,
+      "content": "cf99149e87473a15edebb1c801dd88f751b559b3b152440933a856f457d737b5",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-mage-fire-dps-horde",
+          "digest": "98f3f6c2b8fdfe1d7f08b289f2bccd607513d546ae4440e40141d68a6cb153a9"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-fire-mage-horde.json",
+        "sha256": "ee4f127b7946dd5e5e702d4706cbac4edacd245269857f48ecfcc1bd60ccd85c"
+      }
+    },
+    "naxxramas/51120/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "LFxqVYHjXJtMg1hm",
+      "fight": 23,
+      "actor": 22,
+      "content": "ddb4d844de780d53760790f31833697ee569f3f361dfd8dbe60862665c022c32",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-mage-fire-dps-horde",
+          "digest": "bedd2e955d185784727cff426a435325b41d42a9ed6814a5b7707806aa41b3d5"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-fire-mage-horde.json",
+        "sha256": "b18010a9c1ecb954452af3d326346148f4e9cff79af160cbb5f81a8f5052f627"
+      }
+    },
+    "naxxramas/51121/4/Fire/dps/Horde": {
+      "capture": "capture",
+      "report": "gXhKF4TkD1a8wBfx",
+      "fight": 25,
+      "actor": 3,
+      "content": "e3c89f52128aa730c5d18b82ff4e6af388c9cbd244e534f17d4889698d54c41d",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-mage-fire-dps-horde",
+          "digest": "6e8aa5afcd204dec5319ade0620b37faa07546be35f581cee0c9e712e551527b"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-horsemen-fire-mage-horde.json",
+        "sha256": "66bf8cf726e3d52de8a6850596a13310509503bf70734a41458dcbfd5acee1f0"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-anubrekhan-fire-mage-horde.json": "15d10bb22ad3758afb56f8b8f2b99b405969376c96a5db86da52fd22718b3d9c",
+    "tests/golden/raids/dps-ranking-naxx-faerlina-fire-mage-horde.json": "8d6427f8fdd0304556c567eb0b5cfb54ec60fa48cd4f865c7ce7b5ef7fcb7c3a",
+    "tests/golden/raids/dps-ranking-naxx-gluth-fire-mage-horde.json": "1dd959a6ff7b03cdb898b59e44d82893dd13a3e062ad5bc30069a724776bb420",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-fire-mage-horde.json": "e0d4526105df69a9cea49b6940f30238205c19168447f310580f64216de7a53e",
+    "tests/golden/raids/dps-ranking-naxx-heigan-fire-mage-horde.json": "7e6a57f8310b399742e51959b2f980bacb908bce4ee74c526bafb57d80ba820f",
+    "tests/golden/raids/dps-ranking-naxx-horsemen-fire-mage-horde.json": "66bf8cf726e3d52de8a6850596a13310509503bf70734a41458dcbfd5acee1f0",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-fire-mage-horde.json": "aa29bc8b1ad2f2e8e658ea0756a0e8b891d46d39d3ea4328a608ce524a2b100d",
+    "tests/golden/raids/dps-ranking-naxx-maexxna-fire-mage-horde.json": "0430fe5656a76564037df8293948c650dccd7c52c57255e80649c0a8a1a6be2d",
+    "tests/golden/raids/dps-ranking-naxx-noth-fire-mage-horde.json": "ec27ed240b32eb5ea40b916f1ba94c7ea337206377e4c73921f0070a83663c0f",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-fire-mage-horde.json": "b9ff76a08010e5704499a2cbda8e8bff22be84ef18298eb78f540562ca8ad06d",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-fire-mage-horde.json": "ee4f127b7946dd5e5e702d4706cbac4edacd245269857f48ecfcc1bd60ccd85c",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-fire-mage-horde.json": "b18010a9c1ecb954452af3d326346148f4e9cff79af160cbb5f81a8f5052f627",
+    "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.entries": "83d5faa71091d255fa48b744462526bc2a48a0db8c320ee6cd03f26ddb50a0fe",
+    "tests/golden/raids/raw/naxx-production-20261111/62508348-2006-20261104T223319.zip": "b61a8d4304e0e0b546a6cf8ff045c5fe9c807a91d8a1e93f287f54760302546d",
+    "tests/golden/raids/receipts/naxx-mage-fire-dps-horde-capture.json": "c4be7eb3c3fd02826f6e8fe63fd018de73af0056b6d358b55de5b2d014fe6617"
+  }
+}

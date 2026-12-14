@@ -69,13 +69,37 @@ Scope: only the 390 cells with a policy. Cells without one stay TODO and are
 listed. Work one configuration (capture) at a time: register its sources, freeze
 its facts, write its receipt, then add it to the batch.
 
+2026-12-14 · 389 Naxx cells COMPLETE · One render_parity receipt per capture
+(34 Naxx configurations) at c1c96f6, each clean: source and installed pages
+identical, every boss's strategy, encounter-fact, class-note and removal texts
+present, visual run without findings. One sampled playbook picture per capture
+(390 dark, mostly Anub'Rekhan) was opened and read. Batches
+`tests/golden/raids/batches/naxx-<configuration>.json` make 389 cells COMPLETE,
+every policy cell with a source. The MC batch `mc-healers-1` was re-attested at
+the same commit because the package changed.
+
+The first receipt run, at a1c844d, found two render defects. The Hunter playbook
+lacked the encounter timings, and inline source links had no leading space. Both
+were fixed in c1c96f6 before this run.
+
+Open data issue: report `3f2GVmrKdvBjzcNL` (server 哈霍兰) is a 15.46 s
+Anub'Rekhan kill with up to 191 casts in ten seconds per player. Its time base
+is not plausible, yet it supplies the faction comparators for Anub'Rekhan in
+Warrior Fury Horde, Warrior Protection Horde and Shaman Restoration HPS Horde.
+None of those three cells has a ranking policy, so none is batched. Before any of
+them is completed, the cohort needs a plausibility guard or that report must be
+excluded.
+
+Still IN_PROGRESS: nine earlier registrations without a policy (Loatheb and
+Patchwerk Balance Alliance, and seven other Patchwerk cells).
+
 2026-12-14 · Sources and facts for 389 policy cells ·
 `research/naxx-batch-20261214/build.py` registers an actor source for each
 policy cell: the policy evidence's matched subject row, else its first matched
 row. It freezes 389 actor cases and 91 HPS recipient cases by direction-only raw
 enumeration. `check_raid_facts.py` finds no problems in either register, and
 the inventory reports 399 IN_PROGRESS, 111 TODO, no problems. Kel'Thuzad
-Restoration HPS Horde (Druid) has no source: none of its matched fights lists
+Holy HPS Horde (Priest) has no source: none of its matched fights lists
 Kel'Thuzad in its NPC roster. Receipts and batches are next.
 
 2026-12-14 · 06.1 content review and promotion (owner delegated review,

@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "batch": "naxx-mage-frost-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/83910414-2006-20261105T054215.zip",
+        "sha256": "3ad2f7dba9a65ac121ccfd7b140d1d31e8c22574197285bb0f32d4a6fd222ac0"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/83910414-2006-20261105T054215.entries",
+        "sha256": "c2056944baa32562a81aaf433444ae4cacc9fda28cc4f559a809a1a2787d9841"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-mage-frost-dps-horde-capture.json",
+        "sha256": "3b6a6f82b67d4a94821386657b38f0f63a1c06837c0bc22e0e6c3c9ece82199b"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51108/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "cYG3jatxmNgMydRT",
+      "fight": 34,
+      "actor": 5,
+      "content": "0553df76285bcaed4094a088755f17cdba844cae7ad87bc8123a6bcb89591b4a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-mage-frost-dps-horde",
+          "digest": "05203a9081b6ae3a5c28a9cf00f163223508c757e9f3ae7649bec645ab482c5e"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-frost-mage-horde.json",
+        "sha256": "aa05f89fb80d467b3d13027190cbec61122be2d902420c593f4f976ef5c7eae8"
+      }
+    },
+    "naxxramas/51109/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "NGLkFH7f3KXaAJxr",
+      "fight": 53,
+      "actor": 3,
+      "content": "8aa36550f3c543fff557af4bc0abdf1affb0d365c3b1f5de49743845e6f5e74e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-mage-frost-dps-horde",
+          "digest": "51a6bf3ddcfd07e3d01faec0b41a1c044898a48e42cb299edd25230c677da9a0"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-frost-mage-horde.json",
+        "sha256": "73c2c74857f3215892a88d5b51d58b983d67e9d4450a02a75ebdec163dd9515d"
+      }
+    },
+    "naxxramas/51111/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "ZfmDnPLcq7wKzVRv",
+      "fight": 20,
+      "actor": 11,
+      "content": "b854e50f8521204fa6bf28533f573b1d71f07e92a1980ed9cb59309277e3b6e2",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-mage-frost-dps-horde",
+          "digest": "fab59e15ddf725adbf957afca513f922715635c2b2035405e2701245cc2b6a52"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-frost-mage-horde.json",
+        "sha256": "524a68d312a5d5dbc62afa1368d3a6117d0f662e2526345310992d45069bc941"
+      }
+    },
+    "naxxramas/51112/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "7QkRGxyt9fCaZhLH",
+      "fight": 37,
+      "actor": 32,
+      "content": "fdf43acd5221ba80c23f9916fd19f71b18a168829735acb5ec08ce2eaa3d26c7",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-mage-frost-dps-horde",
+          "digest": "b30297f796e851e0cccf4390a6568f13bab9c974d2d1befeb61829e5c689a0be"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-frost-mage-horde.json",
+        "sha256": "3953f7e10158ea74ecce2f783291be128d870fb1f1eb7742c1720df775f28c08"
+      }
+    },
+    "naxxramas/51113/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "9Bv73pJn1kgL4HyV",
+      "fight": 24,
+      "actor": 25,
+      "content": "df1f68712ffd33c5499f0e56f6fc4e57afc28ea9b7f232b61a314e6751a2d941",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-mage-frost-dps-horde",
+          "digest": "306aed0d1e72b1f7d50009192798c143ae2444aae5cb8e721820f9cecdeaafd6"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-frost-mage-horde.json",
+        "sha256": "20081e69390aa5e9c369917c5d109aca4a8501a66113810cd71a8059ef2cea5d"
+      }
+    },
+    "naxxramas/51114/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "VNXtDTLbYH8v7K3J",
+      "fight": 13,
+      "actor": 34,
+      "content": "a24e73fa328c73562ec81f5367b5c0c9b1fda459518970591ba69430fd2079df",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-mage-frost-dps-horde",
+          "digest": "f659018e3dfd255343bb263a03b5cdee200b821dbc71eab652af46d8e9720bc9"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-frost-mage-horde.json",
+        "sha256": "6648c6f5fa9757da186244a05e6b199e38233e373a5bda0d895175b06382a43e"
+      }
+    },
+    "naxxramas/51116/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "4wdcnFTj92N3YJGa",
+      "fight": 9,
+      "actor": 31,
+      "content": "a9344a261a8b6c2ee48093f671d4240ab23d30db910b99b716352b44717cf58a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51116-mage-frost-dps-horde",
+          "digest": "a427cc12386a4f5525d9cacd19c732953c72635f1dab1d1a4d6e43e6de81ce5a"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-maexxna-frost-mage-horde.json",
+        "sha256": "2d2fd23f03e54d4b98a6c9a6ba7a9a0a969db9f397aa9096a0125b7663abe88f"
+      }
+    },
+    "naxxramas/51117/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "A4R6VBhnDpWwbYKy",
+      "fight": 32,
+      "actor": 46,
+      "content": "3168c1fdbff088fe4a964699935dec205dbb9b8e6374ca0898f19dd5afc96e26",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-mage-frost-dps-horde",
+          "digest": "4deddb03883c2d516284c86b99fc3ddd9c927769874ca8b21991b1a10fc5edfb"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-frost-mage-horde.json",
+        "sha256": "6c29c0542946d8896583fda201c8aaa136511a032250faa270c1ec10798b4175"
+      }
+    },
+    "naxxramas/51119/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "Jw9YgNaAvXc6WtTM",
+      "fight": 34,
+      "actor": 47,
+      "content": "3fcad3e4c970662e5b0114a4bebc7fda59430b57d95f46ab4a699af370467e06",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-mage-frost-dps-horde",
+          "digest": "3425a855c49671d27b19b4a0a6354bd22fd8e3f877cd710a820d96a7649b095f"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-frost-mage-horde.json",
+        "sha256": "d52078b37afb435817e6cf37cd3fdcbf4f3f9c2bc071dcc6ad1ec9732266e01e"
+      }
+    },
+    "naxxramas/51120/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "9Bv73pJn1kgL4HyV",
+      "fight": 21,
+      "actor": 25,
+      "content": "f40f465d59825f4175b080a577d2114d292cb95d2825a8156a64989a414c2441",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-mage-frost-dps-horde",
+          "digest": "73a2ba1aaa9890b2fe39ed1cbf817756d918cce8e32843449c9e3b5e75b1b1a7"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-frost-mage-horde.json",
+        "sha256": "aa760768aac2c3efa51d2fecdbc714e04801d90e0cd7ae8298c834970453e02d"
+      }
+    },
+    "naxxramas/51121/4/Frost/dps/Horde": {
+      "capture": "capture",
+      "report": "CWqXxJwaAYrbhVHQ",
+      "fight": 64,
+      "actor": 11,
+      "content": "34e1b4301db6a061c908bee8579b67a2604bbf67fb1be7e99703133bdc4ed8bb",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-mage-frost-dps-horde",
+          "digest": "ade9ce37e50d8d75fa9700b9ec1238da4a7d4170f2b07515af8a7acbdcb3ebe0"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-horsemen-frost-mage-horde.json",
+        "sha256": "88d255a27452889e97bc55d095ad1279db96b3650825023b5c25f0932aea44f7"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-gluth-frost-mage-horde.json": "aa05f89fb80d467b3d13027190cbec61122be2d902420c593f4f976ef5c7eae8",
+    "tests/golden/raids/dps-ranking-naxx-gothik-frost-mage-horde.json": "73c2c74857f3215892a88d5b51d58b983d67e9d4450a02a75ebdec163dd9515d",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-frost-mage-horde.json": "524a68d312a5d5dbc62afa1368d3a6117d0f662e2526345310992d45069bc941",
+    "tests/golden/raids/dps-ranking-naxx-heigan-frost-mage-horde.json": "3953f7e10158ea74ecce2f783291be128d870fb1f1eb7742c1720df775f28c08",
+    "tests/golden/raids/dps-ranking-naxx-horsemen-frost-mage-horde.json": "88d255a27452889e97bc55d095ad1279db96b3650825023b5c25f0932aea44f7",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-frost-mage-horde.json": "6648c6f5fa9757da186244a05e6b199e38233e373a5bda0d895175b06382a43e",
+    "tests/golden/raids/dps-ranking-naxx-maexxna-frost-mage-horde.json": "2d2fd23f03e54d4b98a6c9a6ba7a9a0a969db9f397aa9096a0125b7663abe88f",
+    "tests/golden/raids/dps-ranking-naxx-noth-frost-mage-horde.json": "6c29c0542946d8896583fda201c8aaa136511a032250faa270c1ec10798b4175",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-frost-mage-horde.json": "20081e69390aa5e9c369917c5d109aca4a8501a66113810cd71a8059ef2cea5d",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-frost-mage-horde.json": "d52078b37afb435817e6cf37cd3fdcbf4f3f9c2bc071dcc6ad1ec9732266e01e",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-frost-mage-horde.json": "aa760768aac2c3efa51d2fecdbc714e04801d90e0cd7ae8298c834970453e02d",
+    "tests/golden/raids/raw/naxx-production-20261111/83910414-2006-20261105T054215.entries": "c2056944baa32562a81aaf433444ae4cacc9fda28cc4f559a809a1a2787d9841",
+    "tests/golden/raids/raw/naxx-production-20261111/83910414-2006-20261105T054215.zip": "3ad2f7dba9a65ac121ccfd7b140d1d31e8c22574197285bb0f32d4a6fd222ac0",
+    "tests/golden/raids/receipts/naxx-mage-frost-dps-horde-capture.json": "3b6a6f82b67d4a94821386657b38f0f63a1c06837c0bc22e0e6c3c9ece82199b"
+  }
+}

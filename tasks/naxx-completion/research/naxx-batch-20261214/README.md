@@ -21,9 +21,9 @@ registration and 04.3's facts for the batch pipeline in subject 06.
 - `check_raid_coverage.py --inventory --raid naxxramas`: 510 cells, 399
   IN_PROGRESS, 111 TODO, no problems. Every new source passes the strict
   actor-source check.
-- One HPS cell has no source: Kel'Thuzad Restoration HPS Horde (Druid). None of
-  its matched rows is from a fight whose NPC roster lists Kel'Thuzad (15990), so
-  it stays without a source. In two other Kel'Thuzad HPS cells, a later matched
+- One HPS cell has no source: Kel'Thuzad Holy HPS Horde (Priest). None of its
+  matched rows is from a fight whose NPC roster lists Kel'Thuzad (15990), so it
+  stays without a source. In two other Kel'Thuzad HPS cells, a later matched
   row was used for the same reason.
 
 ## Limits

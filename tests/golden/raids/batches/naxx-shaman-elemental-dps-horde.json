@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "batch": "naxx-shaman-elemental-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/80764809-2006-20261109T140845.zip",
+        "sha256": "750c3d91e175728e632f7b185f8cf3e078ad780c9fb94f7a0e43f0777e97f9d2"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/80764809-2006-20261109T140845.entries",
+        "sha256": "bb15dc29b889071393f7abee37ef903cf1edf333fa238ef2db9e2f8e938cecf9"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-shaman-elemental-dps-horde-capture.json",
+        "sha256": "326198dc8fb4bc68b15bdefcb912ef4f80991500cdd844fd69e2579fa2a59f22"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "KhQaJt8fzTbFHgkR",
+      "fight": 3,
+      "actor": 26,
+      "content": "8c389c320094e6f820a126e1827ffda3a07d82fe45ef4a0162f340d458159b53",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-shaman-elemental-dps-horde",
+          "digest": "78c544407d7ed38ceda7623778490cdfe4ef82000afbb8f61168c8dd88206912"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-anubrekhan-elemental-shaman-horde.json",
+        "sha256": "9496472893b03411aa3a0d81da7252e9515a3377da40b7c8045e2633027c2150"
+      }
+    },
+    "naxxramas/51108/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "Gax6vp2Hd841yKwB",
+      "fight": 78,
+      "actor": 17,
+      "content": "b7aed53dcb4b157def4c5a2a10af162d7c524a2beb63850dea050c865fe622d6",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-shaman-elemental-dps-horde",
+          "digest": "b20d4ea6079de4402fd7e8aa1fbc69136f739c254b76ccf2fed837d9b9c8a5f8"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-elemental-shaman-horde.json",
+        "sha256": "c04dd2767e320d77cf0d965357428de37a33abc09fe4a3bf195d5d13ba6b53be"
+      }
+    },
+    "naxxramas/51109/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "XAfh4cvGpQzyRrH9",
+      "fight": 32,
+      "actor": 2,
+      "content": "3d5f74faf14ead1dc7edf30078f5c2e8ddce820e7e413eea7a35b23f18e0c62b",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-shaman-elemental-dps-horde",
+          "digest": "4827f3ffd620912a2cd3e85b4615d76ef3f11794cd9b0f148ba662e524d5ffea"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-elemental-shaman-horde.json",
+        "sha256": "9c05942e0902bfd29c0ce08d6947552ff607f8d586bfad5f55e8261568bec7cc"
+      }
+    },
+    "naxxramas/51110/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "4WghtaBAGkvyPZV6",
+      "fight": 36,
+      "actor": 1,
+      "content": "cc38d05bf2f56af20a902ad8e7bb546dd87ae4404983b4e9cfbe810e425111f0",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-shaman-elemental-dps-horde",
+          "digest": "480ed84cb76ed157a570cb2d0fb73b122bf50f3a2656c885d8c48e1d5cf6a3eb"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-faerlina-elemental-shaman-horde.json",
+        "sha256": "1aa4f811d73c901f9806df1ede1d4fd733f8c75ceba0f7a5f1ab49109daeebe6"
+      }
+    },
+    "naxxramas/51111/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "fGDZBnaQ7wAztCpW",
+      "fight": 41,
+      "actor": 14,
+      "content": "4fe4fbf61873fbf520103adc248f09653689ff62a5fd1f00a41160901e4f6c63",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-shaman-elemental-dps-horde",
+          "digest": "4c2b2afd92a29e6de9a6aa166f5480fc029e19967dfcaa710c3096509007d474"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-elemental-shaman-horde.json",
+        "sha256": "40598e0bfc08e0999c11410f45c91ddf4b2a7ce0df2349725ca9df7979c63ed9"
+      }
+    },
+    "naxxramas/51112/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "7vQ3kLdRh14GqPax",
+      "fight": 37,
+      "actor": 11,
+      "content": "07a449827d8f58a912aa38ced6df78813ca6cb601110a52a32cedf31be46f3c5",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-shaman-elemental-dps-horde",
+          "digest": "c7d4b56f251020bb8c2ba923785bc6486191702879b5831e9f1eeac541907a3b"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-elemental-shaman-horde.json",
+        "sha256": "de8fa4401269c21141ac7d806fc97b79ff4043a3f427451563a17c292acfc1c0"
+      }
+    },
+    "naxxramas/51113/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "4kPCXRQVjrDnwGKv",
+      "fight": 17,
+      "actor": 25,
+      "content": "17a6cb6a6f929318491c9514e83f36c5f03d1c8f6272a50229a18445bfdd3d26",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-shaman-elemental-dps-horde",
+          "digest": "d8a19fba50601d978b0191158da5902a746e367e986dff9aba60274745c87797"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-elemental-shaman-horde.json",
+        "sha256": "a054b7c7246115ac92f4c87535a4c6a9e0be3c3dd4b0f55f6de8fce12c1c81a6"
+      }
+    },
+    "naxxramas/51114/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "KcF1A7nqtdNGaXpz",
+      "fight": 61,
+      "actor": 154,
+      "content": "3bb853445c98e61e26235077a7430eddca24e39d8c07b5d255bd27008a610d7a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-shaman-elemental-dps-horde",
+          "digest": "601a0ac22cbcdb6882b9046887dbb56bf5bc43659ee78892f460f68cdef364b3"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-elemental-shaman-horde.json",
+        "sha256": "850a80c6e9a2a6218a2f3847ed8a7ec3c8d510e0fa0a844e95c9390cd9b0a646"
+      }
+    },
+    "naxxramas/51116/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "YQRHLb3m24kNjVw9",
+      "fight": 20,
+      "actor": 1,
+      "content": "bf10e6c1e38bbe520f716d690df0c3618a34a6d046dffc747b1f583858e29bda",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51116-shaman-elemental-dps-horde",
+          "digest": "5ccd4e8cce0a8806a5bfa3596c1ba6ac29abca7e4b3e190ba0f7468614876247"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-maexxna-elemental-shaman-horde.json",
+        "sha256": "fb914898cbc7954f75934e9d2a524e6e3bc9034c82183cad7857daf5bc5129ac"
+      }
+    },
+    "naxxramas/51119/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "1NnTJ4BjgDPYv7bx",
+      "fight": 62,
+      "actor": 16,
+      "content": "6465032cce6b6cdba2d454aec0f0282fceab796ef89d13d5aa6636873f676957",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-shaman-elemental-dps-horde",
+          "digest": "91f166bdd57f84e20124244c2e4d3a99aa2c9ab100e00bbd04b5aa7d57b83995"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-elemental-shaman-horde.json",
+        "sha256": "870f345054af64c7d9005dfe0d58f6dccde622f841dcaf3ba85b6e88d7d3b03f"
+      }
+    },
+    "naxxramas/51120/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "1ymbq2jaK6rCRAgZ",
+      "fight": 44,
+      "actor": 5,
+      "content": "45c5de97afc28407271012969b676ecc2b9cafde15ff7dcfeceb188396d204cd",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-shaman-elemental-dps-horde",
+          "digest": "9f6f55b5a94096538f82eecb564585859ff8b6697c0d2d4e57fdc3dc8793cb41"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-elemental-shaman-horde.json",
+        "sha256": "ac0eebb91f14115d25b04b1ddeb50cea7024c75118e7c61a990e7f32172986c8"
+      }
+    },
+    "naxxramas/51121/9/Elemental/dps/Horde": {
+      "capture": "capture",
+      "report": "1AK3GQ7XWB6VF2MZ",
+      "fight": 50,
+      "actor": 37,
+      "content": "37c63bc70f587df3c248cf8706819078f425b1b11bb9edd910d4ed4b1a443697",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-shaman-elemental-dps-horde",
+          "digest": "4a1ac44aea620b9cfc1fdf8e72c3dff521add509a731e341491f1f587aa65b4f"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-horsemen-elemental-shaman-horde.json",
+        "sha256": "54ff8215654d42d7f367c8dac2ee13ecafc28a9042d920449efbef0ccc0a2774"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-anubrekhan-elemental-shaman-horde.json": "9496472893b03411aa3a0d81da7252e9515a3377da40b7c8045e2633027c2150",
+    "tests/golden/raids/dps-ranking-naxx-faerlina-elemental-shaman-horde.json": "1aa4f811d73c901f9806df1ede1d4fd733f8c75ceba0f7a5f1ab49109daeebe6",
+    "tests/golden/raids/dps-ranking-naxx-gluth-elemental-shaman-horde.json": "c04dd2767e320d77cf0d965357428de37a33abc09fe4a3bf195d5d13ba6b53be",
+    "tests/golden/raids/dps-ranking-naxx-gothik-elemental-shaman-horde.json": "9c05942e0902bfd29c0ce08d6947552ff607f8d586bfad5f55e8261568bec7cc",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-elemental-shaman-horde.json": "40598e0bfc08e0999c11410f45c91ddf4b2a7ce0df2349725ca9df7979c63ed9",
+    "tests/golden/raids/dps-ranking-naxx-heigan-elemental-shaman-horde.json": "de8fa4401269c21141ac7d806fc97b79ff4043a3f427451563a17c292acfc1c0",
+    "tests/golden/raids/dps-ranking-naxx-horsemen-elemental-shaman-horde.json": "54ff8215654d42d7f367c8dac2ee13ecafc28a9042d920449efbef0ccc0a2774",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-elemental-shaman-horde.json": "850a80c6e9a2a6218a2f3847ed8a7ec3c8d510e0fa0a844e95c9390cd9b0a646",
+    "tests/golden/raids/dps-ranking-naxx-maexxna-elemental-shaman-horde.json": "fb914898cbc7954f75934e9d2a524e6e3bc9034c82183cad7857daf5bc5129ac",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-elemental-shaman-horde.json": "a054b7c7246115ac92f4c87535a4c6a9e0be3c3dd4b0f55f6de8fce12c1c81a6",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-elemental-shaman-horde.json": "870f345054af64c7d9005dfe0d58f6dccde622f841dcaf3ba85b6e88d7d3b03f",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-elemental-shaman-horde.json": "ac0eebb91f14115d25b04b1ddeb50cea7024c75118e7c61a990e7f32172986c8",
+    "tests/golden/raids/raw/naxx-production-20261111/80764809-2006-20261109T140845.entries": "bb15dc29b889071393f7abee37ef903cf1edf333fa238ef2db9e2f8e938cecf9",
+    "tests/golden/raids/raw/naxx-production-20261111/80764809-2006-20261109T140845.zip": "750c3d91e175728e632f7b185f8cf3e078ad780c9fb94f7a0e43f0777e97f9d2",
+    "tests/golden/raids/receipts/naxx-shaman-elemental-dps-horde-capture.json": "326198dc8fb4bc68b15bdefcb912ef4f80991500cdd844fd69e2579fa2a59f22"
+  }
+}

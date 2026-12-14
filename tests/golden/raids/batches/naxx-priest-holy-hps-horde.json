@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "batch": "naxx-priest-holy-hps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/77516109-2006-20261107T143644.zip",
+        "sha256": "6261e9d695747c333065fa0655f610a7b7bd0be5015f47f70395edf7e7789eca"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/77516109-2006-20261107T143644.entries",
+        "sha256": "7cf4d4e9345590b651f9bace228a7cc41a268fccc7b4f15de428e40ea5f021dc"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-priest-holy-hps-horde-capture.json",
+        "sha256": "2ab8e6a6abcb0a765b04e48b037af2ca15d9d5da42d13f03735c2e2c4add2131"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51115-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "mQFPh71g4rRcDdGf",
+      "fight": 2,
+      "actor": 38,
+      "content": "e5b69008d41b43c89cc18f6c2c4d2cdeb3fff3df7b00da36883253dd5d497aae",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-priest-holy-hps-horde",
+          "digest": "2c294c4d71ad6f47c5894c3218f3cd9537f1d9f85bd49a895fabc5bcef3f8d57"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51107-priest-holy-hps-horde",
+          "digest": "8a1a2567b5d5f58556c12056cfc85363dd15feab97842af8e9f4dac6b7f1146d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-anubrekhan-holy-priest-horde.json",
+        "sha256": "c9f06780cf1843d56bc2e019d3fc113af53c6a259845eedfeae177cad62e3348"
+      }
+    },
+    "naxxramas/51108/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "67RgatkqyGNPcM9K",
+      "fight": 29,
+      "actor": 36,
+      "content": "7bc5110b6777bca57ec408e040baee7bfc11a7d93412021e4c831c01daed07f6",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-priest-holy-hps-horde",
+          "digest": "379b187d8bde867e83c32e36f49dd7ae89bd6bfec7a7f5ef4034be9999c6728d"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51108-priest-holy-hps-horde",
+          "digest": "0bd8c143deafbc543d946841ab65232d69f1472ac9cdfd51ec91294de239615c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-gluth-holy-priest-horde.json",
+        "sha256": "19113c6ac9f8e6416f322dd0a06b35ca9059d00c47c231839361b4661e740a0c"
+      }
+    },
+    "naxxramas/51109/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "Ch6d3Nn9xQArZXTb",
+      "fight": 12,
+      "actor": 35,
+      "content": "b1bf854f4592ab997838e1f9779b0e26162fe2831100151b0cd4951c6cbbd43f",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-priest-holy-hps-horde",
+          "digest": "ffc8a87a8a72ba70efdfde17ef935e391ad38c67773f97dda3beedfcaec01ad7"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51109-priest-holy-hps-horde",
+          "digest": "2d6912efc0ddc36b01fc8d502d9ecb8cb61becf46d0182fa12dc131d8967ef3d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-gothik-holy-priest-horde.json",
+        "sha256": "137b69e3cc43459a8daf6e2a4424d69b142d7276972ef685ff4ff617cd48a587"
+      }
+    },
+    "naxxramas/51110/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "FaCZ8HqfNB4hJmAX",
+      "fight": 10,
+      "actor": 26,
+      "content": "387d60b3cccddae8e0a61fe46dc8abd1afc17671ea69bc646ea3403310edbdb0",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-priest-holy-hps-horde",
+          "digest": "fcfe3603d17b0cecc8dc9c5d5633b15211f04b679484b7fab896b80b1311bb83"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51110-priest-holy-hps-horde",
+          "digest": "a7467b143c9e6e24829d9011787a264d9e51e298f1690d52899c86197c452625"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-faerlina-holy-priest-horde.json",
+        "sha256": "54d5799cab04d5da2fd6b91d0b4ff128f6ef33e61eb81f8c6342f00177e89405"
+      }
+    },
+    "naxxramas/51112/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "VDRgpt7GjqP6xFBc",
+      "fight": 14,
+      "actor": 43,
+      "content": "da63a172e28251a97403e7f592fd54edf64e7566cb9e66c09bca5ac2aefc1782",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-priest-holy-hps-horde",
+          "digest": "9b1cbc0ca0250e0e013980a8d7ae355aa44271c8c65bd98d205ab80cce7555ae"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51112-priest-holy-hps-horde",
+          "digest": "98079ee1683ecf532420bfe80c455c9144d09565815382a8ce4114e363d6036e"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-heigan-holy-priest-horde.json",
+        "sha256": "29a33b2a4525d9553a3c2e59cbe78d7d7e5ee88c9f7aadf462595ef6863c73ca"
+      }
+    },
+    "naxxramas/51113/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "hjR34dC9cnDVYJTw",
+      "fight": 17,
+      "actor": 4,
+      "content": "23bd4de66b4a4272ab9107dc8e731330111c6d8174be3e6f6239c3f14579de32",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-priest-holy-hps-horde",
+          "digest": "faf88fa24d23e629fa2f52b5e192af01438b24e7f7c6edb917e8142603fde2bc"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51113-priest-holy-hps-horde",
+          "digest": "1cc71e94de03e9058bbb85bfac536cb616697d89170726e7f40bcd12f0b5d803"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-razuvious-holy-priest-horde.json",
+        "sha256": "1a5855dd2edd02e4220c43cbb8845f36b8ffefe8660313890a789f69aa3c1c53"
+      }
+    },
+    "naxxramas/51115/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "KFPXptmj8Nr6fGha",
+      "fight": 97,
+      "actor": 254,
+      "content": "062048598cb1ba913d55febd1e0b8ff0a74853b2c5181a640ba54554f3d24ccd",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51115-priest-holy-hps-horde",
+          "digest": "800e9078717f6108bf08d3e67e60c1ebf3d687ad696e058b31e297407a6e5b08"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51115-priest-holy-hps-horde",
+          "digest": "d28baf39e3f833fb6130cda87378fa57661a87518658c3d0abf8d44ebc0d4769"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-loatheb-holy-priest-horde.json",
+        "sha256": "3135d682e273a5e8c4437e0463ec01c90fae831621ec98c08ac52ff4ebea0df3"
+      }
+    },
+    "naxxramas/51116/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "GjXMLn4APDZ87k2F",
+      "fight": 7,
+      "actor": 6,
+      "content": "dd49769fff8784c524a6a8353b173da69ce8b67d44dedc59e494b59e3fcb661e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51116-priest-holy-hps-horde",
+          "digest": "00bd89ecbd182993d60cf511637acb528a7074d87c6fb2d762f471433b88ee66"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51116-priest-holy-hps-horde",
+          "digest": "08230774634e88d170fc596270b95bf61c8a490972c21c1e924f3b3e0681aac6"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-maexxna-holy-priest-horde.json",
+        "sha256": "8d8895b63f71718e2fa40861ccdc8b836b52eefab4cfc74529a9734cc3fe6513"
+      }
+    },
+    "naxxramas/51117/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "LRrKtPBbAm69XW3Y",
+      "fight": 9,
+      "actor": 9,
+      "content": "43e028e2bc4c070b3d4111948e3b327b63e236e7f8ec3d7ca56b28457a0f9a57",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-priest-holy-hps-horde",
+          "digest": "d281dcb3af94842d067cb15c64512105564c942a2458e28744de759f549472fe"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51117-priest-holy-hps-horde",
+          "digest": "4bd6544490c5e79d41be4825169da8ffc10a357ddd0a52dad0eeacccc1f6fd6b"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-noth-holy-priest-horde.json",
+        "sha256": "d081304f9421c657821946f55bf52f3044ef5de96be11b586aeb6fda712bc5fd"
+      }
+    },
+    "naxxramas/51120/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "3BC7jqtfAQbPGK1H",
+      "fight": 107,
+      "actor": 185,
+      "content": "d2fdea634c7348432e66f005b4e7d2532a9fb56d953b624d57752771f389363f",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-priest-holy-hps-horde",
+          "digest": "e91df848e1dff7087aa8b70eb349b2dac25e59469bb8985d8f50fb302355090d"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51120-priest-holy-hps-horde",
+          "digest": "53d036ddf1b990120bf01110d23ff45df9a66c5e8ba833e8d069aa95e646d6c9"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-thaddius-holy-priest-horde.json",
+        "sha256": "057f6776921a9c32a2c125e6977c06b6da40d761b361dceb7b212db67333762f"
+      }
+    },
+    "naxxramas/51121/7/Holy/hps/Horde": {
+      "capture": "capture",
+      "report": "VjCX3AZx6DhtMLzJ",
+      "fight": 20,
+      "actor": 24,
+      "content": "34a48d938864e0926befb1b4583d0afda19e020ab8c7d6aa64f01af618ecf8d5",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-priest-holy-hps-horde",
+          "digest": "6914362bef7d714da756b538be9fc24cd8cd4ca533a19f981e70e85a25cb68a5"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51121-priest-holy-hps-horde",
+          "digest": "2585c4cd63a4116e42f4ef959708c1c41a3de5e44ef18acdccf74df4998f658d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-horsemen-holy-priest-horde.json",
+        "sha256": "82a1bb59623bb544cd745225a54daa746c95bc3fa8ce92445a71aa949dafc9cb"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/hps-ranking-naxx-anubrekhan-holy-priest-horde.json": "c9f06780cf1843d56bc2e019d3fc113af53c6a259845eedfeae177cad62e3348",
+    "tests/golden/raids/hps-ranking-naxx-faerlina-holy-priest-horde.json": "54d5799cab04d5da2fd6b91d0b4ff128f6ef33e61eb81f8c6342f00177e89405",
+    "tests/golden/raids/hps-ranking-naxx-gluth-holy-priest-horde.json": "19113c6ac9f8e6416f322dd0a06b35ca9059d00c47c231839361b4661e740a0c",
+    "tests/golden/raids/hps-ranking-naxx-gothik-holy-priest-horde.json": "137b69e3cc43459a8daf6e2a4424d69b142d7276972ef685ff4ff617cd48a587",
+    "tests/golden/raids/hps-ranking-naxx-heigan-holy-priest-horde.json": "29a33b2a4525d9553a3c2e59cbe78d7d7e5ee88c9f7aadf462595ef6863c73ca",
+    "tests/golden/raids/hps-ranking-naxx-horsemen-holy-priest-horde.json": "82a1bb59623bb544cd745225a54daa746c95bc3fa8ce92445a71aa949dafc9cb",
+    "tests/golden/raids/hps-ranking-naxx-loatheb-holy-priest-horde.json": "3135d682e273a5e8c4437e0463ec01c90fae831621ec98c08ac52ff4ebea0df3",
+    "tests/golden/raids/hps-ranking-naxx-maexxna-holy-priest-horde.json": "8d8895b63f71718e2fa40861ccdc8b836b52eefab4cfc74529a9734cc3fe6513",
+    "tests/golden/raids/hps-ranking-naxx-noth-holy-priest-horde.json": "d081304f9421c657821946f55bf52f3044ef5de96be11b586aeb6fda712bc5fd",
+    "tests/golden/raids/hps-ranking-naxx-razuvious-holy-priest-horde.json": "1a5855dd2edd02e4220c43cbb8845f36b8ffefe8660313890a789f69aa3c1c53",
+    "tests/golden/raids/hps-ranking-naxx-thaddius-holy-priest-horde.json": "057f6776921a9c32a2c125e6977c06b6da40d761b361dceb7b212db67333762f",
+    "tests/golden/raids/raw/naxx-production-20261111/77516109-2006-20261107T143644.entries": "7cf4d4e9345590b651f9bace228a7cc41a268fccc7b4f15de428e40ea5f021dc",
+    "tests/golden/raids/raw/naxx-production-20261111/77516109-2006-20261107T143644.zip": "6261e9d695747c333065fa0655f610a7b7bd0be5015f47f70395edf7e7789eca",
+    "tests/golden/raids/receipts/naxx-priest-holy-hps-horde-capture.json": "2ab8e6a6abcb0a765b04e48b037af2ca15d9d5da42d13f03735c2e2c4add2131"
+  }
+}

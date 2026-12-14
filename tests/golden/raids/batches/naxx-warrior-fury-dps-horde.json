@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "batch": "naxx-warrior-fury-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/75322236-2006-20261110T150026.zip",
+        "sha256": "3750625e922916fb4f3a6cf7243311216149d77b3b09eeebffcdcd43558f76dd"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/75322236-2006-20261110T150026.entries",
+        "sha256": "ec5dc10c510b3bbc0665c3759c7e9b8db3a8f70e90c759d2ec1129e80e0927db"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-warrior-fury-dps-horde-capture.json",
+        "sha256": "0b2a4266116e77e1aef0889b912a495bc9fcbaa0202b4d0d05c68a2ae09da218"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark without overlap or overflow. The sampled Anub'Rekhan page is not in this batch (no ranking policy). Its faction comparators come from report 3f2GVmrKdvBjzcNL, whose time base is implausible (15.46 s kill, up to 191 casts in ten seconds); recorded as an open data issue."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51108/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "A7GFzRPwTHBmthfV",
+      "fight": 31,
+      "actor": 1,
+      "content": "edb546edc266aed1565a364444a508f037d8ae1437d0740b16b43396bc6e7fbe",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-warrior-fury-dps-horde",
+          "digest": "3bf092300431542df6b95135949c7a6d9520abd29d28264d62189a1d8b5df60e"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-fury-warrior-horde.json",
+        "sha256": "0a70b5d7e91b6c727ab40370f22fb69ecf45d31a35524a1c71cf115bd9c3acba"
+      }
+    },
+    "naxxramas/51109/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "AXtarzqynFKYpBjg",
+      "fight": 18,
+      "actor": 26,
+      "content": "3c7f5df78605aea25a4934a1595ccf9dcd80a745dd5f313378df62121610bf67",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-warrior-fury-dps-horde",
+          "digest": "b85b63945e409ef23b7aabb30cf55609461aa1e99a017e745c6a8fef6f603520"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-fury-warrior-horde.json",
+        "sha256": "f8237e3bd7030056413529e076bbb9e3e9fa00d956807dd44a010240574e4dff"
+      }
+    },
+    "naxxramas/51111/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "4vMBA1nV7wgt8DCQ",
+      "fight": 17,
+      "actor": 67,
+      "content": "5b256244336f1804522355a6b32e1ed7ecaa9fef764cfe756e8f305c0dde10cc",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-warrior-fury-dps-horde",
+          "digest": "6567a5524e5998c8c529dc1dd66e51c3ece643902402463b04cf1ba418c1768c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-fury-warrior-horde.json",
+        "sha256": "fc4725013ec95b368b8aba3a01ba6e51212545a05ef78fc3c9675ecd0e697756"
+      }
+    },
+    "naxxramas/51112/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "PZbCTXW14gVBxHyk",
+      "fight": 32,
+      "actor": 24,
+      "content": "9a48268ff05b600c35c08467a40d63078ed3f08e4d43eeef469cba16fc24c1a3",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-warrior-fury-dps-horde",
+          "digest": "65ac75120cdb0b27bd08f3626f42aed04cb87e6400a9b14d97eccaf9786c7d71"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-fury-warrior-horde.json",
+        "sha256": "4e4b883e6761e0ed1f31f119117ba2cb2111cd19f1bf51e60e7406c63c8e7360"
+      }
+    },
+    "naxxramas/51113/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "3dqnzGTgB2fpvV1h",
+      "fight": 13,
+      "actor": 33,
+      "content": "f9c371c5863d8a9fe9b07be6f8d3cf47d40e4569d1b383e0a0e71479a3e38dad",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-warrior-fury-dps-horde",
+          "digest": "ba4f1f6843d2421ecbf9fa89e8155dbc39d467878ea9bf5ed99451f3dba3f1b8"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-fury-warrior-horde.json",
+        "sha256": "7c615ad641efd76d25cf2913be17665432dab603fd75f597424692fea5e259c1"
+      }
+    },
+    "naxxramas/51114/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "6vRPYmzHbFqV9ZJ2",
+      "fight": 24,
+      "actor": 9,
+      "content": "87736543fdccf4f4dc7f3f1b48696cbe9a077d3e57e2ad6ea2d8f4a55155aa82",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-warrior-fury-dps-horde",
+          "digest": "095353d0327a58cb4af8eaee334567062e2df070b51c4aa8fa16fea9f3d0781a"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-fury-warrior-horde.json",
+        "sha256": "fd559c9db87a257aaa9713fbfbc3f6c976e70ad11a583aa2467ebfd044933c9b"
+      }
+    },
+    "naxxramas/51117/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "NkhTwHxDMyKaqCAQ",
+      "fight": 12,
+      "actor": 54,
+      "content": "ec6373f253c28fbe7239a9dd9f4c9ec21a54e197b5cf249bbbad8c21ad43ea54",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-warrior-fury-dps-horde",
+          "digest": "97910dc438cbf4a8ad07db194b0c7d6a772479207ca04e430ce614de11abd755"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-fury-warrior-horde.json",
+        "sha256": "4523a35b2ca8f9a723a9c5f064bdc8ee2a05edb6721ce07aabaf453a90c8f375"
+      }
+    },
+    "naxxramas/51119/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "BrCJD9XL7zNqTdyP",
+      "fight": 29,
+      "actor": 17,
+      "content": "269c6ba752da9fd7a05818c8324bedecb342477f2bade2dfc47392fdb1f98b51",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-warrior-fury-dps-horde",
+          "digest": "ba84cd58efee5e88e9c988ee650732f2d140e71fa9feccc50ccdfb840956376d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-fury-warrior-horde.json",
+        "sha256": "88c5a33d5d0f3e2ea2548fdcddc30645118e65add949f3ae2c503eb9013be848"
+      }
+    },
+    "naxxramas/51120/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "VxpgCX3zGWc6mH9h",
+      "fight": 32,
+      "actor": 19,
+      "content": "04f8d4a650e3ceb7857670190d52afb46334895f13c3c8aa692e25c33cb7492e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-warrior-fury-dps-horde",
+          "digest": "c32d1349fd873ebf31b46fa4fd1620c54427a20692fc8a80e61a455b9c6502e9"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-fury-warrior-horde.json",
+        "sha256": "9cc04cc95b711a98065ff23643c166286845a41f1e739ba8e0265037be1fbfe0"
+      }
+    },
+    "naxxramas/51121/11/Fury/dps/Horde": {
+      "capture": "capture",
+      "report": "b1463YqycDXKBkTV",
+      "fight": 20,
+      "actor": 1,
+      "content": "4dd5489e922aa5c99f4d28cf9653cc8328763a4b4370b470a17fd2eeea6796cb",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-warrior-fury-dps-horde",
+          "digest": "50079ff472aa4a43245fd207907a9c555649026f76b74c14cc5cfa6c49e16bea"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-horsemen-fury-warrior-horde.json",
+        "sha256": "159bbbb82cd84d6842cee235ae4ebf6f2236060de95fb3d5e9999c6978d87c00"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-gluth-fury-warrior-horde.json": "0a70b5d7e91b6c727ab40370f22fb69ecf45d31a35524a1c71cf115bd9c3acba",
+    "tests/golden/raids/dps-ranking-naxx-gothik-fury-warrior-horde.json": "f8237e3bd7030056413529e076bbb9e3e9fa00d956807dd44a010240574e4dff",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-fury-warrior-horde.json": "fc4725013ec95b368b8aba3a01ba6e51212545a05ef78fc3c9675ecd0e697756",
+    "tests/golden/raids/dps-ranking-naxx-heigan-fury-warrior-horde.json": "4e4b883e6761e0ed1f31f119117ba2cb2111cd19f1bf51e60e7406c63c8e7360",
+    "tests/golden/raids/dps-ranking-naxx-horsemen-fury-warrior-horde.json": "159bbbb82cd84d6842cee235ae4ebf6f2236060de95fb3d5e9999c6978d87c00",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-fury-warrior-horde.json": "fd559c9db87a257aaa9713fbfbc3f6c976e70ad11a583aa2467ebfd044933c9b",
+    "tests/golden/raids/dps-ranking-naxx-noth-fury-warrior-horde.json": "4523a35b2ca8f9a723a9c5f064bdc8ee2a05edb6721ce07aabaf453a90c8f375",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-fury-warrior-horde.json": "7c615ad641efd76d25cf2913be17665432dab603fd75f597424692fea5e259c1",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-fury-warrior-horde.json": "88c5a33d5d0f3e2ea2548fdcddc30645118e65add949f3ae2c503eb9013be848",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-fury-warrior-horde.json": "9cc04cc95b711a98065ff23643c166286845a41f1e739ba8e0265037be1fbfe0",
+    "tests/golden/raids/raw/naxx-production-20261111/75322236-2006-20261110T150026.entries": "ec5dc10c510b3bbc0665c3759c7e9b8db3a8f70e90c759d2ec1129e80e0927db",
+    "tests/golden/raids/raw/naxx-production-20261111/75322236-2006-20261110T150026.zip": "3750625e922916fb4f3a6cf7243311216149d77b3b09eeebffcdcd43558f76dd",
+    "tests/golden/raids/receipts/naxx-warrior-fury-dps-horde-capture.json": "0b2a4266116e77e1aef0889b912a495bc9fcbaa0202b4d0d05c68a2ae09da218"
+  }
+}

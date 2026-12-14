@@ -1,0 +1,572 @@
+{
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "unit": {
+    "zone": 2006,
+    "partition": 1,
+    "class_id": 8,
+    "category": "Assassination",
+    "metric": "dps",
+    "faction": "Alliance"
+  },
+  "archive": {
+    "path": "tests\\golden\\raids\\raw\\naxx-production-20261111\\77022735-2006-20261108T142205.zip",
+    "sha256": "f677e3ee78aeefc0ffe92aba276c7110707df719c2a3d05585a4aa47aa2abbb6"
+  },
+  "entries": {
+    "path": "tests\\golden\\raids\\raw\\naxx-production-20261111\\77022735-2006-20261108T142205.entries",
+    "sha256": "bc8a294b0d49d439a0d2be281abfb034441f9c70b6e7b7154be53555c3867b76"
+  },
+  "wheel": {
+    "name": "necropsy-0.7.1-py3-none-any.whl",
+    "sha256": "0edbea9b256e3d99cd8e2530b5827f46462874aae696db4303b12a198f2a9c91",
+    "payload": {
+      "files": 151,
+      "mismatched": [],
+      "not_in_git": [],
+      "missing_from_wheel": []
+    }
+  },
+  "installed_from": "C:\\repos\\necropsy\\workspace\\receipts-c1c96f6\\rogue-assassination-dps-alliance\\venv\\Lib\\site-packages\\necropsy\\__init__.py",
+  "outputs": {
+    "analysis.json": {
+      "source": "3ae2457d402f723f43ca77e194e70eb91643c0cb659cd1b8ce717107fac96331",
+      "installed": "3ae2457d402f723f43ca77e194e70eb91643c0cb659cd1b8ce717107fac96331"
+    },
+    "report.html": {
+      "source": "71b0c8a514d07e0d4f2276219ddd54bd5522763670a6d9402bc359d651a05e89",
+      "installed": "71b0c8a514d07e0d4f2276219ddd54bd5522763670a6d9402bc359d651a05e89"
+    },
+    "playbook.html": {
+      "source": "7f59e9abce6fc7e5c2dd88f72ffffb12230dcefe9f1db2e4a6ca1b45cd32a531",
+      "installed": "7f59e9abce6fc7e5c2dd88f72ffffb12230dcefe9f1db2e4a6ca1b45cd32a531"
+    },
+    "necropsy-77022735-2006.zip": {
+      "source": "73612b2705e94194ac98c3481ab11d40c928f3a00654359f8693b4b6f80d825a",
+      "installed": "73612b2705e94194ac98c3481ab11d40c928f3a00654359f8693b4b6f80d825a"
+    }
+  },
+  "source_equals_installed": true,
+  "content": {
+    "bosses": {
+      "51118": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51111": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 2,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51108": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51120": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51117": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51112": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 2,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51115": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 2,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51107": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 1,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51110": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 1,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51116": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51113": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 1,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51109": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51121": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51119": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      },
+      "51114": {
+        "outcome": "checked",
+        "sections_missing": [],
+        "strategy": {
+          "expected": 3,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "facts": {
+          "expected": 4,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "class_notes": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        },
+        "removals": {
+          "expected": 0,
+          "missing": {
+            "report.html": [],
+            "playbook.html": []
+          }
+        }
+      }
+    },
+    "missing_texts": 0,
+    "missing_sections": 0,
+    "unchecked_bosses": []
+  },
+  "content_source_missing": 0,
+  "visual": {
+    "report.html": {
+      "exit": 0,
+      "summary": "5 screens, 0 with findings",
+      "findings_sha256": "80b30c7a5e41fbe5d1a7706b73c445110d8f95e453dc8791d5b8f952c4e4b755",
+      "anchors": 30
+    },
+    "playbook.html": {
+      "exit": 0,
+      "summary": "5 screens, 0 with findings",
+      "findings_sha256": "5c0cf26c14785d38251f4face20920a15b84a26d74ab210cfedb729cc78541cd",
+      "anchors": 30
+    }
+  },
+  "sample_by_eye": [
+    "report/report.html-1440-dark-at-boss-51107-plan.png",
+    "report/report.html-390-light-at-boss-51107-plan.png",
+    "playbook/playbook.html-1440-light-at-boss-51107-during.png",
+    "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+    "playbook/playbook.html-1440-light-print-at-boss-51107-during.png",
+    "report/report.html-1440-dark-at-boss-51118-plan.png",
+    "report/report.html-390-light-at-boss-51118-plan.png",
+    "playbook/playbook.html-1440-light-at-boss-51118-during.png",
+    "playbook/playbook.html-390-dark-at-boss-51118-during.png",
+    "playbook/playbook.html-1440-light-print-at-boss-51118-during.png"
+  ],
+  "tools": {
+    "python": "3.14.6",
+    "uv": "uv 0.11.21 (5aa65dd7a 2026-06-11 x86_64-pc-windows-msvc)",
+    "render_parity_sha256": "ecf5548ce9c2bd6371133a5bcc052f1e0b1ff9e5dc568d255a0e6b2fe7891516",
+    "visual_check_sha256": "06f45bed35289abe4b1de1872142621795632cbd37896e29667e517e67d3e937",
+    "requirements_sha256": "63c0fd74553731588dd98d7c937a31962c2074118a48431f36a6906fb51f4bdb",
+    "uv_lock_sha256": "8037fd4a78638616ddcc1cec006d01a58a7af3109003069074476e6f278bc087"
+  },
+  "note": "Evidence for review only; not a closure and not visual or domain approval."
+}

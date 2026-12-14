@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "batch": "naxx-druid-restoration-hps-alliance",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/60117765-2006-20261102T031646.zip",
+        "sha256": "5bb2468398c6b371d012ee717af46b5c52a4de0da78d7993f4b84dc2e8e50277"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/60117765-2006-20261102T031646.entries",
+        "sha256": "32399892dbf0f64adc6695134da21ccb0452e4910cea736ca4d74746d6d36ffa"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-druid-restoration-hps-alliance-capture.json",
+        "sha256": "b9b9003df783a45d2f2b86761cddfd7bef4b26f0da651276baa08c077a651c4a"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "76qJd4VQmxXy3rjH",
+      "fight": 75,
+      "actor": 15,
+      "content": "ae99919924378d45de42fd4099ced4f8d7c5007c6e0cf0ccc929237d8a8c9881",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-druid-restoration-hps-alliance",
+          "digest": "97b778e904c36de10946b57a6314cc0f5304e76fa453cb088218ffb459a99fcc"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51107-druid-restoration-hps-alliance",
+          "digest": "39636d0abe06d2c9a945ce702578917d661147ec7ac61dd51e08e3af8f5d8f36"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-anubrekhan-restoration-druid-alliance.json",
+        "sha256": "e3417e020789dfd7860edd015afadb5af8af639188b6aee1fb01b5b48633ae84"
+      }
+    },
+    "naxxramas/51108/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "7JvhPkRH6wbjc8gN",
+      "fight": 14,
+      "actor": 34,
+      "content": "647eebb325fa766913eb09a165093fc5abf7331f4fb8688cdbc4edf91eb98d7a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-druid-restoration-hps-alliance",
+          "digest": "8fac29701fe171ed12a78bc154985a5178eaa97f8b5793bb1089567c2b41160f"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51108-druid-restoration-hps-alliance",
+          "digest": "5d8ee88296cb278a4137c5f8042adf2893dde05ad807918d8ad982ad6dc9fd7c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-gluth-restoration-druid-alliance.json",
+        "sha256": "1f9fc71d4f9cdcc1b526e1001fb2fcf4266ae7292caad10e4d38f12727288ccb"
+      }
+    },
+    "naxxramas/51109/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "KcytWpGagwFznr4x",
+      "fight": 34,
+      "actor": 13,
+      "content": "95614844173d7ac91df381b40ce676cb084302f7e2b0487a1d7a5ea7d8b2aaab",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-druid-restoration-hps-alliance",
+          "digest": "b76f3362981c55d9c73b037aa4fade22ecfa5926c5298512d1e8290017f1116b"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51109-druid-restoration-hps-alliance",
+          "digest": "5ec41eeaa66b122e965b22ef2badb272d2e1ba1d20e40e853d9e3697e246709c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-gothik-restoration-druid-alliance.json",
+        "sha256": "ac302f9ab1c4918832369d7f8f2ea4833842925f4bd76c83adb319f89dccc8d2"
+      }
+    },
+    "naxxramas/51110/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "41f7WNyYvDaRmxkK",
+      "fight": 5,
+      "actor": 18,
+      "content": "88e927c1cd8d1a507ffe87ec890b84f0e7c262c896ca1e839c5ed7fe633e4bf5",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-druid-restoration-hps-alliance",
+          "digest": "da3875203409d782f1dacd7aeb345c2b54ad023f4e75bbbdc10c207af87a1d93"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51110-druid-restoration-hps-alliance",
+          "digest": "7e3d706ebb1a004a64ab9e4f68949b38eb0df001c113e36ae2bf4752850fb1ef"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-faerlina-restoration-druid-alliance.json",
+        "sha256": "3a2244dbc638aaca64b0042a797bd67d37bdd40099f4102500644e042bb4d72c"
+      }
+    },
+    "naxxramas/51111/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "cxbHJNZrA6vypqR1",
+      "fight": 100,
+      "actor": 22,
+      "content": "573ab257ba7423126590804505a0ea47c55c428b28cc704ab4681f44fbcb6aab",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-druid-restoration-hps-alliance",
+          "digest": "b76b9f0146cc1feb76147ed24761e83a0637ad958cea453c99ce0a777be2564a"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51111-druid-restoration-hps-alliance",
+          "digest": "6d702b3e6bba70b7d11d8defd53e19aedb059c61016b11ff027060f12f0628d5"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-grobbulus-restoration-druid-alliance.json",
+        "sha256": "9780cf2e7bc91e005cbfedc8ad9281b33c0db9390c5c65f1675d168ebcd9b71d"
+      }
+    },
+    "naxxramas/51112/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "8G2P4Jwc6KvWxZrA",
+      "fight": 45,
+      "actor": 12,
+      "content": "c600e61df8a432a81d7a635bb96c29f0df312c37fb02fff59f6ed5c7e291e740",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-druid-restoration-hps-alliance",
+          "digest": "3edeb943097661afd1a4e1c03acb76fb7da5e316f22a589ef2fe901c998a8629"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51112-druid-restoration-hps-alliance",
+          "digest": "163e61c010f5be09e73f9cc4febda764fa163e3b73f3a786a6ea9a93b6361870"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-heigan-restoration-druid-alliance.json",
+        "sha256": "63c3136d05c6fdf0288878a3d87cc8be4f5d94b88786ab53262bb1882929df57"
+      }
+    },
+    "naxxramas/51113/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "CRjm6APy4dFzqhLW",
+      "fight": 17,
+      "actor": 1,
+      "content": "4bdfb0e0d4dbf2a2387d1e338277f1d7beedc22a8def96880822391a0e0c4e4b",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-druid-restoration-hps-alliance",
+          "digest": "86d3356c6d75b6a4104294b9d15f29160dcab8e7646b10a7a4faa9a07ed3e6de"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51113-druid-restoration-hps-alliance",
+          "digest": "d6075bd93c5dcfdd160fd4983e5d4bcc3fbad6fb4cd57ccc6c1632ca443b7ff5"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-razuvious-restoration-druid-alliance.json",
+        "sha256": "0bfb578dd165d65523810d1418fa850bb76e38d08eb556eaa08003096d6fc29d"
+      }
+    },
+    "naxxramas/51114/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "D4tagvWjfqNKYRhZ",
+      "fight": 34,
+      "actor": 40,
+      "content": "9ab6b11678e004c6e0244f1e5300511c61917ee4ed2046fd33b3b287ebaf6b5c",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-druid-restoration-hps-alliance",
+          "digest": "050a7b99a76b008e7ff2cf13f005cd1c15d8124db732166c36b81fee01cd85d1"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51114-druid-restoration-hps-alliance",
+          "digest": "0812b1f3ffa6b340fa8493e689fa9a883a9f610e63a3b3915483d31f299a9abd"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-kelthuzad-restoration-druid-alliance.json",
+        "sha256": "7398908b8eebed3f6652356a600cc99d323732786fa26db9986871f7a4c172b5"
+      }
+    },
+    "naxxramas/51117/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "Z6BALyCb729gX1Ja",
+      "fight": 9,
+      "actor": 33,
+      "content": "ce07e5b7d187783a91b540d9f2a50cdd424d780532b2484e5bc18f05be5c4cf2",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-druid-restoration-hps-alliance",
+          "digest": "a0bd6e04a8ccc808ecfee4d7f94235c22c03d329b11332e5e98b5b41f90bf6e9"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51117-druid-restoration-hps-alliance",
+          "digest": "635e210fce20ebe49f4d43c24e2bf7845e2209903a6abdbe15c81f4346d844f4"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-noth-restoration-druid-alliance.json",
+        "sha256": "cdb41cefe4dcefcbe0e3741ec96121d4320b69373200facb5c99c84b7e6a8813"
+      }
+    },
+    "naxxramas/51119/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "LKf861Wbp3RkhTMz",
+      "fight": 33,
+      "actor": 10,
+      "content": "3e3e7e1db9473541012e1e3cfb8a60edf3d42c1789f56fbaae936e8ffbdd2467",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-druid-restoration-hps-alliance",
+          "digest": "69b38fd0aeb1e7d9dac9ec8aafb8322159e87bdf34470df811c2d5d147e52cdc"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51119-druid-restoration-hps-alliance",
+          "digest": "ce5ca39dc2b715b78110fb3cbc78ae190a6eebfa7936a1736ed0303ae63be569"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-sapphiron-restoration-druid-alliance.json",
+        "sha256": "5787ca7ff78e29e7e67fa2c52dcb0f178d3749715bed8a02e0045e16838770db"
+      }
+    },
+    "naxxramas/51120/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "1jVp2G7gwZ3RcFqb",
+      "fight": 26,
+      "actor": 11,
+      "content": "9da15050f3984d0e4190e224d73254d8237daa538ba5b821517128fa1b28e8e7",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-druid-restoration-hps-alliance",
+          "digest": "605c218bae2ce49dd1bd29db0a1af3fa86e31f1dd717835ce91b0c165802ebd5"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51120-druid-restoration-hps-alliance",
+          "digest": "3b1d9aa13700204368b69a9d6d52aa4dd47269de8b07320aff9d08707371048a"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-thaddius-restoration-druid-alliance.json",
+        "sha256": "87e62d7d1f28de1eb8f2e34c0b421c0f59941863a23abecd9e19ea63d6f8da16"
+      }
+    },
+    "naxxramas/51121/2/Restoration/hps/Alliance": {
+      "capture": "capture",
+      "report": "kJ6PX9b8waTnQrxz",
+      "fight": 30,
+      "actor": 5,
+      "content": "7f3db0192199b064546efcce999dab9fd0ce71cf4dfc2478f0c9d26ecc674201",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-druid-restoration-hps-alliance",
+          "digest": "a7d1c2ba1e38b2e080fedf285598d5e7d65afb2fe0e92fc806d04e9fefa141ec"
+        },
+        {
+          "path": "tests/golden/raids/healing-facts.json",
+          "locator": "healing-naxx-51121-druid-restoration-hps-alliance",
+          "digest": "1a81dde295325c4db1171b5177f626e90823e76d38cb4c9a448c86f00ace0dea"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/hps-ranking-naxx-horsemen-restoration-druid-alliance.json",
+        "sha256": "a3bcecebc74c2a57343e6b89062dd163e5a4a4ff722c3432a02026df0f706665"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/hps-ranking-naxx-anubrekhan-restoration-druid-alliance.json": "e3417e020789dfd7860edd015afadb5af8af639188b6aee1fb01b5b48633ae84",
+    "tests/golden/raids/hps-ranking-naxx-faerlina-restoration-druid-alliance.json": "3a2244dbc638aaca64b0042a797bd67d37bdd40099f4102500644e042bb4d72c",
+    "tests/golden/raids/hps-ranking-naxx-gluth-restoration-druid-alliance.json": "1f9fc71d4f9cdcc1b526e1001fb2fcf4266ae7292caad10e4d38f12727288ccb",
+    "tests/golden/raids/hps-ranking-naxx-gothik-restoration-druid-alliance.json": "ac302f9ab1c4918832369d7f8f2ea4833842925f4bd76c83adb319f89dccc8d2",
+    "tests/golden/raids/hps-ranking-naxx-grobbulus-restoration-druid-alliance.json": "9780cf2e7bc91e005cbfedc8ad9281b33c0db9390c5c65f1675d168ebcd9b71d",
+    "tests/golden/raids/hps-ranking-naxx-heigan-restoration-druid-alliance.json": "63c3136d05c6fdf0288878a3d87cc8be4f5d94b88786ab53262bb1882929df57",
+    "tests/golden/raids/hps-ranking-naxx-horsemen-restoration-druid-alliance.json": "a3bcecebc74c2a57343e6b89062dd163e5a4a4ff722c3432a02026df0f706665",
+    "tests/golden/raids/hps-ranking-naxx-kelthuzad-restoration-druid-alliance.json": "7398908b8eebed3f6652356a600cc99d323732786fa26db9986871f7a4c172b5",
+    "tests/golden/raids/hps-ranking-naxx-noth-restoration-druid-alliance.json": "cdb41cefe4dcefcbe0e3741ec96121d4320b69373200facb5c99c84b7e6a8813",
+    "tests/golden/raids/hps-ranking-naxx-razuvious-restoration-druid-alliance.json": "0bfb578dd165d65523810d1418fa850bb76e38d08eb556eaa08003096d6fc29d",
+    "tests/golden/raids/hps-ranking-naxx-sapphiron-restoration-druid-alliance.json": "5787ca7ff78e29e7e67fa2c52dcb0f178d3749715bed8a02e0045e16838770db",
+    "tests/golden/raids/hps-ranking-naxx-thaddius-restoration-druid-alliance.json": "87e62d7d1f28de1eb8f2e34c0b421c0f59941863a23abecd9e19ea63d6f8da16",
+    "tests/golden/raids/raw/naxx-production-20261111/60117765-2006-20261102T031646.entries": "32399892dbf0f64adc6695134da21ccb0452e4910cea736ca4d74746d6d36ffa",
+    "tests/golden/raids/raw/naxx-production-20261111/60117765-2006-20261102T031646.zip": "5bb2468398c6b371d012ee717af46b5c52a4de0da78d7993f4b84dc2e8e50277",
+    "tests/golden/raids/receipts/naxx-druid-restoration-hps-alliance-capture.json": "b9b9003df783a45d2f2b86761cddfd7bef4b26f0da651276baa08c077a651c4a"
+  }
+}

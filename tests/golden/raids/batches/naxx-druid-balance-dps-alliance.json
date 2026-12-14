@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "batch": "naxx-druid-balance-dps-alliance",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-balance-v2-measurement/77619978-2006-20261023T152230.zip",
+        "sha256": "caa199389d11dab0d3c0678d086a352fb679d3e3cd133e62f2da0ecfef86dcb5"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-balance-v2-measurement/77619978-2006-20261023T152230.entries",
+        "sha256": "72943a8af9c3f27c9f8648ca8da1cacdd6cf466e8845c2bbebdc8782860d3007"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-druid-balance-dps-alliance-capture.json",
+        "sha256": "01aa4099b07ac1d0c0b839ea89d8cbde818106ff8f01906f0894102e5d6ffb1d"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark and 1440 dark; strategy, encounter facts, recorded openers and loadout shown with their limits. The Execution plan opener and its recorded-fight link are now separated by a space."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "AP61829Zf7JXnGdW",
+      "fight": 22,
+      "actor": 53,
+      "content": "76ff6466d4c9c374571b601cb19638dbbc3b5a136695d3892810c624d64463b2",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-druid-balance-dps-alliance",
+          "digest": "11f0015b83d6722ce75a58c47758d06d8b3a6c426fcea286eafcfd4975435152"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-anubrekhan-balance-druid-alliance.json",
+        "sha256": "49b9c8f7b4559af1c5a6d59470d641eb7de0eb39dafd029ec8b97564b0a939fa"
+      }
+    },
+    "naxxramas/51108/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "2T8XNm3Z6dAycRpw",
+      "fight": 19,
+      "actor": 38,
+      "content": "eb04f3df898c2b38f53caa35618dddaf740557211db7d7cd22d738022f05d143",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-druid-balance-dps-alliance",
+          "digest": "f96abd12a00495726a251941d9f3f004b0f123e48626855f647bf50a9e62b081"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-balance-druid-alliance.json",
+        "sha256": "af8006fc4ffeb227871d9defd5fa0d664ba37e068ff1b01d4f8f43d4d7fd91ab"
+      }
+    },
+    "naxxramas/51109/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "wrthmWFb428kXG1Y",
+      "fight": 54,
+      "actor": 4,
+      "content": "00bb080c1746a122369b0ebbfe27bdbd54df13bf7219d17e559af9a0ca08fcc8",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-druid-balance-dps-alliance",
+          "digest": "09a8f33d0a3e2dd2e116173c52c4df96ea4dc3d9d2db4f659aa7928473f22fb7"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-balance-druid.json",
+        "sha256": "67f0260664623332f2b63bf23fe0f0b3f441272459e27245eb3f8af4f9937eda"
+      }
+    },
+    "naxxramas/51110/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "2JTMZcHwmhfPxFV7",
+      "fight": 7,
+      "actor": 31,
+      "content": "250feb1d4da64b9b6fcdb7778240d457020e9c6ecaa9833c802cbc5800be66f8",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-druid-balance-dps-alliance",
+          "digest": "e31ecd169bde3ecd5ccdf7ddc25ad07097280e807d576fb283457e4466a04768"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-faerlina-balance-druid-alliance.json",
+        "sha256": "5d52fc96aec5db742e3b89cda5267f40d6462faa098d4c70c8d44c045c87568c"
+      }
+    },
+    "naxxramas/51111/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "HkQMCbx4Jy7w3DRn",
+      "fight": 13,
+      "actor": 1,
+      "content": "39a101b5bc7b576c8580864bf86e99f381532697bac7dcc51907cbb558cdb9ff",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-druid-balance-dps-alliance",
+          "digest": "800c407a52bf92907984e22a3095f4f442898a546e123efceb083189866c5d1d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-balance-druid.json",
+        "sha256": "a213cfa1bd91810dd466549b2aa7d0b8f89f8768f1e2b767db216454d4b54d70"
+      }
+    },
+    "naxxramas/51112/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "1xycFDXLzPVdqJ79",
+      "fight": 41,
+      "actor": 53,
+      "content": "fa4a8a4a92b3919a32630a70775b17029c4df399bc2706563d6b947dc340c915",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-druid-balance-dps-alliance",
+          "digest": "faa73cca5d1224663c8b719c3fe3a3fd40990eefd9c5c4fd9ff3fe1f9ad149ab"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-balance-druid-alliance.json",
+        "sha256": "138cf88c7e9a7a104ae88429312cbd0489b1a99957f2081deb9512c751cc184e"
+      }
+    },
+    "naxxramas/51113/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "2nVDM3HQKLdbBPTm",
+      "fight": 43,
+      "actor": 31,
+      "content": "f82500b99ed7e17fe9ed386efad718119fdf955aa6661ae27fa932d21d85e234",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-druid-balance-dps-alliance",
+          "digest": "a956bce6e5f8e34cf89f81b8277961704475592640eb4c79b5e7d469ed9f13de"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-balance-druid-alliance.json",
+        "sha256": "2da76ba65933570a63c84508ff90668dea6bba3e893dde512f9c49a345f503dc"
+      }
+    },
+    "naxxramas/51114/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "1fZbDXm4jdat9vnq",
+      "fight": 37,
+      "actor": 41,
+      "content": "5bb3bf0731f88bb4d44ca951a4e69497fcfb14b88cd4404c96011f4b4b960419",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-druid-balance-dps-alliance",
+          "digest": "8b1cf512becb9ee619fc29aa28b77ca68a8744e6dc7dcda763ebbd3d38e6a6e1"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-balance-druid.json",
+        "sha256": "5486fbf94f3312e0ae006e377f2583e0ee177dea7d684eba2c2d7b23b541cd82"
+      }
+    },
+    "naxxramas/51116/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "9zw2HpkXA7tgjMG1",
+      "fight": 7,
+      "actor": 38,
+      "content": "df207891e2d0a1184b424184df0af42968eae3e4d366af6d210ecc494505f334",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51116-druid-balance-dps-alliance",
+          "digest": "bb583a6641346579c5df1d1f19b6f1838be790c9dcb19ae6e63894a764a3309e"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-maexxna-balance-druid.json",
+        "sha256": "3ee9b9529aa953a27653618c6dd89e6b513b3afbf56afaf232eda4250ae7fb11"
+      }
+    },
+    "naxxramas/51117/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "AZLXrwtvgamfWc18",
+      "fight": 28,
+      "actor": 30,
+      "content": "a64d3312bffe30beeb2b38222e45a0872cddb8b6f07fbb735d52e72a47233193",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-druid-balance-dps-alliance",
+          "digest": "2e0e813e037df7f095d5a3cd0e6744a0e4d0cdc0467db71ac49f6eb9c72f87c0"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-balance-druid.json",
+        "sha256": "b2d2a933ffaf9efe05d14a6388eef0fecdc27d30f62ae89d57e39ce059b54633"
+      }
+    },
+    "naxxramas/51119/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "1xN2P46ChrgYLW3j",
+      "fight": 28,
+      "actor": 40,
+      "content": "ecd692158b3a45c5cf1648c535c79874462b64f22eb222b31f96d16ef249cb5a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-druid-balance-dps-alliance",
+          "digest": "696d5aeb87e91a3ec03d601303a93f821f6ede4f295e38ef234819b031c3c6ff"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-balance-druid.json",
+        "sha256": "13e99564d8ce9af8c184c61148456cc4a16612dbbe9681d4fde43967fc43243d"
+      }
+    },
+    "naxxramas/51120/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "9fFYrZPRQvp7wL2H",
+      "fight": 19,
+      "actor": 39,
+      "content": "dad223358aea362dc1468744b6336e24f8c83a33eb5e8dc4659b692c4e0dd3bd",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-druid-balance-dps-alliance",
+          "digest": "041560228bab045d0fb53603bb0a40598cd7e32be5b4af185783be7c414a4ec3"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-balance-druid.json",
+        "sha256": "7e5fd6902c9f8c3a55aa83a82a31d710572178b92585c2c038c90d2c77cbde09"
+      }
+    },
+    "naxxramas/51121/2/Balance/dps/Alliance": {
+      "capture": "capture",
+      "report": "9fFYrZPRQvp7wL2H",
+      "fight": 62,
+      "actor": 39,
+      "content": "02b030d1ea988dc27696e2b0a69257bd04c9ac57de6c806314861d841ddb769b",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-druid-balance-dps-alliance",
+          "digest": "a244c6d8444b5e860fcf971f1a71b6f2a3bf8a11971802b3615ea69b05cb64e4"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-horsemen-balance-druid.json",
+        "sha256": "f659cae008ad5f6274cadc872519784eab8f2cc66bddf6462b72ae7701965d8d"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-anubrekhan-balance-druid-alliance.json": "49b9c8f7b4559af1c5a6d59470d641eb7de0eb39dafd029ec8b97564b0a939fa",
+    "tests/golden/raids/dps-ranking-naxx-faerlina-balance-druid-alliance.json": "5d52fc96aec5db742e3b89cda5267f40d6462faa098d4c70c8d44c045c87568c",
+    "tests/golden/raids/dps-ranking-naxx-gluth-balance-druid-alliance.json": "af8006fc4ffeb227871d9defd5fa0d664ba37e068ff1b01d4f8f43d4d7fd91ab",
+    "tests/golden/raids/dps-ranking-naxx-gothik-balance-druid.json": "67f0260664623332f2b63bf23fe0f0b3f441272459e27245eb3f8af4f9937eda",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-balance-druid.json": "a213cfa1bd91810dd466549b2aa7d0b8f89f8768f1e2b767db216454d4b54d70",
+    "tests/golden/raids/dps-ranking-naxx-heigan-balance-druid-alliance.json": "138cf88c7e9a7a104ae88429312cbd0489b1a99957f2081deb9512c751cc184e",
+    "tests/golden/raids/dps-ranking-naxx-horsemen-balance-druid.json": "f659cae008ad5f6274cadc872519784eab8f2cc66bddf6462b72ae7701965d8d",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-balance-druid.json": "5486fbf94f3312e0ae006e377f2583e0ee177dea7d684eba2c2d7b23b541cd82",
+    "tests/golden/raids/dps-ranking-naxx-maexxna-balance-druid.json": "3ee9b9529aa953a27653618c6dd89e6b513b3afbf56afaf232eda4250ae7fb11",
+    "tests/golden/raids/dps-ranking-naxx-noth-balance-druid.json": "b2d2a933ffaf9efe05d14a6388eef0fecdc27d30f62ae89d57e39ce059b54633",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-balance-druid-alliance.json": "2da76ba65933570a63c84508ff90668dea6bba3e893dde512f9c49a345f503dc",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-balance-druid.json": "13e99564d8ce9af8c184c61148456cc4a16612dbbe9681d4fde43967fc43243d",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-balance-druid.json": "7e5fd6902c9f8c3a55aa83a82a31d710572178b92585c2c038c90d2c77cbde09",
+    "tests/golden/raids/raw/naxx-balance-v2-measurement/77619978-2006-20261023T152230.entries": "72943a8af9c3f27c9f8648ca8da1cacdd6cf466e8845c2bbebdc8782860d3007",
+    "tests/golden/raids/raw/naxx-balance-v2-measurement/77619978-2006-20261023T152230.zip": "caa199389d11dab0d3c0678d086a352fb679d3e3cd133e62f2da0ecfef86dcb5",
+    "tests/golden/raids/receipts/naxx-druid-balance-dps-alliance-capture.json": "01aa4099b07ac1d0c0b839ea89d8cbde818106ff8f01906f0894102e5d6ffb1d"
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "batch": "naxx-warlock-destruction-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/64322945-2006-20261110T064311.zip",
+        "sha256": "62ee186326d8affa4f56d5e53616640e38e5f8fc87ffae5396d0806bb576684d"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/64322945-2006-20261110T064311.entries",
+        "sha256": "4d5693ac566d04d997db803006d47412f1906593dc7d45025b39975d69a334d7"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-warlock-destruction-dps-horde-capture.json",
+        "sha256": "6c1fa5505c95c5d1c4e719189951864adc6c3181910c83b7b17bdaf2976a6d7b"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "3T8XQwDMnKhqjFRx",
+      "fight": 2,
+      "actor": 28,
+      "content": "4c25891c3f37582b03d1456fadf891acfba68af979afab70ab3a59074990706c",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-warlock-destruction-dps-horde",
+          "digest": "54d571012aed182b8fabb390ce807ab2d3508073a4589fbe33941bbf12ae8edd"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-anubrekhan-destruction-warlock-horde.json",
+        "sha256": "0b63fa05a4842b16c9cbcff9e217f585f417bfa6e478cfafedcb78bf49084090"
+      }
+    },
+    "naxxramas/51108/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "4wFxvBWAy7jcCdVL",
+      "fight": 49,
+      "actor": 15,
+      "content": "f0616e7af00e1f9650c20e65ced57c3797339907e6f04e05f99d0e44ab3fe3ff",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-warlock-destruction-dps-horde",
+          "digest": "ffb246b1a1b258983407f21458fc459b2cd34b55692add712a2a087deda05a5b"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-destruction-warlock-horde.json",
+        "sha256": "3c90988be06d176ccb59af5d734d0fcf07f0b3bc964dc0c4d01a6ee25a181d76"
+      }
+    },
+    "naxxramas/51109/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "8WXy7LJR9YqQwx3M",
+      "fight": 64,
+      "actor": 41,
+      "content": "13b6b2cc91143be2ef41155c399afe58e61c3e7c927d24fb95937b3f0ba0ba7e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-warlock-destruction-dps-horde",
+          "digest": "2d9a61b1edb3661ae618973cf933f64f5e7b4f02ccfc39ee89997715dae8a10e"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-destruction-warlock-horde.json",
+        "sha256": "c46b329c404c718d93858342fcfba48ec43f709b8253bac8da84b282f7d81156"
+      }
+    },
+    "naxxramas/51110/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "3T8XQwDMnKhqjFRx",
+      "fight": 5,
+      "actor": 38,
+      "content": "80922ff5bbec984414d0ccc9b7802ab822e4fbd12ea5b923aaab14a1e9b02fab",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-warlock-destruction-dps-horde",
+          "digest": "f5324bcefd94418b232683ba8ab484cf6ec59f39c299fa4bb1fc6efba17c4feb"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-faerlina-destruction-warlock-horde.json",
+        "sha256": "f7688cde43dcd1bcc3673f63e3778a8ec760ca5aab48519ce399d264b744f789"
+      }
+    },
+    "naxxramas/51111/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "AH2kN3aXRz81LJhW",
+      "fight": 48,
+      "actor": 10,
+      "content": "6d0fe050d7dde5c30249a09272562bec56ac73779875bd5e842ea84240135786",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-warlock-destruction-dps-horde",
+          "digest": "67a60f66603a000a9adf5d38285e9a3af8454e9b6bb8526acad96ab30a06d3f9"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-destruction-warlock-horde.json",
+        "sha256": "3d9f3d51dbbf331bf4e2038eaec08330851dcd3f73f060e9b8442c4126326555"
+      }
+    },
+    "naxxramas/51112/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "4tDBwLm9gaxJYdCk",
+      "fight": 12,
+      "actor": 16,
+      "content": "6ff842d2b34245da7d3c51213a9ff8a9566ea42d743fd73747310d7b3594cd91",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-warlock-destruction-dps-horde",
+          "digest": "75eb18620a9c9b6272ea118127382a2ad0e6fda2e1bfb1996586625edca32c74"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-destruction-warlock-horde.json",
+        "sha256": "a5706cec6111cbd5c4a42c020d32137ba0b1faf48a1f738a471377864b0dac85"
+      }
+    },
+    "naxxramas/51113/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "KwcMBgAmf1DdxRVk",
+      "fight": 19,
+      "actor": 38,
+      "content": "5924df72d2eddd531fb2f9c9fb7ec6bdfc625e681f1abea318f250f3930678be",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-warlock-destruction-dps-horde",
+          "digest": "28a36d96a139dd28e459fe995b3e6205c761af2602527dbcf179d62eb314f5d3"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-destruction-warlock-horde.json",
+        "sha256": "fceb7d4074f8908fb1410cd3aff3ff347f8ed19a1560466c18c4a20d83df861c"
+      }
+    },
+    "naxxramas/51114/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "HnTC2Kp79FcvZwjq",
+      "fight": 35,
+      "actor": 16,
+      "content": "42602d81324303c458229115137428c6f88ee19ee6aad758d8e7ab33b20b9c7b",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-warlock-destruction-dps-horde",
+          "digest": "1d9e8eff3348c50d4dfc5d51c0ff71e5e86cf9b9b9bd479a95ac980db6573854"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-destruction-warlock-horde.json",
+        "sha256": "19f0cac299cf703e095d9fb731d0da09ee1d72101c5304bbf6cc32c4617d42e2"
+      }
+    },
+    "naxxramas/51117/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "F9HrDpTfbBxgWZwQ",
+      "fight": 25,
+      "actor": 5,
+      "content": "5ecdd0b86d28398e97793fc1468de62beda24f547b1336db956786aff8bbc45c",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-warlock-destruction-dps-horde",
+          "digest": "933f494ddf40f6d44c1a5002c5aea52898548940c1e6c3ebe62460a76949025c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-destruction-warlock-horde.json",
+        "sha256": "e46c65de0f7f263ede13a1a8e655658ebaa958e11ecb3fa6aa01373c316ff19c"
+      }
+    },
+    "naxxramas/51118/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "VDjm14wtTyM7YqkF",
+      "fight": 27,
+      "actor": 30,
+      "content": "1571b384925735b4a4fb4404b62956fe0087de3bb25206264d52e702f1b6f3af",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51118-warlock-destruction-dps-horde",
+          "digest": "4335a90b93bee793966adf7cd45d447d19a204fcf78bd97e45034c19637a6e29"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-patchwerk-destruction-warlock-horde.json",
+        "sha256": "a7afe6c8ca09bfd657ae2b615ee7690df5c2e8d1f47b3783093594149bee4e9a"
+      }
+    },
+    "naxxramas/51119/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "4WKXnxD8ZRCAkbNp",
+      "fight": 36,
+      "actor": 8,
+      "content": "bdae6b0504b01acaa9d7767ca06a3d6eba6f6503da5ccfc0dbb9247f06e854e6",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-warlock-destruction-dps-horde",
+          "digest": "8a3ddf4cf07a6f21b7825ddba86899cafd3feff2662484bb16b584d0d8bc0813"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-destruction-warlock-horde.json",
+        "sha256": "803cd330ef059787fbbdcb9de97b14e0b8a80528793b7231ffce2a8248e4c1b8"
+      }
+    },
+    "naxxramas/51120/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "TkZ3gLq8c6KXQwPF",
+      "fight": 43,
+      "actor": 38,
+      "content": "b5b687988b74734b5e5fa28955b745ca6b3119a59ce4e2d4da430789febf4dd7",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-warlock-destruction-dps-horde",
+          "digest": "c1cfb93f05dfdf6eea31e474ca1738b0e155d24498492b8ecc003c106472e9ff"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-destruction-warlock-horde.json",
+        "sha256": "4528992dadc01c7476ca36e294c03e1d66967ca747e51d7261a03bd9fe37efa4"
+      }
+    },
+    "naxxramas/51121/10/Destruction/dps/Horde": {
+      "capture": "capture",
+      "report": "VTvBXZp6HRQt3y1A",
+      "fight": 85,
+      "actor": 1,
+      "content": "db435cfd88a69125e0c74366579249e92df06da36d3f5d678155266ebaabe04a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51121-warlock-destruction-dps-horde",
+          "digest": "450be7353faa62a2da335318ac910ba123ff96fada83dbbafc5ee3359896c8d6"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-horsemen-destruction-warlock-horde.json",
+        "sha256": "0b9ae133db39e7f7042ad66d9dcc43baa3234f09f597b98aee6df90a9664d1d6"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-anubrekhan-destruction-warlock-horde.json": "0b63fa05a4842b16c9cbcff9e217f585f417bfa6e478cfafedcb78bf49084090",
+    "tests/golden/raids/dps-ranking-naxx-faerlina-destruction-warlock-horde.json": "f7688cde43dcd1bcc3673f63e3778a8ec760ca5aab48519ce399d264b744f789",
+    "tests/golden/raids/dps-ranking-naxx-gluth-destruction-warlock-horde.json": "3c90988be06d176ccb59af5d734d0fcf07f0b3bc964dc0c4d01a6ee25a181d76",
+    "tests/golden/raids/dps-ranking-naxx-gothik-destruction-warlock-horde.json": "c46b329c404c718d93858342fcfba48ec43f709b8253bac8da84b282f7d81156",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-destruction-warlock-horde.json": "3d9f3d51dbbf331bf4e2038eaec08330851dcd3f73f060e9b8442c4126326555",
+    "tests/golden/raids/dps-ranking-naxx-heigan-destruction-warlock-horde.json": "a5706cec6111cbd5c4a42c020d32137ba0b1faf48a1f738a471377864b0dac85",
+    "tests/golden/raids/dps-ranking-naxx-horsemen-destruction-warlock-horde.json": "0b9ae133db39e7f7042ad66d9dcc43baa3234f09f597b98aee6df90a9664d1d6",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-destruction-warlock-horde.json": "19f0cac299cf703e095d9fb731d0da09ee1d72101c5304bbf6cc32c4617d42e2",
+    "tests/golden/raids/dps-ranking-naxx-noth-destruction-warlock-horde.json": "e46c65de0f7f263ede13a1a8e655658ebaa958e11ecb3fa6aa01373c316ff19c",
+    "tests/golden/raids/dps-ranking-naxx-patchwerk-destruction-warlock-horde.json": "a7afe6c8ca09bfd657ae2b615ee7690df5c2e8d1f47b3783093594149bee4e9a",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-destruction-warlock-horde.json": "fceb7d4074f8908fb1410cd3aff3ff347f8ed19a1560466c18c4a20d83df861c",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-destruction-warlock-horde.json": "803cd330ef059787fbbdcb9de97b14e0b8a80528793b7231ffce2a8248e4c1b8",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-destruction-warlock-horde.json": "4528992dadc01c7476ca36e294c03e1d66967ca747e51d7261a03bd9fe37efa4",
+    "tests/golden/raids/raw/naxx-production-20261111/64322945-2006-20261110T064311.entries": "4d5693ac566d04d997db803006d47412f1906593dc7d45025b39975d69a334d7",
+    "tests/golden/raids/raw/naxx-production-20261111/64322945-2006-20261110T064311.zip": "62ee186326d8affa4f56d5e53616640e38e5f8fc87ffae5396d0806bb576684d",
+    "tests/golden/raids/receipts/naxx-warlock-destruction-dps-horde-capture.json": "6c1fa5505c95c5d1c4e719189951864adc6c3181910c83b7b17bdaf2976a6d7b"
+  }
+}

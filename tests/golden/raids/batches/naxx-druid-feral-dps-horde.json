@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "batch": "naxx-druid-feral-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261031/77548335-2006-20261030T095117.zip",
+        "sha256": "4e39a080967408826e0ac36826f90cfb9094230407a7e5b4c5f437c8c7b7a82e"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261031/77548335-2006-20261030T095117.entries",
+        "sha256": "1af46a0798a59113ed2fb90a7f7dc082b83d3f680bd3f8afb35c6e56bd5d8200"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-druid-feral-dps-horde-capture.json",
+        "sha256": "c87cf7d86f9dcef0ddc66fac6d416fac76ce8c8e364e6d420400384c19ea275d"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "FbgG7DQMLfxJXjVH",
+      "fight": 4,
+      "actor": 42,
+      "content": "14650d1811bd13d9d71a0150223be820bf3c578b3ce64866948016b68d143a89",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-druid-feral-dps-horde",
+          "digest": "256a669ffd3bfc0cf448763520968047c61685fa44263466759ad86322f3fa6d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-anubrekhan-feral-druid-horde.json",
+        "sha256": "98edd2ec0e80882147d0ab8c5c3bfe0ff55164adb9d049ab9c0fd6af7ac4760a"
+      }
+    },
+    "naxxramas/51108/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "DCNA7rcH8Gh9T1dW",
+      "fight": 36,
+      "actor": 27,
+      "content": "10cfaceef881834467a0dd0471c8e0ca3ecdfbaac88e57cee962325735207c28",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-druid-feral-dps-horde",
+          "digest": "6f02857ecd605c9ace3e17f49b694c0ba411f183493d8187e3b3cb904663f738"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-feral-druid-horde.json",
+        "sha256": "d8b1085c80624b245633dc8b54a3dffb8faf67a18b5591decccc2ce960383177"
+      }
+    },
+    "naxxramas/51109/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "Y8CmjV2BGKZNLA3x",
+      "fight": 30,
+      "actor": 42,
+      "content": "80fac490eaa1c32ada77ba7ba97314af153496159f2026d018b9f1791d2e4378",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-druid-feral-dps-horde",
+          "digest": "396f906283df3671f5296bb71168353bafe60380c10e4792b0c654aa1858543a"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-feral-druid-horde.json",
+        "sha256": "e4a94a210122651c25c4b18699c93a008b39fcb06eab84edcc5a6e735dd4d571"
+      }
+    },
+    "naxxramas/51110/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "DCNA7rcH8Gh9T1dW",
+      "fight": 7,
+      "actor": 27,
+      "content": "c528e438d5e5a99215549c08b9ef0e422ea12436a1b69e98ae59b88936cbcd27",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-druid-feral-dps-horde",
+          "digest": "2ba667e671836c2db1e453d04434036fe90c4c36587fdefbf60312cf300d8192"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-faerlina-feral-druid-horde.json",
+        "sha256": "6f520243521d97e4e8a3b09f09806f75572a9691ed7219e1941d19c757ffc68d"
+      }
+    },
+    "naxxramas/51111/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "1XFpkPNGnvj6ZcV4",
+      "fight": 31,
+      "actor": 39,
+      "content": "8a844bb10a1f0b821eb43618ec5e089bca7c23390f34da3ea584489f9fe01d0d",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-druid-feral-dps-horde",
+          "digest": "24101f2820b687ca8e066764442f109b13f22c62e3ad6a5207187ea36d48c073"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-feral-druid-horde.json",
+        "sha256": "5dee20c2ff9533ae66166f545eee44167f6b00a076152d1c5b5143818915b5f2"
+      }
+    },
+    "naxxramas/51112/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "7c2Z3HY1MXCxRKwa",
+      "fight": 14,
+      "actor": 39,
+      "content": "5845bd78e13dd7c4186c29eb839e394f62098282d02aac816a625b8c21699117",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-druid-feral-dps-horde",
+          "digest": "64fe4ff52446db9370f6536d369ce6dd9cb199f1dd95baabdb99411ab80a9a75"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-feral-druid-horde.json",
+        "sha256": "770c7ac523c95e362cf1c6960623556a63b6de65e4df196c8de46140e120729c"
+      }
+    },
+    "naxxramas/51113/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "KQcnkHgRzPBTDrwL",
+      "fight": 17,
+      "actor": 24,
+      "content": "429fbb28ffa3be10533ef30309a78d63cfd5998e78f4fd2dea354ba1c845b7b6",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51113-druid-feral-dps-horde",
+          "digest": "ead605045c74c1b319bb1996059fbfb9900324e39fb48efcd541695b834f0427"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-razuvious-feral-druid-horde.json",
+        "sha256": "797802aca2b105130c11163bf4a8f671c9ac26568979f06dac76f2a54134e89a"
+      }
+    },
+    "naxxramas/51114/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "7c2Z3HY1MXCxRKwa",
+      "fight": 37,
+      "actor": 39,
+      "content": "b3946c6a84ec174f2ab79f1b64ad828711dee5d13a047db574d096bfc8aa3d8f",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-druid-feral-dps-horde",
+          "digest": "0495395ad5edd8f64e1055625226c125acb2a73b2290f1878b5017fbebb7b9d2"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-feral-druid-horde.json",
+        "sha256": "164df841fab7d8637f18a29755c53cc313ac7367f35498093b317a73ce129298"
+      }
+    },
+    "naxxramas/51116/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "A91xzKfwdc6g7JTq",
+      "fight": 12,
+      "actor": 62,
+      "content": "9d477a3220e8cb6dae2d324dad6f2594a50132716d4226212fe7e7ca7667db50",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51116-druid-feral-dps-horde",
+          "digest": "fa87ce8265d75beb210af1ccc0a37c1a3cd116b44ee4a922a38fb10ef6bbc183"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-maexxna-feral-druid-horde.json",
+        "sha256": "253a1cbf66b0b62c627134116f4dab47ccd46966cc582be94697d5c88bffb8d1"
+      }
+    },
+    "naxxramas/51117/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "BtrYKFGknj7bJdgC",
+      "fight": 12,
+      "actor": 39,
+      "content": "d103d29ae70597bfd20faf7c1682c66c41808d127b70f04a069c2d07357c7aff",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-druid-feral-dps-horde",
+          "digest": "075964ac14dfa7d41f614cbe9ae695385956631b1d6d765d640eac758e2c5455"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-feral-druid-horde.json",
+        "sha256": "cd8dffb8e8a2bfbe267a98b45963aca219a1fd6db52cfd68381985ed26049054"
+      }
+    },
+    "naxxramas/51119/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "1XFpkPNGnvj6ZcV4",
+      "fight": 35,
+      "actor": 39,
+      "content": "28ab1c606fc7f9aba5312a18a808481fe405e1cb7af350e486c84c7c0a1604d5",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-druid-feral-dps-horde",
+          "digest": "88da5fe36d3ea147b976755a814b0f4ca0fa2685c4e16d52f9977e984f4ab9af"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-feral-druid-horde.json",
+        "sha256": "cde48eaade0b1a5929eca63cb08d652b44c3227d88548af2b2e28ef1a0f603d5"
+      }
+    },
+    "naxxramas/51120/2/Feral/dps/Horde": {
+      "capture": "capture",
+      "report": "FD2ghbRKQX9jLafy",
+      "fight": 47,
+      "actor": 5,
+      "content": "23eec0876e0d0807275bacef4e75ccfc0d4fc63c6ea03b7f7f859af71d662650",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-druid-feral-dps-horde",
+          "digest": "05f981b32ff9a284a6511a4007c5d17dcb3e36454d99904aef62bd4d9d147873"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-feral-druid-horde.json",
+        "sha256": "d9d07c53aa9cd7fbef9e076720b195fabc9e873ed631361c8d117f0f062762c1"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-anubrekhan-feral-druid-horde.json": "98edd2ec0e80882147d0ab8c5c3bfe0ff55164adb9d049ab9c0fd6af7ac4760a",
+    "tests/golden/raids/dps-ranking-naxx-faerlina-feral-druid-horde.json": "6f520243521d97e4e8a3b09f09806f75572a9691ed7219e1941d19c757ffc68d",
+    "tests/golden/raids/dps-ranking-naxx-gluth-feral-druid-horde.json": "d8b1085c80624b245633dc8b54a3dffb8faf67a18b5591decccc2ce960383177",
+    "tests/golden/raids/dps-ranking-naxx-gothik-feral-druid-horde.json": "e4a94a210122651c25c4b18699c93a008b39fcb06eab84edcc5a6e735dd4d571",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-feral-druid-horde.json": "5dee20c2ff9533ae66166f545eee44167f6b00a076152d1c5b5143818915b5f2",
+    "tests/golden/raids/dps-ranking-naxx-heigan-feral-druid-horde.json": "770c7ac523c95e362cf1c6960623556a63b6de65e4df196c8de46140e120729c",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-feral-druid-horde.json": "164df841fab7d8637f18a29755c53cc313ac7367f35498093b317a73ce129298",
+    "tests/golden/raids/dps-ranking-naxx-maexxna-feral-druid-horde.json": "253a1cbf66b0b62c627134116f4dab47ccd46966cc582be94697d5c88bffb8d1",
+    "tests/golden/raids/dps-ranking-naxx-noth-feral-druid-horde.json": "cd8dffb8e8a2bfbe267a98b45963aca219a1fd6db52cfd68381985ed26049054",
+    "tests/golden/raids/dps-ranking-naxx-razuvious-feral-druid-horde.json": "797802aca2b105130c11163bf4a8f671c9ac26568979f06dac76f2a54134e89a",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-feral-druid-horde.json": "cde48eaade0b1a5929eca63cb08d652b44c3227d88548af2b2e28ef1a0f603d5",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-feral-druid-horde.json": "d9d07c53aa9cd7fbef9e076720b195fabc9e873ed631361c8d117f0f062762c1",
+    "tests/golden/raids/raw/naxx-production-20261031/77548335-2006-20261030T095117.entries": "1af46a0798a59113ed2fb90a7f7dc082b83d3f680bd3f8afb35c6e56bd5d8200",
+    "tests/golden/raids/raw/naxx-production-20261031/77548335-2006-20261030T095117.zip": "4e39a080967408826e0ac36826f90cfb9094230407a7e5b4c5f437c8c7b7a82e",
+    "tests/golden/raids/receipts/naxx-druid-feral-dps-horde-capture.json": "c87cf7d86f9dcef0ddc66fac6d416fac76ce8c8e364e6d420400384c19ea275d"
+  }
+}

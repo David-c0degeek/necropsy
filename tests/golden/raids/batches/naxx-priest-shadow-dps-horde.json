@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "batch": "naxx-priest-shadow-dps-horde",
+  "commit": "c1c96f689b19242050674c493c0361988026b784",
+  "attested_at": "d4baa473060b454be0d53f04a60cffbb404f275c",
+  "engine": {
+    "naxxramas": "3287095e1e1d6fae36bc8d95a2cbed7fff16e64ab7e209bce77634f81892c56f"
+  },
+  "captures": {
+    "capture": {
+      "archive": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/66195792-2006-20261108T070712.zip",
+        "sha256": "05aa6d44d37a8dcbf6a64ccc17060b81f0d42f4abaa4c69a8eba453510c3f6de"
+      },
+      "entries": {
+        "path": "tests/golden/raids/raw/naxx-production-20261111/66195792-2006-20261108T070712.entries",
+        "sha256": "85c1f80f858888c9556c7fe073bb73e6ee9bcefb826dc71e9de0124980c2d6cc"
+      },
+      "receipt": {
+        "path": "tests/golden/raids/receipts/naxx-priest-shadow-dps-horde-capture.json",
+        "sha256": "3fcfe66426e19c8fc22748ae1be4bf9a2e41cd1297a89525e0f24cc7154202fc"
+      },
+      "receipt_commit": "c1c96f689b19242050674c493c0361988026b784",
+      "visual_sample": {
+        "picture": "playbook/playbook.html-390-dark-at-boss-51107-during.png",
+        "by": "claude, picture opened and read",
+        "result": "Text legible at 390 dark; strategy, encounter facts, recorded opener and their limits shown without overlap or overflow."
+      }
+    }
+  },
+  "cells": {
+    "naxxramas/51107/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "RvhCNWqzkDxwFVpH",
+      "fight": 4,
+      "actor": 39,
+      "content": "a9a02ffc27efb07c59f9d6bdda0db864707c391c557b4e729c22aca6b37c5911",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51107-priest-shadow-dps-horde",
+          "digest": "054b2275735ef761117beb60f541e936adfbd41c752808a8ed420811ae4d258e"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-anubrekhan-shadow-priest-horde.json",
+        "sha256": "7dd070a255730d6ce10450291434de4d0d270644f6383c79f274bf3a3053a6ed"
+      }
+    },
+    "naxxramas/51108/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "HfzqpdRtC4Jxv3cP",
+      "fight": 81,
+      "actor": 26,
+      "content": "84ae499f9b5a05f24b80b7dc49b1629b7abc77ba82e1ed889ef78afae0581e4a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51108-priest-shadow-dps-horde",
+          "digest": "f5cb5398f47866dd529c8679821b9dd18666ed3fe0ae20414af1c4cc2d00732c"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gluth-shadow-priest-horde.json",
+        "sha256": "8eac03946d3cc03cc5153644a97b56bedd91661eb89048f12d5f5c35d83d8dc7"
+      }
+    },
+    "naxxramas/51109/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "Hwm4Vjc6v2XRdGY3",
+      "fight": 98,
+      "actor": 12,
+      "content": "5be9f325fc156f72eee581523b7ddd848e2f17a28e097107f1490a3bdbfa6a95",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51109-priest-shadow-dps-horde",
+          "digest": "ab7d149c61f1da0a38f6e3c50b4d988d3d7d954a6d043796d7c4618ec09ecfdf"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-gothik-shadow-priest-horde.json",
+        "sha256": "d2fde9933bdc1f61bc2226768740e1904d5882e28a33f06b31dabffe9bfb3ebd"
+      }
+    },
+    "naxxramas/51110/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "AWvKRzT4kP9MhFgx",
+      "fight": 5,
+      "actor": 8,
+      "content": "57384c2aa58d342778cb9ae75c92647eb8d877de5f5446c0e4bf5251ade9ac1e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51110-priest-shadow-dps-horde",
+          "digest": "446ede4e187a2fc7f663ebd7ca0c80f8974ff8580110b73adcd9da46fe2a2a8a"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-faerlina-shadow-priest-horde.json",
+        "sha256": "5531c435348a90ffbd9d6c0d9181b79c8812752749d35a855fe110d4d20283d8"
+      }
+    },
+    "naxxramas/51111/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "QZHfwqp6K9xzDYm4",
+      "fight": 47,
+      "actor": 28,
+      "content": "a7534334c8943fd8156cd51a6cf7704d70b02b73ddd15c2985aea730cd97018f",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51111-priest-shadow-dps-horde",
+          "digest": "b17fb43a5e42352ed52ca06c4810063f1e956ba1cb59abbe683bb6a94b920624"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-grobbulus-shadow-priest-horde.json",
+        "sha256": "b94d1269ae1498ba587726c96ebca97a8ec24a22378efbf38b8a6a84f0dd0775"
+      }
+    },
+    "naxxramas/51112/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "4wFxvBWAy7jcCdVL",
+      "fight": 29,
+      "actor": 50,
+      "content": "8cbc6bb52d8ed1be722c3f3466f3726e34d46b6182969a6c4b645f2ad591766e",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51112-priest-shadow-dps-horde",
+          "digest": "4a4a944f608ab047102997f94c3517c188573dd9023d0d336f7fa777700b4ec9"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-heigan-shadow-priest-horde.json",
+        "sha256": "e7939f55bb18b73164812f269e522216df14910509027a7fb42a48afaedbc2cd"
+      }
+    },
+    "naxxramas/51114/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "b81HjKvWzRLt4nap",
+      "fight": 2,
+      "actor": 43,
+      "content": "4e7863c971efbbd7828ff87d5194c755c61e755af2bad27c23b04bf025e5eeac",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51114-priest-shadow-dps-horde",
+          "digest": "c709fd74745f679a55b28c85a42810e97e405fc6a75c448fba4c92b13f69c20a"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-kelthuzad-shadow-priest-horde.json",
+        "sha256": "0cde3b2f29d058a41c14b41d660ee5ab68efd33c534dac9c7cafabe1f98bed87"
+      }
+    },
+    "naxxramas/51117/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "HfzqpdRtC4Jxv3cP",
+      "fight": 88,
+      "actor": 26,
+      "content": "eddf434a52f5ff06d90fe5bea7781dcc85b55d94f4d37e0ed6ec907925f9c281",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51117-priest-shadow-dps-horde",
+          "digest": "f5812ce57975787671a85ab293090bcfcb49fb4e8f6843ace730abf40b454ac5"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-noth-shadow-priest-horde.json",
+        "sha256": "4589bb4038340b7a3d5b01cbed3e973f0fd5a3aaf4ffed5626332a5d03f8f1c5"
+      }
+    },
+    "naxxramas/51118/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "WPxyrnqYh2J8D6LN",
+      "fight": 57,
+      "actor": 43,
+      "content": "4518eb42c0040693f32cc6403abe66624fb4e83f256c6a4cc20d604df18062b0",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51118-priest-shadow-dps-horde",
+          "digest": "1035fafad9efec1d3478ad11bd5dc3cbded45f97f5151e5f99f9df9ec9c4686d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-patchwerk-shadow-priest-horde.json",
+        "sha256": "d20dbf53507da6d719642df19b15c6965e6354ec175ace6077b307aa068bcc92"
+      }
+    },
+    "naxxramas/51119/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "2DJB1rGtQmMvPcVF",
+      "fight": 61,
+      "actor": 31,
+      "content": "d095a5aa9c16c7765921dd138bd3b4ee37a16fe65185b324794fd183983dc030",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51119-priest-shadow-dps-horde",
+          "digest": "5eb0da5fc5c16b37d96109619b112c29b48136fd6a1b01beaeb9f02d55952dbb"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-sapphiron-shadow-priest-horde.json",
+        "sha256": "4741568c1641d51f37115438566bf3e06731cd783a62c54ffa22e9fae11555cf"
+      }
+    },
+    "naxxramas/51120/7/Shadow/dps/Horde": {
+      "capture": "capture",
+      "report": "AWvKRzT4kP9MhFgx",
+      "fight": 30,
+      "actor": 8,
+      "content": "461cc8b5e17fd66b0a4a99d93b710301a320aa7a18123f673bbc423a0cf3a34a",
+      "facts": [
+        {
+          "path": "tests/golden/raids/facts.json",
+          "locator": "naxx-51120-priest-shadow-dps-horde",
+          "digest": "e09f9872c1928938b129211827097f56b0be1e7c9c886dc5498f1e30a805052d"
+        }
+      ],
+      "ranking": {
+        "path": "tests/golden/raids/dps-ranking-naxx-thaddius-shadow-priest-horde.json",
+        "sha256": "545b0559d43cbc50cc0599ee6ea9da8fd54354c4ffad10da173b0ca0a0bd8955"
+      }
+    }
+  },
+  "artifacts": {
+    "tests/golden/raids/dps-ranking-naxx-anubrekhan-shadow-priest-horde.json": "7dd070a255730d6ce10450291434de4d0d270644f6383c79f274bf3a3053a6ed",
+    "tests/golden/raids/dps-ranking-naxx-faerlina-shadow-priest-horde.json": "5531c435348a90ffbd9d6c0d9181b79c8812752749d35a855fe110d4d20283d8",
+    "tests/golden/raids/dps-ranking-naxx-gluth-shadow-priest-horde.json": "8eac03946d3cc03cc5153644a97b56bedd91661eb89048f12d5f5c35d83d8dc7",
+    "tests/golden/raids/dps-ranking-naxx-gothik-shadow-priest-horde.json": "d2fde9933bdc1f61bc2226768740e1904d5882e28a33f06b31dabffe9bfb3ebd",
+    "tests/golden/raids/dps-ranking-naxx-grobbulus-shadow-priest-horde.json": "b94d1269ae1498ba587726c96ebca97a8ec24a22378efbf38b8a6a84f0dd0775",
+    "tests/golden/raids/dps-ranking-naxx-heigan-shadow-priest-horde.json": "e7939f55bb18b73164812f269e522216df14910509027a7fb42a48afaedbc2cd",
+    "tests/golden/raids/dps-ranking-naxx-kelthuzad-shadow-priest-horde.json": "0cde3b2f29d058a41c14b41d660ee5ab68efd33c534dac9c7cafabe1f98bed87",
+    "tests/golden/raids/dps-ranking-naxx-noth-shadow-priest-horde.json": "4589bb4038340b7a3d5b01cbed3e973f0fd5a3aaf4ffed5626332a5d03f8f1c5",
+    "tests/golden/raids/dps-ranking-naxx-patchwerk-shadow-priest-horde.json": "d20dbf53507da6d719642df19b15c6965e6354ec175ace6077b307aa068bcc92",
+    "tests/golden/raids/dps-ranking-naxx-sapphiron-shadow-priest-horde.json": "4741568c1641d51f37115438566bf3e06731cd783a62c54ffa22e9fae11555cf",
+    "tests/golden/raids/dps-ranking-naxx-thaddius-shadow-priest-horde.json": "545b0559d43cbc50cc0599ee6ea9da8fd54354c4ffad10da173b0ca0a0bd8955",
+    "tests/golden/raids/raw/naxx-production-20261111/66195792-2006-20261108T070712.entries": "85c1f80f858888c9556c7fe073bb73e6ee9bcefb826dc71e9de0124980c2d6cc",
+    "tests/golden/raids/raw/naxx-production-20261111/66195792-2006-20261108T070712.zip": "05aa6d44d37a8dcbf6a64ccc17060b81f0d42f4abaa4c69a8eba453510c3f6de",
+    "tests/golden/raids/receipts/naxx-priest-shadow-dps-horde-capture.json": "3fcfe66426e19c8fc22748ae1be4bf9a2e41cd1297a89525e0f24cc7154202fc"
+  }
+}
