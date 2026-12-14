@@ -57,8 +57,8 @@ IN_PROGRESS, 484 TODO, no problems. A cell is COMPLETE through a D036 batch
    (`tests/golden/raids/raw/naxx-production-2026*`); this is 03.5's intake
    registration.
 2. **Fact cases** for that actor and fight in `tests/golden/raids/facts.json`
-   (DPS) or `healing-facts.json` (HPS), frozen by `scripts/fact_freeze.py` from
-   raw events only. This is 04.3.
+   (plus a recipient case in `healing-facts.json` for HPS), frozen from raw
+   events only and checked by `scripts/check_raid_facts.py`. This is 04.3.
 3. The cell's **ranking oracle**: the existing policy evidence
    `tests/golden/raids/{dps,hps}-ranking-naxx-*.json` (05; 390 cells).
 4. One `render_parity` **receipt per capture** at HEAD, plus one sampled picture
@@ -68,6 +68,15 @@ IN_PROGRESS, 484 TODO, no problems. A cell is COMPLETE through a D036 batch
 Scope: only the 390 cells with a policy. Cells without one stay TODO and are
 listed. Work one configuration (capture) at a time: register its sources, freeze
 its facts, write its receipt, then add it to the batch.
+
+2026-12-14 · Sources and facts for 389 policy cells ·
+`research/naxx-batch-20261214/build.py` registers an actor source for each
+policy cell: the policy evidence's matched subject row, else its first matched
+row. It freezes 389 actor cases and 91 HPS recipient cases by direction-only raw
+enumeration. `check_raid_facts.py` finds no problems in either register, and
+the inventory reports 399 IN_PROGRESS, 111 TODO, no problems. Kel'Thuzad
+Restoration HPS Horde (Druid) has no source: none of its matched fights lists
+Kel'Thuzad in its NPC roster. Receipts and batches are next.
 
 2026-12-14 · 06.1 content review and promotion (owner delegated review,
 2026-12-14) · Claude reviewed all 48 distinct items of
