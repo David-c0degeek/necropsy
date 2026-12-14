@@ -54,6 +54,17 @@ def line(text: str, note: str = "", links: Any = ()) -> dict[str, Any]:
     return {"text": text, "note": note, "sources": tuple(x for x in links if x)}
 
 
+def encounter_timing_lines(encounter: Mapping[str, Any]) -> tuple[dict[str, Any], ...]:
+    return tuple(
+        line(
+            str(t["text"]),
+            t.get("note") or "Pinned encounter facts, not an observed event or class rotation.",
+            (source(encounter.get("source"), "Encounter source"),),
+        )
+        for t in encounter.get("timings") or []
+    )
+
+
 def with_strategy(view: dict[str, Any], playbook: Mapping[str, Any]) -> dict[str, Any]:
     """Format saved encounter context; old documents do not acquire new advice on render."""
     context = playbook.get("duty_context")
@@ -1428,6 +1439,7 @@ def boss_view(
             ),
         )
     ]
+    pull_during.extend(encounter_timing_lines(static.get("encounter") or {}))
     for item, (destination, advice) in zip(
         (static.get("guidance") or {}).get("items") or [],
         _guidance_lines(static, game, pet_facts),

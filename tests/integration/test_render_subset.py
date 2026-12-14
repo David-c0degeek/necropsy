@@ -110,6 +110,21 @@ def test_playbook_records_personal_pet_absence_without_turning_it_into_advice(
         assert "confirm pet safety and your raid assignment" in section
 
 
+def test_hunter_playbook_shows_the_pinned_encounter_timings(analysis: bytes) -> None:
+    document, sha = load_document(analysis)
+    boss = document["bosses"][0]
+    boss["playbook"]["static"]["encounter"] = {
+        "source": "https://example.com/encounter",
+        "timings": [{"text": "Frenzy about every 10 s"}],
+    }
+    html = render_playbook(document_view(document, sha))
+    section = html.split(f'id="boss-{boss["encounter_id"]}"', 1)[1].split(
+        '<section class="boss"', 1
+    )[0]
+    assert "Frenzy about every 10 s" in section
+    assert "Pinned encounter facts, not an observed event or class rotation." in section
+
+
 def test_ids_are_unique_and_every_link_resolves(analysis: bytes) -> None:
     pages = _pages(analysis)
     ids = {name: set(_parse(html).ids) for name, html in pages.items()}

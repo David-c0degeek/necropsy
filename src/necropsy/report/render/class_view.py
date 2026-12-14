@@ -8,7 +8,13 @@ from typing import Any
 from necropsy.analysis.class_catalog import category_label
 from necropsy.report.abilities import comparison
 from necropsy.report.render.execution_view import execution as execution_plan
-from necropsy.report.render.playbook_view import gear, line, number, source, with_strategy
+from necropsy.report.render.playbook_view import (
+    encounter_timing_lines,
+    gear,
+    line,
+    number,
+    with_strategy,
+)
 from necropsy.report.render.view import CONTROLLABILITY, Value, evidence_view, value_of
 
 METRIC_LABELS = {
@@ -146,15 +152,7 @@ def bosses(document: Mapping[str, Any], sha: str, key: str = "druid") -> dict[in
                 ),
             },
         ]
-        encounter = play.get("encounter_facts") or {}
-        encounter_lines = tuple(
-            line(
-                t["text"],
-                t.get("note") or "Pinned encounter facts, not an observed event or class rotation.",
-                (source(encounter.get("source"), "Encounter source"),),
-            )
-            for t in encounter.get("timings", [])
-        )
+        encounter_lines = encounter_timing_lines(play.get("encounter_facts") or {})
         if encounter_lines:
             quick.append({"label": "Encounter notes", "lines": encounter_lines})
         loadout = [

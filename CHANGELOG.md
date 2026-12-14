@@ -8,6 +8,11 @@ Development changes appear under **Unreleased** until built and published.
 
 ## Unreleased
 
+- The Hunter playbook now lists the boss's pinned encounter timings under *During
+  the fight*, as the other classes' playbooks do. Before, only the report page
+  showed them.
+- A source link placed directly after a line's text is now separated from it by a
+  space.
 - Development: `scripts/capture_supplement.py` captures a follow-up supplement for
   one register cell. It refuses a stale or unneeded register before any request.
   It finds players already captured by name and realm, not by their old rank. It
