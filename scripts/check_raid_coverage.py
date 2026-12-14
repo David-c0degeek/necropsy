@@ -396,7 +396,14 @@ def audit(
                 except ValueError as exc:
                     problems.append(f"{record.cell_id}: {exc}")
     counts: Counter[str] = Counter()
-    for key, cell in cells.items():
+
+    def archive_order(key: str) -> str:
+        """Cells of one capture in a row, so the bounded archive cache is reused."""
+        source = records[key].real_actor_source if key in records else None
+        return source.archive.path if source else ""
+
+    for key in sorted(cells, key=archive_order):
+        cell = cells[key]
         receipt = records.get(key)
         counts[receipt.status if receipt else "TODO"] += 1
         if receipt is None or receipt.status != "COMPLETE":
