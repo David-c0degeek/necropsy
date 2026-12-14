@@ -12,11 +12,12 @@ than the packaged minimum. For one such cell this script, in order:
    other same-faction row is captured through the normal acquisition path,
    finalized, and admitted by the DPS/HPS freezer on its exact published row;
 3. stops when the source, the chain and this capture together reach the minimum
-   (`minimum-met`), at `--limit` started captures, at `--rows-limit` examined
-   rows, or when the leaderboard ends (`exhausted`).
+   (`minimum-met`, exit 0), at `--limit` started captures, at `--rows-limit`
+   examined rows, or when the leaderboard ends (`exhausted`); those three exit 4.
 
-A points or rate stop keeps a checkpoint in `OUT/.necropsy-supplement` (saved
-leaderboard pages, decided rows and the reserved capture slot) and exits 3;
+A refusal exits 1. A points or rate stop keeps a checkpoint in
+`OUT/.necropsy-supplement` (saved leaderboard pages, decided rows and the
+reserved capture slot) and exits 3;
 `--resume` continues it without charging a slot twice. A report revision
 change under a captured candidate refuses the run. Nothing is published until
 the final supplement reads back strictly and every candidate's admission is
@@ -25,9 +26,14 @@ reproduced from the published bytes.
 The admission freezer is a repository script, independent of the analyzer, so
 this orchestrator is one too.
 
+`--source` reads the source archive from another path than the register's (the
+capture server keeps it under its own output tree); its SHA-256 must still equal
+the register's pin. `--outcome-json` writes the capture runner's outcome receipt.
+
 Usage: uv run python scripts/capture_supplement.py REGISTER --class C --spec S
     --metric dps --faction F --encounter ID --limit N --rows-limit M
-    --cache DIR --out DIR [--chain SUPPLEMENT.zip ...] [--endpoint user] [--resume]
+    --cache DIR --out DIR [--chain SUPPLEMENT.zip ...] [--source ARCHIVE]
+    [--outcome-json PATH] [--endpoint user] [--resume]
 """
 
 from __future__ import annotations
@@ -42,6 +48,7 @@ import tempfile
 import zipfile
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -111,6 +118,7 @@ from scripts import freeze_dps_ranking as dps  # noqa: E402
 
 STATE = ".necropsy-supplement"
 QUOTA_EXIT = 3
+LIMIT_EXIT = 4
 _STOPS = (BudgetExceeded, PermissionDenied, RateLimited, RunStopped)
 _HERE = ("attempted-here", "captured-here")
 
@@ -156,9 +164,16 @@ def _read_archive(path: Path) -> tuple[str, str, dict[str, Any], dict[str, Any]]
 
 
 def preflight(
-    register: Path, configuration: dict[str, str], encounter: int, chain: Sequence[Path]
+    register: Path,
+    configuration: dict[str, str],
+    encounter: int,
+    chain: Sequence[Path],
+    source: Path | None = None,
 ) -> Plan:
-    """Refuse a stale or unneeded run before any network request."""
+    """Refuse a stale or unneeded run before any network request.
+
+    `source` replaces the register's archive path; the pin still applies.
+    """
     register_sha = sha256_file(register)
     document = json.loads(register.read_bytes())
     matches = [
@@ -176,8 +191,9 @@ def preflight(
     minimum = followup.minimum()
     if document.get("minimum") != minimum or entry.get("minimum") != minimum:
         raise Refused("the register was made with another minimum")
-    source = Path(entry["archive"]["path"])
-    source = source if source.is_absolute() else ROOT / source
+    if source is None:
+        source = Path(entry["archive"]["path"])
+        source = source if source.is_absolute() else ROOT / source
     if not source.is_file() or sha256_file(source) != entry["archive"]["sha256"]:
         raise Refused("the source archive differs from the register's pin")
     source_sha, entries_sha, marker, boards = _read_archive(source)
@@ -598,6 +614,28 @@ def capture(
     return replace(written, archive=published[0], entries=published[1], sha256_file=published[2])
 
 
+def _outcome(
+    path: Path, out: Path, code: int, stop: str, reset: str | None, written: Written | None
+) -> None:
+    """The capture runner's receipt (`capture_runner.verify_outcome`), written atomically."""
+    state = out / STATE / "state.json"
+    receipt = {
+        "version": 1,
+        "exit_code": code,
+        "stop_class": stop,
+        "reset_at_utc": reset,
+        "out": str(out),
+        "checkpoint_sha256": sha256_file(state) if state.is_file() else None,
+        "snapshot": None
+        if written is None
+        else {"archive": str(written.archive), "sha256": written.sha256},
+        "written_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+    }
+    partial = path.with_name(path.name + ".partial")
+    partial.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    partial.replace(path)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("register", type=Path)
@@ -609,13 +647,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, required=True, help="most captures to start")
     parser.add_argument("--rows-limit", type=int, required=True, help="most ranking rows to read")
     parser.add_argument("--chain", type=Path, nargs="*", default=[], help="earlier supplements")
+    parser.add_argument("--source", type=Path, help="source archive path; the pin still applies")
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--outcome-json", type=Path, help="write the capture runner's receipt")
     parser.add_argument("--endpoint", choices=("user", "client"), default="user")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args(argv)
+    from necropsy.wcl.analyze import reset_at
     from necropsy.wcl.auth import Auth
     from necropsy.wcl.credentials import CredentialStore
+
+    def finish(
+        code: int, stop: str, reset: str | None = None, written: Written | None = None
+    ) -> int:
+        if args.outcome_json is not None:
+            _outcome(args.outcome_json, args.out, code, stop, reset, written)
+        return code
 
     try:
         plan = preflight(
@@ -628,30 +676,38 @@ def main(argv: list[str] | None = None) -> int:
             },
             args.encounter,
             args.chain,
+            args.source,
         )
-        client = WclClient(VANILLA, Auth(VANILLA, CredentialStore.open()).token_for)
-        try:
-            written = capture(
-                plan,
-                client,
-                Cache(args.cache),
-                plain_dir(args.out, "output directory"),
-                limit=args.limit,
-                rows_limit=args.rows_limit,
-                endpoint=args.endpoint,
-                resume=args.resume,
-                progress=print,
-            )
-        finally:
-            client.close()
-    except QuotaStop as stop:
-        print(f"stopped: {stop}; resume with --resume", file=sys.stderr)
-        return QUOTA_EXIT
     except Refused as error:
         print(f"refused: {error}", file=sys.stderr)
-        return 1
-    print(f"wrote {written.archive} ({written.sha256})")
-    return 0
+        return finish(1, "refused")
+    client = WclClient(VANILLA, Auth(VANILLA, CredentialStore.open()).token_for)
+    try:
+        written = capture(
+            plan,
+            client,
+            Cache(args.cache),
+            plain_dir(args.out, "output directory"),
+            limit=args.limit,
+            rows_limit=args.rows_limit,
+            endpoint=args.endpoint,
+            resume=args.resume,
+            progress=print,
+        )
+    except QuotaStop as quota:
+        print(f"stopped: {quota}; resume with --resume", file=sys.stderr)
+        return finish(QUOTA_EXIT, "quota-reset", reset_at(client))
+    except Refused as error:
+        print(f"refused: {error}", file=sys.stderr)
+        return finish(1, "refused")
+    finally:
+        client.close()
+    with VerifiedArchive(written.archive, entries=load_entries_manifest(written.entries)) as a:
+        stop = read_supplement(a).stop
+    print(f"wrote {written.archive} ({written.sha256}); stop {stop}")
+    if stop == "minimum-met":
+        return finish(0, "none", written=written)
+    return finish(LIMIT_EXIT, "source-limit", written=written)
 
 
 if __name__ == "__main__":

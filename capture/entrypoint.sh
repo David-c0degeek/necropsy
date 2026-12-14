@@ -22,8 +22,13 @@ run)
             exit 2
         fi
     done
+    register=/app/queue/followup-comparisons.json
+    set --
+    if [ -f "$register" ]; then
+        set -- --register "$register"
+    fi
     exec python /app/capture_runner.py run --queue "$queue" --state /data/state \
-        --out /data/out --cache /data/cache --www /data/www --secrets /secrets
+        --out /data/out --cache /data/cache --www /data/www --secrets /secrets "$@"
     ;;
 status-server)
     # Its own container: only the public directory is mounted, read-only, at

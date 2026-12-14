@@ -23,7 +23,7 @@ nas").
 | 08.4 | D023 slice A: `necropsy.live-supplement` kind, writer and strict reader built on 08.3; freezer supplement path | Refusal tests for every proof the CHALLENGE (mailbox 131) listed |
 | 08.5 | D023 slice B: orchestrator and CLI (`scripts/capture_supplement.py`; DONE 2026-12-14), fake WCL tests (moved rank, guardian refusal, minimum met, exhaustion, quota resume, generation mismatch, stale register) | Offline only |
 | 08.6 | D023 slice C: the detector reads a source plus its chain and recounts from bytes (DONE 2026-12-14) | Register replay unchanged without supplements |
-| 08.7 | Runner and queue integration under the owner's spending ceiling (recorded below) | Separate checkpoint, after the campaign ends (~2026-12-30); pilot first |
+| 08.7 | Runner and queue integration under the owner's spending ceiling (recorded below; code DONE 2026-12-14) | Deployed after the campaign ends (~2026-12-30), pilot first; needs a release from main |
 
 ## Invariants
 
@@ -148,6 +148,74 @@ Rollout order:
 
 Out of scope for this ceiling: the 7 DPS contradictions and the 10 HPS
 `kill: false` cells. More captures do not resolve them.
+
+## 08.7 result (2026-12-14, code only; not deployed)
+
+- Queue version 3 (`scripts/capture_runner.py`): follow-up entries
+  (`"kind": "supplement"`) come after every capture entry. Each one carries
+  `encounter_id`, `source_sha256`, `limit` and `rows_limit`; the queue carries
+  `followup_register_sha256`.
+  - The runner refuses to load the queue without the pinned register (`--register`).
+  - Follow-ups start only after every raid stage has passed.
+  - The source is taken from the runner's own captured archives by SHA-256. A
+    missing source refuses the entry without running it.
+  - The checkpoint is `.necropsy-supplement/state.json`.
+  - Exit 4 (`source-limit`) becomes PARTIAL "ended below the minimum" and is final.
+  - A refusal ends the entry with one alert.
+  - `extend-queue` appends follow-ups to the deployed v2 queue.
+- `capture_supplement.py`: `--source` (still pin-checked) and `--outcome-json`
+  (the runner's receipt). Exits: 0 for minimum-met, 4 for limit, rows-limit or
+  exhausted, 1 for refused, 3 for a quota stop with the observed reset.
+  Unexpected errors write no receipt, so the runner pauses for attention
+  (fail closed; this includes transient network errors).
+- `capture_queue.py followup` builds the queue.
+  - A cell is followed up when the register asks for more comparisons, it is
+    below the minimum, no packaged policy covers it, and no refusal is a
+    contradiction or "not a kill".
+  - Order: smallest shortfall first.
+  - Ceiling constants: `FOLLOWUP_ROWS`, `FOLLOWUP_CAPTURES_PER_MISSING`,
+    `FOLLOWUP_MAX_CAPTURES`.
+- Image: `stage_capture_image.py --register` stages the register. Every
+  context gets the follow-up scripts. The Dockerfile smoke-imports
+  `capture_supplement.py`, and the entrypoint passes `--register` when the
+  register is present.
+- Real data, 2026-12-14: the builder appends 105 entries (87 DPS, 18 HPS) to
+  the campaign queue. Limits: 62 cells at 2, 24 at 4, 19 at 6; at most 334
+  captures.
+- Rehearsal on Tower, with copies of the live queue and state and no network:
+  - a throwaway image was built from a local wheel;
+  - `extend-queue` kept all 127 entries and appended 105;
+  - 103 of the 105 sources were found among the runner's archives;
+  - `preflight` passed on a real cell.
+  - The image and its directory were removed afterwards.
+- The two missing sources are the Balance Druid Alliance cells at Loatheb and
+  Patchwerk. They point at the measurement archive
+  (`naxx-balance-v2-measurement`), which the runner never captured, so they
+  will be refused as "source not among this runner's captures".
+- Tests:
+  - tests/unit/test_capture_followup.py (13): stage wait, command, final
+    partial, refusal alert, missing source, quota resume, six bad queues, the v2
+    to v3 extension, the builder's selection and ceiling;
+  - 3 receipt cases and a moved-source case in test_capture_supplement.py;
+  - 4 staging cases.
+- Pilot (7 cells, at most 24 captures):
+  `followup-51115-druid-balance-hps-alliance`,
+  `followup-51118-shaman-restoration-hps-horde`,
+  `followup-51107-rogue-assassination-dps-horde`,
+  `followup-51111-hunter-marksmanship-dps-horde`,
+  `followup-51113-warrior-protection-dps-alliance`,
+  `followup-51118-mage-fire-dps-alliance`,
+  `followup-51115-warlock-destruction-dps-horde`.
+- Deploy steps, after the campaign ends:
+  1. Release main. The capture image installs the release wheel, and 0.7.1
+     predates the supplement code.
+  2. Run `capture_queue.py followup --only` with the pilot IDs, then commit
+     the queue and its pin.
+  3. Stage with `--queue`, `--queue-pin` and `--register`; build on Tower.
+  4. Stop the runner, run `extend-queue`, swap the image, start it.
+  5. Measure the admission rate and points per capture, then recalibrate
+     (more than 70% admitted: 1.5x; under 30%: stop and diagnose).
+  6. Append the rest.
 
 ## 08.6 result (2026-12-14)
 

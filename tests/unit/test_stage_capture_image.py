@@ -99,6 +99,51 @@ def test_an_explicit_queue_is_baked_with_its_own_pin(tmp_path: Path) -> None:
     assert manifest["files"]["queue/capture-queue.json"] == digest
 
 
+def _followup_queue(tmp_path: Path, register: bytes) -> tuple[Path, Path]:
+    digest = hashlib.sha256(register).hexdigest()
+    queue = tmp_path / "followup.json"
+    queue.write_text(json.dumps({"version": 3, "followup_register_sha256": digest}))
+    pin = tmp_path / "followup.sha256"
+    pin.write_text(hashlib.sha256(queue.read_bytes()).hexdigest() + "\n", encoding="ascii")
+    return queue, pin
+
+
+def test_a_followup_queue_bakes_its_register_and_the_followup_scripts(tmp_path: Path) -> None:
+    queue, pin = _followup_queue(tmp_path, b"register")
+    register = tmp_path / "register.json"
+    register.write_bytes(b"register")
+    out = tmp_path / "context"
+
+    staged = stage.stage(
+        _release(tmp_path), out, VERSION, queue=queue, queue_pin=pin, register=register
+    )
+
+    assert (out / "queue/followup-comparisons.json").read_bytes() == b"register"
+    assert {f"scripts/{name}" for name in stage.FOLLOWUP_SCRIPTS} <= set(staged)
+
+
+@pytest.mark.parametrize("register", [None, b"other"])
+def test_a_followup_queue_without_its_register_is_refused(
+    tmp_path: Path, register: bytes | None
+) -> None:
+    queue, pin = _followup_queue(tmp_path, b"register")
+    path = None
+    if register is not None:
+        path = tmp_path / "register.json"
+        path.write_bytes(register)
+    with pytest.raises(ValueError, match="register is missing or differs"):
+        stage.stage(
+            _release(tmp_path), tmp_path / "c", VERSION, queue=queue, queue_pin=pin, register=path
+        )
+
+
+def test_a_register_for_a_queue_without_followups_is_refused(tmp_path: Path) -> None:
+    register = tmp_path / "register.json"
+    register.write_bytes(b"register")
+    with pytest.raises(ValueError, match="pins no follow-up register"):
+        stage.stage(_release(tmp_path), tmp_path / "c", VERSION, register=register)
+
+
 def test_an_explicit_queue_with_the_wrong_pin_leaves_no_context(tmp_path: Path) -> None:
     queue = tmp_path / "naxx.json"
     queue.write_bytes(b"{}")

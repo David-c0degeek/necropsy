@@ -13,7 +13,15 @@ committed in the same state write that clears it, so a crash before or after
 that write never applies a result twice. Standard library only and Python 3.11
 compatible, so the watchdog also runs on the server host's own Python.
 
+Queue version 3 may end with follow-up entries (`"kind": "supplement"`): one
+`capture_supplement.py` run per register cell, under the queue's ceiling
+(`limit` captures, `rows_limit` leaderboard rows). They start only after
+every raid stage has passed, read the follow-up register the queue pins, and
+take their source archive from this runner's own captures by SHA-256. A
+follow-up that ends below the minimum is final and is never retried.
+
     python capture_runner.py run --queue Q --state DIR --out DIR --cache DIR --www DIR
+        [--register FOLLOWUP-REGISTER]
     python capture_runner.py clear-attention --state DIR
     python capture_runner.py watchdog --status www/status.json --secrets DIR --memory FILE
     python capture_runner.py test-alert --secrets DIR
@@ -37,13 +45,14 @@ import threading
 import time
 import urllib.request
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from datetime import time as clock_time
 from pathlib import Path
 from typing import IO, Any
 
-QUEUE_VERSION = 2
+QUEUE_VERSION = 3
+CAPTURE, SUPPLEMENT = "capture", "supplement"
 STATE_VERSION = 2
 OUTCOME_VERSION = 1
 
@@ -75,6 +84,7 @@ EXPECTED_EXIT = {
     "interrupted": {130},
     "error": {1},
 }
+CHECKPOINTS = {CAPTURE: ".necropsy-run/run.json", SUPPLEMENT: ".necropsy-supplement/state.json"}
 NEEDS_SNAPSHOT = frozenset({"none", "source-limit"})
 NEEDS_CHECKPOINT = frozenset({"quota-reset", "quota-reserve"})
 """A quota stop may lack a checkpoint only when none existed (a stop while resolving
@@ -91,6 +101,9 @@ ALERT_DELAYS = (
 ALERT_TRIES = 12
 LOG_PART_BYTES = 50 * 1024**2
 """Each attempt keeps log.txt plus one rotated log.1.txt: at most 100 MB."""
+NO_SOURCE = "the follow-up's source archive is not among this runner's captures"
+BELOW_MINIMUM = "the follow-up ended below the minimum"
+FOLLOWUP_REFUSED = "the follow-up was refused"
 CLEAR_REQUEST = "clear-attention.request"
 APPROVE_REQUEST = "approve-stage.request"
 STOP_BUDGET_S = 90
@@ -189,6 +202,11 @@ class Entry:
     faction: str
     candidates: tuple[str, ...]
     class_name: str = ""
+    kind: str = CAPTURE
+    encounter_id: int = 0
+    source_sha256: str = ""
+    limit: int = 0
+    rows_limit: int = 0
 
     def label(self) -> dict[str, Any]:
         return {
@@ -206,13 +224,18 @@ def load_queue(path: Path) -> tuple[str, list[Entry]]:
     raw = path.read_bytes()
     try:
         data = json.loads(raw)
-        if type(data.get("version")) is not int or data["version"] not in (1, QUEUE_VERSION):
+        if type(data.get("version")) is not int or data["version"] not in (1, 2, QUEUE_VERSION):
             raise ValueError("unsupported queue version")
         entries = []
         seen: set[str] = set()
         for item in data["entries"]:
+            kind = item.get("kind", CAPTURE)
+            if kind not in (CAPTURE, SUPPLEMENT) or (
+                kind == SUPPLEMENT and data["version"] < QUEUE_VERSION
+            ):
+                raise ValueError(f"entry {item['entry_id']} has an unsupported kind")
             candidates = tuple(str(c) for c in item["candidates"])
-            if not candidates or len(candidates) > MAX_CANDIDATES:
+            if kind == CAPTURE and (not candidates or len(candidates) > MAX_CANDIDATES):
                 raise ValueError(f"entry {item['entry_id']} needs 1-{MAX_CANDIDATES} candidates")
             entry = Entry(
                 str(item["entry_id"]),
@@ -225,21 +248,64 @@ def load_queue(path: Path) -> tuple[str, list[Entry]]:
                 candidates,
                 str(item.get("class", "")),
             )
+            if kind == SUPPLEMENT:
+                entry = _supplement(entry, item)
             if entry.entry_id in seen or not entry.entry_id.replace("-", "").isalnum():
                 raise ValueError(f"entry id {entry.entry_id!r} is duplicated or unsafe")
             seen.add(entry.entry_id)
             entries.append(entry)
         if "summary" in data and data["summary"] is None:
             raise ValueError("queue summary must be an object when supplied")
-        validate_summary(data.get("summary"), len(entries))
+        validate_summary(data.get("summary"), sum(e.kind == CAPTURE for e in entries))
         raid_order(data, entries)
+        followup_register(data, entries)
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         raise QueueError(f"the queue is invalid: {error}") from None
     return hashlib.sha256(raw).hexdigest(), entries
 
 
+def _supplement(entry: Entry, item: dict[str, Any]) -> Entry:
+    source = str(item["source_sha256"])
+    limit, rows_limit = int(item["limit"]), int(item["rows_limit"])
+    if (
+        entry.candidates
+        or len(source) != 64
+        or any(c not in "0123456789abcdef" for c in source)
+        or limit <= 0
+        or rows_limit <= 0
+    ):
+        raise ValueError(f"follow-up {entry.entry_id} needs a source pin and positive limits")
+    return replace(
+        entry,
+        kind=SUPPLEMENT,
+        encounter_id=int(item["encounter_id"]),
+        source_sha256=source,
+        limit=limit,
+        rows_limit=rows_limit,
+    )
+
+
+def followup_register(data: dict[str, Any], entries: list[Entry]) -> str | None:
+    """The pinned register SHA-256; follow-ups come after every capture entry."""
+    kinds = [e.kind for e in entries]
+    if SUPPLEMENT not in kinds:
+        if "followup_register_sha256" in data:
+            raise ValueError("a follow-up register pin needs follow-up entries")
+        return None
+    if kinds != sorted(kinds, key=lambda k: k == SUPPLEMENT):
+        raise ValueError("follow-up entries must come after every capture entry")
+    pin = data.get("followup_register_sha256")
+    if not isinstance(pin, str) or len(pin) != 64:
+        raise ValueError("follow-up entries need the register's SHA-256")
+    return pin
+
+
 def raid_order(data: dict[str, Any], entries: list[Entry]) -> tuple[str, ...]:
-    """V1 preserves its scheduler; V2 requires explicit contiguous raid stages."""
+    """V1 preserves its scheduler; V2 and V3 require explicit contiguous raid stages.
+
+    Follow-up entries are not a raid stage: they wait for every stage to pass.
+    """
+    entries = [e for e in entries if e.kind == CAPTURE]
     if data["version"] == 1:
         if "raid_order" in data:
             raise ValueError("raid order requires queue version 2")
@@ -277,7 +343,8 @@ def extend_queue(previous: Path, queue: Path, state_dir: Path) -> dict[str, Any]
     new_hash, new_entries = load_queue(queue)
     old_data, new_data = json.loads(previous.read_bytes()), json.loads(queue.read_bytes())
     if (
-        new_data["version"] != QUEUE_VERSION
+        new_data["version"] not in (2, QUEUE_VERSION)
+        or new_data["version"] < old_data["version"]
         or len(new_entries) <= len(old_entries)
         or new_data["entries"][: len(old_entries)] != old_data["entries"]
         or hashlib.sha256(previous.read_bytes()).hexdigest() != old_hash
@@ -399,6 +466,12 @@ def public_reason(reason: str) -> str:
         return "The previous capture stopped unexpectedly; its exit is unknown. Review is needed."
     if reason == "a snapshot was saved but its report failed; finish it with necropsy offline":
         return "An archive was saved; its report needs offline recovery."
+    if reason == BELOW_MINIMUM:
+        return "Follow-up ended below the minimum. The cell stays open."
+    if reason == FOLLOWUP_REFUSED:
+        return "The follow-up was refused. The cell stays open."
+    if reason == NO_SOURCE:
+        return "The follow-up's source capture is not on this server."
     if reason == "this candidate was refused":
         return "This public candidate could not be used."
     if reason in ("transient failure", "interrupted failure"):
@@ -454,11 +527,14 @@ def _typed(data: Any) -> str | None:
     return None
 
 
-def verify_outcome(receipt: Path, inflight: dict[str, Any]) -> dict[str, Any] | str:
+def verify_outcome(
+    receipt: Path, inflight: dict[str, Any], checkpoint: str
+) -> dict[str, Any] | str:
     """The receipt when it matches what the runner observed and the files on disk.
 
     `inflight` holds the runner's own record: the child's exit code, start time
     and output directory. The receipt's own values are never trusted alone.
+    `checkpoint` is the entry kind's checkpoint file under that directory.
     """
     try:
         data = json.loads(receipt.read_bytes())
@@ -484,7 +560,7 @@ def verify_outcome(receipt: Path, inflight: dict[str, Any]) -> dict[str, Any] | 
     out = Path(inflight["out"]).resolve()
     if Path(data["out"]).resolve() != out:
         return "the outcome receipt names another output directory"
-    run = out / ".necropsy-run" / "run.json"
+    run = out / checkpoint
     actual = sha256_file(run) if run.is_file() else None
     if data["checkpoint_sha256"] != actual:
         return "the outcome receipt's checkpoint does not match the saved checkpoint"
@@ -654,12 +730,18 @@ class Paths:
     cache: Path
     www: Path
     secrets: Path | None = None
+    register: Path | None = None
+    """The follow-up register a queue with follow-up entries pins."""
 
 
 @dataclass
 class Runner:
     paths: Paths
     necropsy: Sequence[str] = ("necropsy",)
+    supplement: Sequence[str] = (
+        sys.executable,
+        str(Path(__file__).resolve().parent / "scripts" / "capture_supplement.py"),
+    )
     now: Callable[[], datetime] = utcnow
     sleep: Callable[[float], None] = time.sleep
     notifier: Notifier | None = None
@@ -687,8 +769,17 @@ class Runner:
         raw_queue = self.paths.queue.read_bytes()
         if hashlib.sha256(raw_queue).hexdigest() != digest:
             raise QueueError("the queue changed while it was loading")
-        self.summary = validate_summary(json.loads(raw_queue).get("summary"), len(self.entries))
+        self.summary = validate_summary(
+            json.loads(raw_queue).get("summary"), sum(e.kind == CAPTURE for e in self.entries)
+        )
         self.raid_order = raid_order(json.loads(raw_queue), self.entries)
+        pin = followup_register(json.loads(raw_queue), self.entries)
+        if pin is not None and (
+            self.paths.register is None
+            or not self.paths.register.is_file()
+            or sha256_file(self.paths.register) != pin
+        ):
+            raise QueueError("the follow-up register is missing or differs from the queue's pin")
         if self.state_file.exists():
             state = json.loads(self.state_file.read_bytes())
             if state.get("version") != STATE_VERSION or state.get("queue_sha256") != digest:
@@ -782,11 +873,12 @@ class Runner:
         current = None
         if inflight is not None and inflight["entry"] in by_id:
             active = by_id[inflight["entry"]]
-            current = active.label() | {
-                "attempt": inflight["attempt"],
-                "candidate": inflight["candidate"] + 1,
-                "candidate_count": len(active.candidates),
-            }
+            current = active.label() | {"attempt": inflight["attempt"]}
+            if active.kind == SUPPLEMENT:
+                current["followup_encounter"] = active.encounter_id
+            else:
+                current["candidate"] = inflight["candidate"] + 1
+                current["candidate_count"] = len(active.candidates)
         return {
             "version": 1,
             "headline": HEADLINES[controller["state"]],
@@ -883,7 +975,7 @@ class Runner:
         earliest: datetime | None = None
         active = self.active_raid()
         for entry in self.entries:
-            if active is not None and entry.raid != active:
+            if active is not None and (entry.raid != active or entry.kind == SUPPLEMENT):
                 continue
             info = self.state["entries"][entry.entry_id]
             if info["state"] in TERMINAL:
@@ -908,7 +1000,9 @@ class Runner:
 
         def passed(raid: str) -> bool:
             states = [
-                self.state["entries"][e.entry_id]["state"] for e in self.entries if e.raid == raid
+                self.state["entries"][e.entry_id]["state"]
+                for e in self.entries
+                if e.raid == raid and e.kind == CAPTURE
             ]
             if raid in approved:
                 return all(s in TERMINAL for s in states)
@@ -921,7 +1015,7 @@ class Runner:
         if active is not None and all(
             self.state["entries"][e.entry_id]["state"] in TERMINAL
             for e in self.entries
-            if e.raid == active
+            if e.raid == active and e.kind == CAPTURE
         ):
             return f"raid stage needs review: {active} has partial or refused captures"
         return None
@@ -1082,24 +1176,19 @@ class Runner:
             self.flush()
             self.sleep(self.poll_s)
 
-    def attempt(self, entry: Entry) -> None:
-        info = self.state["entries"][entry.entry_id]
-        candidate = info["candidate"]
-        out = self.paths.out / entry.entry_id / f"candidate-{candidate}"
-        out.mkdir(parents=True, exist_ok=True)
-        # A directory left by a crash before the state recorded it is kept as evidence
-        # and skipped; attempt directories are never reused.
-        number = info["attempts"] + 1
-        root = self.paths.state / "attempts" / entry.entry_id
-        root.mkdir(parents=True, exist_ok=True)
-        while (root / f"{number:03d}").exists():
-            number += 1
-        info["attempts"] = number
-        attempt_dir = root / f"{number:03d}"
-        attempt_dir.mkdir()
-        receipt = attempt_dir / "outcome.json"
-        resume = (out / ".necropsy-run" / "run.json").is_file()
-        command = [
+    def source_archive(self, digest: str) -> Path | None:
+        """A verified archive of this runner's own captures with this SHA-256."""
+        for info in self.state["entries"].values():
+            for archive in info["archives"]:
+                path = Path(archive["archive"])
+                if archive["sha256"] == digest and path.is_file() and sha256_file(path) == digest:
+                    return path
+        return None
+
+    def capture_command(
+        self, entry: Entry, candidate: int, out: Path, receipt: Path, resume: bool
+    ) -> list[str]:
+        return [
             *self.necropsy,
             "analyze",
             entry.candidates[candidate],
@@ -1123,6 +1212,72 @@ class Runner:
             str(receipt),
             *(["--resume"] if resume else []),
         ]
+
+    def followup_command(
+        self, entry: Entry, source: Path, out: Path, receipt: Path, resume: bool
+    ) -> list[str]:
+        assert self.paths.register is not None  # load() refuses a follow-up queue without it
+        return [
+            *self.supplement,
+            str(self.paths.register),
+            "--class",
+            entry.class_name,
+            "--spec",
+            entry.category,
+            "--metric",
+            entry.metric,
+            "--faction",
+            entry.faction,
+            "--encounter",
+            str(entry.encounter_id),
+            "--limit",
+            str(entry.limit),
+            "--rows-limit",
+            str(entry.rows_limit),
+            "--source",
+            str(source),
+            "--endpoint",
+            "user",
+            "--cache",
+            str(self.paths.cache),
+            "--out",
+            str(out),
+            "--outcome-json",
+            str(receipt),
+            *(["--resume"] if resume else []),
+        ]
+
+    def attempt(self, entry: Entry) -> None:
+        info = self.state["entries"][entry.entry_id]
+        candidate = info["candidate"]
+        source = None
+        if entry.kind == SUPPLEMENT:
+            source = self.source_archive(entry.source_sha256)
+            if source is None:
+                info["state"], info["reason"] = REFUSED, NO_SOURCE
+                self.commit()
+                return
+            out = self.paths.out / entry.entry_id
+        else:
+            out = self.paths.out / entry.entry_id / f"candidate-{candidate}"
+        out.mkdir(parents=True, exist_ok=True)
+        # A directory left by a crash before the state recorded it is kept as evidence
+        # and skipped; attempt directories are never reused.
+        number = info["attempts"] + 1
+        root = self.paths.state / "attempts" / entry.entry_id
+        root.mkdir(parents=True, exist_ok=True)
+        while (root / f"{number:03d}").exists():
+            number += 1
+        info["attempts"] = number
+        attempt_dir = root / f"{number:03d}"
+        attempt_dir.mkdir()
+        receipt = attempt_dir / "outcome.json"
+        checkpoint = out / CHECKPOINTS[entry.kind]
+        resume = checkpoint.is_file()
+        if source is not None:
+            command = self.followup_command(entry, source, out, receipt, resume)
+        else:
+            command = self.capture_command(entry, candidate, out, receipt, resume)
         self.state["inflight"] = {
             "entry": entry.entry_id,
             "attempt": info["attempts"],
@@ -1132,9 +1287,7 @@ class Runner:
             "receipt": str(receipt),
             "exit": None,
             "stop_requested": False,
-            "checkpoint_before": (
-                sha256_file(out / ".necropsy-run" / "run.json") if resume else None
-            ),
+            "checkpoint_before": sha256_file(checkpoint) if resume else None,
         }
         info["reason"] = "running"
         self.commit()
@@ -1159,7 +1312,7 @@ class Runner:
         inflight = self.state["inflight"]
         entry = next(e for e in self.entries if e.entry_id == inflight["entry"])
         info = self.state["entries"][entry.entry_id]
-        data = verify_outcome(Path(inflight["receipt"]), inflight)
+        data = verify_outcome(Path(inflight["receipt"]), inflight, CHECKPOINTS[entry.kind])
         self.state["inflight"] = None
         if isinstance(data, str):
             info["reason"] = data
@@ -1173,6 +1326,8 @@ class Runner:
         if verdict.entry_state == DEFERRED and verdict.retry_at is not None:
             self.state["quota_until_utc"] = iso(verdict.retry_at)
         info["reason"] = verdict.reason
+        if entry.kind == SUPPLEMENT and verdict.entry_state == PARTIAL:
+            info["reason"] = BELOW_MINIMUM
         info["retry_at"] = iso(verdict.retry_at)
         if verdict.archive is not None and verdict.archive not in info["archives"]:
             info["archives"].append(verdict.archive)
@@ -1180,7 +1335,16 @@ class Runner:
         if verdict.entry_state == DEFERRED and verdict.retry_at is not None:
             self.state["last_progress_utc"] = iso(now)
         info["transient"] = info["transient"] + 1 if verdict.entry_state == RETRY else 0
-        if verdict.next_candidate:
+        if verdict.next_candidate and entry.kind == SUPPLEMENT:
+            info["state"], info["reason"] = REFUSED, FOLLOWUP_REFUSED
+            self.alert(
+                f"refused:{entry.entry_id}",
+                "Necropsy follow-up refused",
+                f"{entry.class_name} {entry.category} {entry.metric.upper()}, {entry.faction}, "
+                f"encounter {entry.encounter_id}: the follow-up was refused. "
+                "The cell stays open; the reason is in the attempt log on Tower.",
+            )
+        elif verdict.next_candidate:
             self.alert(
                 f"refused:{entry.entry_id}:{inflight['candidate']}",
                 "Necropsy capture refused a candidate",
@@ -1362,6 +1526,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     for name in ("queue", "state", "out", "cache", "www"):
         run.add_argument(f"--{name}", type=Path, required=True)
     run.add_argument("--secrets", type=Path)
+    run.add_argument("--register", type=Path, help="the follow-up register the queue pins")
     dog = sub.add_parser("watchdog")
     dog.add_argument("--status", type=Path, required=True)
     dog.add_argument("--secrets", type=Path, required=True)
@@ -1419,7 +1584,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         write_json(args.state / CLEAR_REQUEST, request)
         print(f"requested a clear of incident {request['incident']}; the runner continues shortly")
         return 0
-    paths = Paths(args.queue, args.state, args.out, args.cache, args.www, args.secrets)
+    paths = Paths(
+        args.queue, args.state, args.out, args.cache, args.www, args.secrets, args.register
+    )
     for directory in (paths.state, paths.out, paths.cache, paths.www):
         directory.mkdir(parents=True, exist_ok=True)
     runner = Runner(paths, notifier=Notifier(args.secrets))

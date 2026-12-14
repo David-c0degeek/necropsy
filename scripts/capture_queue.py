@@ -6,6 +6,7 @@ Usage: uv run python scripts/capture_queue.py plan
        uv run python scripts/capture_queue.py emit
        uv run python scripts/capture_queue.py verify [--snapshot]
        uv run python scripts/capture_queue.py summary
+       uv run python scripts/capture_queue.py followup --base Q --register R --out Q3 [--only ID]
 
 The default scope is MC/BWL/AQ40. For a single raid, put --raid RAID,
 --research-dir DIR and --queue PATH before the command. All three are required;
@@ -24,6 +25,11 @@ checks every pin against the committed Git blobs and the checkout, so it fails
 once any input changes. `verify --snapshot` checks the queue a runner may be
 executing: unchanged since the commit that wrote it, with every pin intact at
 that commit; later coverage or provenance changes are reported as its age.
+
+`followup` is offline. It appends one follow-up entry per open register cell
+to a copy of the deployed queue (version 3, pinned to the register) under the
+owner's spending ceiling, smallest shortfall first. `--only` limits it to the
+named entries, for a pilot. Entries already in the base queue are not repeated.
 
 Capture-ready means no capture is needed; it never means a cell is COMPLETE.
 """
@@ -73,6 +79,14 @@ GUILD_FACTION = {0: "Alliance", 1: "Horde"}
 # The report ranking role whose rows carry each metric.
 METRIC_ROLES = {"dps": {"dps", "tanks"}, "hps": {"healers"}}
 LEGACY_RAIDS = ("aq40", "bwl", "mc")
+FOLLOWUP_ROWS = 50
+FOLLOWUP_CAPTURES_PER_MISSING = 2
+FOLLOWUP_MAX_CAPTURES = 6
+"""Owner ceiling (2026-12-14): per cell, at most the top 50 leaderboard rows and
+at most 2 captures per missing player, never more than 6."""
+SCOPE = ("encounter_id", "class_id", "category", "metric", "faction")
+FOLLOWUP_EXCLUDED_REASONS = ("published DPS contradicts raw", "wrong encounter or not a kill")
+"""Refusals that more comparisons cannot resolve; such cells are not followed up."""
 
 
 @dataclass(frozen=True)
@@ -1346,6 +1360,97 @@ def summary(context: QueueContext | None = None) -> int:
     return 0
 
 
+def followup_entries(register: Path) -> list[dict[str, Any]]:
+    """Follow-up entries for every open register cell, smallest shortfall first.
+
+    A cell is open when the register asks for more comparisons, it has fewer
+    admitted players than the minimum, no packaged ranking policy covers it and
+    none of its refusals is one more comparisons cannot resolve.
+    """
+    from necropsy.analysis.class_catalog import CLASS_NAMES
+    from necropsy.raids import raid_for_encounter
+    from necropsy.rules import load_rules
+
+    class_ids = {name: class_id for class_id, name in CLASS_NAMES.items()}
+    document = json.loads(register.read_bytes())
+    minimum = int(document["minimum"])
+    covered: dict[str, set[tuple[Any, ...]]] = {}
+    rows: list[tuple[int, int, dict[str, Any]]] = []
+    for index, cell in enumerate(document["cells"]):
+        configuration = cell["configuration"]
+        raid = raid_for_encounter(int(cell["encounter_id"]))
+        if raid.slug not in covered:
+            policies = load_rules("classic_era", f"zones/{raid.slug}")
+            covered[raid.slug] = {
+                tuple(p["scope"][k] for k in SCOPE)
+                for p in policies.get("ranking_metric_policies", [])
+            }
+        class_id = class_ids[configuration["class"]]
+        missing = minimum - int(cell["admitted_distinct_players"])
+        if (
+            cell.get("followup") != "more-comparisons"
+            or missing <= 0
+            or (
+                cell["encounter_id"],
+                class_id,
+                configuration["category"],
+                configuration["metric"],
+                configuration["faction"],
+            )
+            in covered[raid.slug]
+            or any(r["reason"] in FOLLOWUP_EXCLUDED_REASONS for r in cell["refused"])
+        ):
+            continue
+        entry = {
+            "entry_id": entry_id(
+                f"followup-{cell['encounter_id']}",
+                configuration["class"],
+                configuration["category"],
+                configuration["metric"],
+                configuration["faction"],
+            ),
+            "kind": "supplement",
+            "raid": raid.slug,
+            "partition": PARTITION,
+            "class_id": class_id,
+            "class": configuration["class"],
+            "category": configuration["category"],
+            "metric": configuration["metric"],
+            "faction": configuration["faction"],
+            "candidates": [],
+            "encounter_id": int(cell["encounter_id"]),
+            "source_sha256": cell["archive"]["sha256"],
+            "limit": min(FOLLOWUP_CAPTURES_PER_MISSING * missing, FOLLOWUP_MAX_CAPTURES),
+            "rows_limit": FOLLOWUP_ROWS,
+        }
+        rows.append((missing, index, entry))
+    return [entry for *_, entry in sorted(rows, key=lambda r: r[:2])]
+
+
+def followup_queue(base: Path, register: Path, out: Path, only: Sequence[str] = ()) -> int:
+    data = json.loads(base.read_bytes())
+    existing = {e["entry_id"] for e in data["entries"]}
+    entries = [e for e in followup_entries(register) if e["entry_id"] not in existing]
+    if only:
+        unknown = set(only) - {e["entry_id"] for e in entries}
+        if unknown:
+            print(
+                f"followup refused: not open follow-up entries: {sorted(unknown)}", file=sys.stderr
+            )
+            return 2
+        entries = [e for e in entries if e["entry_id"] in only]
+    pin = _sha256(register)
+    if data.get("followup_register_sha256", pin) != pin:
+        print("followup refused: the base queue pins another register", file=sys.stderr)
+        return 2
+    data |= {"version": 3, "followup_register_sha256": pin}
+    data["entries"] = [*data["entries"], *entries]
+    _write_json(out, data)
+    out.with_suffix(".sha256").write_text(_sha256(out) + "\n", encoding="ascii")
+    print(f"appended {len(entries)} follow-up entries to {out}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raid", help="single raid; requires separate research and queue paths")
@@ -1366,7 +1471,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="check the emitted queue's own pins, not the freshness of its inputs",
     )
     commands.add_parser("summary", help="print dispositions and readiness")
+    follow = commands.add_parser("followup", help="offline: append follow-up entries")
+    follow.add_argument("--base", type=Path, required=True, help="the deployed queue")
+    follow.add_argument("--register", type=Path, required=True)
+    follow.add_argument("--out", type=Path, required=True)
+    follow.add_argument("--only", action="append", default=[], help="pilot entry ID")
     args = parser.parse_args(argv)
+    if args.command == "followup":
+        return followup_queue(args.base, args.register, args.out, args.only)
     try:
         ctx = queue_context(args.raid, args.research_dir, args.queue)
     except ValueError as error:

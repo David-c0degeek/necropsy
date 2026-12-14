@@ -21,6 +21,14 @@ preserves all old entry records/quota/alerts, and adds only pending new entries.
 Rerunning the same successful migration is idempotent. Older runners refuse
 queue v2 instead of silently ignoring the raid barrier.
 
+Queue v3 adds follow-up entries (`"kind": "supplement"`) after every capture
+entry, plus the follow-up register's SHA-256. `scripts/capture_queue.py followup
+--base tasks/capture-campaign/capture-queue.json --register
+tasks/naxx-completion/followup-comparisons.json --out Q3` builds it; `--only ID`
+limits it to pilot entries. Stage the image with `--register` as well. The
+runner holds follow-ups until every raid stage has passed, and older runners
+refuse queue v3.
+
 Whole-fight v4 projections support all four Era raids on partitions1/2, with
 ownership/hit-type fallback and verified requested cache reuse. V3 retains its
 original Naxx-only contract. New target-only reuse for a legacy MC/BWL/AQ40

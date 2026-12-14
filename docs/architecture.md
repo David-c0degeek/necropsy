@@ -150,6 +150,12 @@ through the normal acquisition path. The ranking freezer admits each candidate,
 using the same judgement as `scripts/comparison_followup.py`. The walk stops
 when the cell reaches the minimum or at its limits. A quota stop resumes from a
 checkpoint. The script is a repository script because the freezer is one.
+The capture runner can run it unattended: queue version 3 may end with
+follow-up entries, which start only after every raid stage has passed. Each
+entry pins its source archive by SHA-256, found among the runner's own captures,
+and the queue pins the register. `scripts/capture_queue.py followup` writes those
+entries under the owner's per-cell ceiling: at most the top 50 rows, and at most
+2 captures per missing player, never more than 6.
 `scripts/comparison_followup.py --supplement` recounts a cell from its source
 archive and its chain of supplements. It re-admits every candidate from the
 supplement's bytes and checks the ledger's claims about the source and the chain.

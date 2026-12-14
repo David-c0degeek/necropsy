@@ -13,6 +13,9 @@ again.
 
 For a separate reviewed queue, supply both --queue QUEUE and --queue-pin PIN.
 The pin file contains the queue's SHA-256 alone, as capture/queue.sha256 does.
+A queue with follow-up entries pins the follow-up register; supply it with
+--register. The follow-up scripts (the supplement capture, the comparison
+detector and the ranking freezer) are staged in every context.
 """
 
 from __future__ import annotations
@@ -28,6 +31,14 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parents[1]
 CAPTURE = REPOSITORY / "capture"
 QUEUE = REPOSITORY / "tasks" / "raid-completion" / "capture-queue.json"
+FOLLOWUP_SCRIPTS = (
+    "__init__.py",
+    "capture_supplement.py",
+    "comparison_followup.py",
+    "fact_freeze.py",
+    "freeze_dps_ranking.py",
+    "raw_projection.py",
+)
 
 
 def sha256(path: Path) -> str:
@@ -71,6 +82,7 @@ def stage(
     *,
     queue: Path | None = None,
     queue_pin: Path | None = None,
+    register: Path | None = None,
 ) -> dict[str, str]:
     if (queue is None) != (queue_pin is None):
         raise ValueError("supply both --queue and --queue-pin")
@@ -84,6 +96,11 @@ def stage(
     pin = queue_pin.read_text(encoding="ascii").strip()
     if sha256(queue) != pin:
         raise ValueError(f"the capture queue does not match {queue_pin.as_posix()}")
+    register_pin = json.loads(queue.read_bytes()).get("followup_register_sha256")
+    if register_pin is None and register is not None:
+        raise ValueError("the queue pins no follow-up register; leave out --register")
+    if register_pin is not None and (register is None or sha256(register) != register_pin):
+        raise ValueError("the follow-up register is missing or differs from the queue's pin")
     wheel, sums_line = release_wheel(release, version)
     files = {
         "Dockerfile": CAPTURE / "Dockerfile",
@@ -94,7 +111,10 @@ def stage(
         "www/index.html": CAPTURE / "www" / "index.html",
         "www/status.mjs": CAPTURE / "www" / "status.mjs",
         f"wheel/{wheel.name}": wheel,
+        **{f"scripts/{name}": REPOSITORY / "scripts" / name for name in FOLLOWUP_SCRIPTS},
     }
+    if register is not None:
+        files["queue/followup-comparisons.json"] = register
     out.mkdir(parents=True, exist_ok=True)
     for target, source in files.items():
         (out / target).parent.mkdir(parents=True, exist_ok=True)
@@ -117,12 +137,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True, help="fresh build-context directory")
     parser.add_argument("--queue", type=Path, help="reviewed queue (requires --queue-pin)")
     parser.add_argument("--queue-pin", type=Path, help="queue SHA-256 file (requires --queue)")
+    parser.add_argument("--register", type=Path, help="the follow-up register the queue pins")
     args = parser.parse_args(argv)
     from necropsy import __version__
 
     try:
         staged = stage(
-            args.release, args.out, __version__, queue=args.queue, queue_pin=args.queue_pin
+            args.release,
+            args.out,
+            __version__,
+            queue=args.queue,
+            queue_pin=args.queue_pin,
+            register=args.register,
         )
     except ValueError as error:
         print(f"stage refused: {error}", file=sys.stderr)

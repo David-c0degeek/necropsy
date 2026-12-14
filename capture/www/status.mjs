@@ -104,7 +104,8 @@ export function mount(doc, fetchStatus = fetch, now = Date.now) {
     const current = data.current;
     text("target-label", model.active ? "Current run" : current ? "Last reported run" : "Queue state");
     text("target", current ? `${runLabel(current)} · ${RAIDS[current.raid] || current.raid}` : data.state === "finished" ? "All scheduled runs have ended" : data.state === "waiting" ? "No capture running during the scheduled wait" : "No active run recorded");
-    text("target-detail", current ? `${current.faction} · ${String(current.metric).toUpperCase()} · Candidate ${current.candidate ?? "?"} of ${current.candidate_count ?? "?"} · Attempt ${current.attempt}` : "Results remain available in the run ledger.");
+    const step = current?.followup_encounter !== undefined ? `Follow-up for encounter ${current.followup_encounter}` : `Candidate ${current?.candidate ?? "?"} of ${current?.candidate_count ?? "?"}`;
+    text("target-detail", current ? `${current.faction} · ${String(current.metric).toUpperCase()} · ${step} · Attempt ${current.attempt}` : "Results remain available in the run ledger.");
     const finished = data.state === "finished";
     text("time-label", finished ? "Queue ended at" : "Next scheduled retry");
     text("retry", time(finished ? data.finished_at_utc : data.next_retry_utc));

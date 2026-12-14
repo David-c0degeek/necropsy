@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -304,7 +306,73 @@ def test_the_command_line_refuses_without_signing_in(tmp: Path, source: Written)
     args = [str(register), "--class", "Hunter", "--spec", "Marksmanship", "--metric", "dps"]
     args += ["--faction", "Alliance", "--encounter", str(PATCHWERK), "--limit", "2"]
     args += ["--rows-limit", "9", "--cache", str(tmp / "cache"), "--out", str(tmp / "out")]
+    args += ["--outcome-json", str(tmp / "outcome.json")]
     assert cs.main(args) == 1
+    receipt = json.loads((tmp / "outcome.json").read_bytes())
+    assert (receipt["exit_code"], receipt["stop_class"], receipt["snapshot"]) == (
+        1,
+        "refused",
+        None,
+    )
+    assert receipt["checkpoint_sha256"] is None and receipt["out"] == str(tmp / "out")
+
+
+@pytest.mark.parametrize(
+    ("refuse", "quota", "code", "stop"),
+    [
+        (set(), False, 0, "none"),
+        (set(ALLIES), False, 4, "source-limit"),
+        (set(), True, 3, "quota-reset"),
+    ],
+)
+def test_the_command_line_writes_the_runners_receipt(
+    tmp: Path,
+    source: Written,
+    judged: dict[str, Any],
+    monkeypatch: pytest.MonkeyPatch,
+    refuse: set[str],
+    quota: bool,
+    code: int,
+    stop: str,
+) -> None:
+    from necropsy.wcl import auth, credentials
+
+    fake = _fake(ALLIES)
+    judged["refuse"] = refuse
+    if quota:
+        judged["after"] = lambda c: setattr(fake, "quota_after", len(fake.requests))
+    monkeypatch.setattr(cs, "WclClient", lambda *_: _client(fake))
+    monkeypatch.setattr(auth, "Auth", lambda *_: type("A", (), {"token_for": None})())
+    monkeypatch.setattr(credentials.CredentialStore, "open", staticmethod(lambda: None))
+    register = _register(tmp, source)
+    args = [str(register), "--class", "Hunter", "--spec", "Marksmanship", "--metric", "dps"]
+    args += ["--faction", "Alliance", "--encounter", str(PATCHWERK), "--limit", "2"]
+    args += ["--rows-limit", "9", "--cache", str(tmp / "cache"), "--out", str(tmp / "out")]
+    args += ["--endpoint", "client", "--outcome-json", str(tmp / "outcome.json")]
+    assert cs.main(args) == code
+    receipt = json.loads((tmp / "outcome.json").read_bytes())
+    assert (receipt["exit_code"], receipt["stop_class"]) == (code, stop)
+    checkpoint = tmp / "out" / cs.STATE / "state.json"
+    if quota:
+        assert receipt["snapshot"] is None
+        assert receipt["checkpoint_sha256"] == hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    else:
+        archive = Path(receipt["snapshot"]["archive"])
+        assert archive.parent == tmp / "out" and not checkpoint.exists()
+        assert receipt["snapshot"]["sha256"] == hashlib.sha256(archive.read_bytes()).hexdigest()
+
+
+def test_a_source_elsewhere_must_still_match_the_pin(tmp: Path, source: Written) -> None:
+    moved = tmp / "elsewhere" / source.archive.name
+    moved.parent.mkdir()
+    shutil.copyfile(source.archive, moved)
+    shutil.copyfile(source.entries, moved.with_suffix(".entries"))
+    register = _register(tmp, source)
+    plan = cs.preflight(register, CONFIGURATION, PATCHWERK, [], moved)
+    assert plan.source.archive_sha256 == source.sha256
+    moved.write_bytes(moved.read_bytes() + b"x")
+    with pytest.raises(cs.Refused, match="differs from the register's pin"):
+        cs.preflight(register, CONFIGURATION, PATCHWERK, [], moved)
 
 
 def test_the_real_freezer_judges_the_published_row(tmp: Path, source: Written) -> None:

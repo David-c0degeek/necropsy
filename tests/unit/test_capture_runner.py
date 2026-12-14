@@ -76,7 +76,11 @@ def _secrets(tmp_path: Path) -> Path:
 
 
 def _runner(
-    tmp_path: Path, clock: Clock, alerts: Alerts | None = None, queue: Path | None = None
+    tmp_path: Path,
+    clock: Clock,
+    alerts: Alerts | None = None,
+    queue: Path | None = None,
+    register: Path | None = None,
 ) -> cr.Runner:
     if queue is None:
         queue = tmp_path / "queue.json"
@@ -89,6 +93,7 @@ def _runner(
         tmp_path / "cache",
         tmp_path / "www",
         _secrets(tmp_path),
+        register,
     )
     for directory in (paths.state, paths.out, paths.cache, paths.www):
         directory.mkdir(parents=True, exist_ok=True)
@@ -124,7 +129,8 @@ class Script:
             out = Path(command[command.index("--out") + 1])
             checkpoint = None
             if step.get("checkpoint", True):
-                run = out / ".necropsy-run" / "run.json"
+                kind = cr.SUPPLEMENT if "--source" in command else cr.CAPTURE
+                run = out / cr.CHECKPOINTS[kind]
                 run.parent.mkdir(parents=True, exist_ok=True)
                 run.write_text(json.dumps({"n": len(self.commands)}), encoding="utf-8")
                 checkpoint = hashlib.sha256(run.read_bytes()).hexdigest()

@@ -14,6 +14,12 @@ Development changes appear under **Unreleased** until built and published.
   admits each new candidate with the ranking freezer and stops at the minimum or at
   its limits. A quota stop resumes from a checkpoint without charging a capture
   slot twice. It has not been run against Warcraft Logs yet.
+- Development: the capture runner can run follow-up supplements unattended. Queue
+  version 3 may end with follow-up entries that start after every raid stage has
+  passed. `scripts/capture_queue.py followup` appends one per open register cell
+  under the owner's ceiling, and the capture image now ships the follow-up scripts
+  and the pinned register. `capture_supplement.py` takes `--source` and
+  `--outcome-json`; a run that ends below the minimum now exits 4. Not deployed yet.
 - Development: the comparison follow-up register takes `--supplement` archives and
   recounts each cell from its source plus its supplement chain. It re-admits every
   candidate itself and refuses a forked chain or a false ledger claim. Without

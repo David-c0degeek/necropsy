@@ -23,15 +23,19 @@ RUN set -eu; cd /build; \
     pip install --require-hashes --only-binary :all: --no-deps -r requirements.txt; \
     pip install --no-deps wheel/necropsy-*.whl; \
     pip check; \
-    mkdir -p /app/queue /app/www-assets; \
+    mkdir -p /app/queue /app/scripts /app/www-assets; \
     install -m 0444 capture_runner.py manifest.json SHA256SUMS /app/; \
+    install -m 0444 scripts/*.py /app/scripts/; \
     install -m 0444 queue/capture-queue.json queue/capture-queue.sha256 /app/queue/; \
+    if [ -f queue/followup-comparisons.json ]; then \
+        install -m 0444 queue/followup-comparisons.json /app/queue/; fi; \
     install -m 0444 www/index.html www/status.mjs /app/www-assets/; \
     install -m 0555 entrypoint.sh /app/entrypoint.sh; \
     cd /; rm -rf /build; \
     getent group "$CAPTURE_GID" >/dev/null || groupadd -g "$CAPTURE_GID" capture; \
     useradd -u "$CAPTURE_UID" -g "$CAPTURE_GID" -M -d /nonexistent -s /usr/sbin/nologin capture; \
-    necropsy --version
+    necropsy --version; \
+    python /app/scripts/capture_supplement.py --help >/dev/null
 
 USER ${CAPTURE_UID}:${CAPTURE_GID}
 ENTRYPOINT ["/app/entrypoint.sh"]
