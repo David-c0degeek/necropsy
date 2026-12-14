@@ -15,6 +15,10 @@ registration and 04.3's facts for the batch pipeline in subject 06.
   direction at a time; `scripts/check_raid_facts.py` recomputes them from the
   union of both directions.
 
+Older coverage records pin `facts.json` and `healing-facts.json` as whole
+files. The script re-pins them to the rewritten registers; every case they name
+stays byte-identical.
+
 ## Result
 
 - `check_raid_facts.py`: no problems on either register.

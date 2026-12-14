@@ -383,6 +383,17 @@ def build() -> dict[Path, Any]:
                     "expected": healing_facts(a, row["report"], row["fight"], row["actor"], ids),
                 }
             )
+    # Older records pin a whole fact register by SHA-256. The cases they name are
+    # unchanged here, so they follow the register's new bytes.
+    pinned = {
+        rel(path): hashlib.sha256(render(value).encode()).hexdigest()
+        for path, value in ((FACTS, facts), (HEALING, healing))
+    }
+    for record in records.values():
+        for refs in (record.get("references") or {}).values():
+            for ref in refs:
+                if ref.get("path") in pinned:
+                    ref["sha256"] = pinned[ref["path"]]
     coverage["records"] = sorted(records.values(), key=lambda r: r["cell_id"])
     return {PROVENANCE: provenance_text, COVERAGE: coverage, FACTS: facts, HEALING: healing}
 
