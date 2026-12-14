@@ -21,7 +21,7 @@ nas").
 | 08.2 | AQ40/BWL custody: every finished AQ40/BWL archive in the store with its sidecars committed; no policy | `verify` passes from a clean fetch |
 | 08.3 | D023 slice 0: the strict reader's raw proofs (actor dirs, pets, stream pages and request identity, encounter scopes) become functions over an archive and a provenance, used by V1–V4 unchanged | Every reader test, golden replay and the full gate pass with no output change |
 | 08.4 | D023 slice A: `necropsy.live-supplement` kind, writer and strict reader built on 08.3; freezer supplement path | Refusal tests for every proof the CHALLENGE (mailbox 131) listed |
-| 08.5 | D023 slice B: orchestrator and CLI `necropsy supplement`, fake WCL tests (moved rank, guardian refusal, minimum met, exhaustion, quota resume, generation mismatch, stale register) | Offline only |
+| 08.5 | D023 slice B: orchestrator and CLI (`scripts/capture_supplement.py`; DONE 2026-12-14), fake WCL tests (moved rank, guardian refusal, minimum met, exhaustion, quota resume, generation mismatch, stale register) | Offline only |
 | 08.6 | D023 slice C: the detector reads a source plus its chain and recounts from bytes | Register replay unchanged without supplements |
 | 08.7 | Runner and queue integration, then the owner's spending ceiling | Separate checkpoint, after the campaign ends (~2026-12-30) |
 
@@ -107,3 +107,72 @@ Two neutral hooks, no behaviour change:
 - Acquisition: `acquire._acquire_comparisons` and `Run` already take one
   candidate at a time; the orchestrator (08.5) drives them without a subject
   entry.
+
+## 08.5 result (2026-12-14)
+
+- `scripts/capture_supplement.py`: `preflight` (register, source and chain
+  pins; known identities; `source_admitted`), `capture` (leaderboard walk,
+  checkpoint and resume, draft supplement per captured candidate, freezer
+  admission, final re-judge from the published bytes) and `main` (CLI; exit 1
+  refused, 3 quota).
+- `comparison_followup.judge` is the one per-comparison admission (detector and
+  orchestrator). The register golden replay is unchanged.
+- Made public for the script: `cohort.row_candidate`, `is_subject`,
+  `key_mismatch` and `acquire.boss_coverage`.
+- Tests: tests/integration/test_capture_supplement.py (16), covering minimum-met,
+  guardian refusal, moved rank, exhaustion with an other-faction row and a
+  repeated identity, the attempt and row limits, quota resume (reserved slot
+  charged once), generation change, six stale-register refusals before any
+  request, chain order, CLI refusal, and the real freezer's verdict reproduced
+  from the published bytes.
+- Gap: on fake WCL data the real freezer refuses (`wrong/private report`).
+  Every admitted path is tested with a stubbed judgement.
+- Gap: no live run. Live use waits for 08.7 and the owner's ceiling.
+- 08.6 should reuse `preflight`'s source and chain identity reading when it
+  recounts.
+
+## 08.5 design notes (2026-12-14)
+
+- **Where.** The admission freezer is a repo script, independent of the analyzer,
+  so the package cannot import it. The orchestrator is therefore the repo script
+  `scripts/capture_supplement.py`. It drives package APIs (`Run`, `run.verify`,
+  `run.entry`, `cohort.fetch_page`/`pages`, `finalize_reports`,
+  `write_supplement`). It is not a `necropsy supplement` subcommand of the wheel.
+  Runner integration (08.7) must ship the freezer with it.
+- **Shared admission.** The per-comparison spec and judgement in
+  `comparison_followup.cells` become one function: actor resolution, unique
+  published row, exclusion-neutral rule and freezer call. The detector and the
+  orchestrator both call it. An unverified result (exclusions exercised) is
+  recorded as `refused` with an `unverified:` reason. It is never admitted.
+- **Preflight, no network.** The script reads the register (SHA-256 of its bytes).
+  It requires exactly one cell for the configuration and encounter, with
+  `followup == "more-comparisons"`. The source archive must match the
+  register's pin, and its entries sidecar must exist. Every `--chain`
+  supplement must strictly read, have the same cell, source and register, and
+  each one's chain must be the earlier ones in order. `source_admitted` is the
+  register's admitted players plus the chain's admitted candidates, distinct by
+  name and realm. A cell already at the minimum is refused.
+- **Identity.** Each identity is (name, `realm_key(server)`).
+  - In the source, complete same-cell cohort entries are `retained-in-source`;
+    other entries are `attempted-in-source`.
+  - Candidates and attempted rows of the chain are `attempted-in-chain`.
+  - The source subject's row is `skipped`, and so is a repeated identity.
+- **Walk.** The script pages the cell's leaderboard with the source subject's
+  context (class, category, metric, faction, zone, partition 1). It reuses pages
+  saved in the checkpoint. For each row in order:
+  1. If the row is the wrong class or spec, hard mode, or has no report, it is
+     `skipped` with that reason.
+  2. Otherwise the faction is checked with `run.verify`. If it is not the
+     cell's, the row is `skipped` ("observed X" or "faction unknown").
+  3. Otherwise a budget slot is reserved in the checkpoint and `run.entry` runs.
+     A complete entry is finalized and written as a provisional supplement, then
+     judged with the shared admission. A failed entry is `attempted-here`.
+- **Stops.** The walk stops at `minimum-met` (source plus chain plus admitted
+  here reaches the minimum), `limit` (attempted equals limit), `rows-limit` or
+  `exhausted` (no more pages). A rate or points stop is `quota`: the
+  checkpoint keeps the reserved slot and the pages, and `--resume` continues
+  without charging a second slot. A changed report revision under a captured
+  candidate refuses the run and publishes nothing.
+- **Publish.** The final supplement is written with the real admissions. Every
+  candidate is then re-judged from the published bytes, and any difference
+  refuses the run.

@@ -8,6 +8,12 @@ Development changes appear under **Unreleased** until built and published.
 
 ## Unreleased
 
+- Development: `scripts/capture_supplement.py` captures a follow-up supplement for
+  one register cell. It refuses a stale or unneeded register before any request.
+  It finds players already captured by name and realm, not by their old rank. It
+  admits each new candidate with the ranking freezer and stops at the minimum or at
+  its limits. A quota stop resumes from a checkpoint without charging a capture
+  slot twice. It has not been run against Warcraft Logs yet.
 - Captures check each comparison or subject entry against its fight's encounter-All
   events before using it. Cached streams of one fight can come from fetches days apart,
   and Warcraft Logs can change event content (such as aura labels) without a new report

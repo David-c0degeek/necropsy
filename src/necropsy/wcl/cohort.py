@@ -373,7 +373,7 @@ def page_items(raw: Any, page: int) -> tuple[list[Any], Any, Any]:
     return [(page, len(rows), r) for r in rows], data.get("hasMorePages"), identity
 
 
-def _candidate(position: int, page: int, row: Any) -> Candidate:
+def row_candidate(position: int, page: int, row: Any) -> Candidate:
     if not isinstance(row, dict):
         raise InvalidResponse(f"ranking row {position} is not an object")
     raw_report, raw_server = row.get("report"), row.get("server")
@@ -398,7 +398,7 @@ def _candidate(position: int, page: int, row: Any) -> Candidate:
     )
 
 
-def _is_subject(c: Candidate, context: CharacterContext) -> bool:
+def is_subject(c: Candidate, context: CharacterContext) -> bool:
     """Ranking rows carry no character id: match on name, realm key and region.
 
     Realms are compared by `realm_key` ("Pyrewood Village" = "PyrewoodVillage"),
@@ -413,7 +413,7 @@ def _is_subject(c: Candidate, context: CharacterContext) -> bool:
     return context.region.value is None or _norm(c.region) == _norm(context.region.value)
 
 
-def _matches_key(c: Candidate, key: CohortKey) -> str | None:
+def key_mismatch(c: Candidate, key: CohortKey) -> str | None:
     if c.raw.get("class") != key.class_name.value:
         return f"class {c.raw.get('class')!r}"
     if key.spec.status == "enforced" and c.spec != key.spec.value:
@@ -476,10 +476,10 @@ def select(
                 out.pages.append(PageRead(page, size))
                 last_page = page
             position += 1
-            c = _candidate(position, page, row)
+            c = row_candidate(position, page, row)
             if position == 1:
                 out.overall_first = c
-            if _is_subject(c, context):
+            if is_subject(c, context):
                 out.subject_rows += 1
                 continue
             identity = (c.report_code, c.fight_id, _norm(c.name), realm_key(c.server))
@@ -487,7 +487,7 @@ def select(
                 out.duplicates += 1
                 continue
             seen.add(identity)
-            if _matches_key(c, key) is not None:
+            if key_mismatch(c, key) is not None:
                 out.key_mismatch.append(c)
                 continue
             if c.report_code is None or c.fight_id is None:
@@ -635,8 +635,12 @@ __all__ = [
     "Verdict",
     "Verify",
     "cohort_key",
+    "fetch_page",
     "guild_faction",
+    "is_subject",
+    "key_mismatch",
     "page_items",
+    "row_candidate",
     "select",
     "select_boss",
 ]

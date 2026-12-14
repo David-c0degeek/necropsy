@@ -143,6 +143,13 @@ and encounter. It has no subject or cohort, so `open_snapshot` refuses it. Its
 reader runs the same raw proofs as format 4. It also requires its ledger to be
 the saved leaderboard rows in order, and its candidates, participants and
 complete entries to be the same players one for one.
+`scripts/capture_supplement.py` captures one supplement for a register cell.
+Before any request, it checks the register and source pins and any earlier
+supplements of the cell. It then walks the leaderboard one candidate at a time,
+through the normal acquisition path. The ranking freezer admits each candidate,
+using the same judgement as `scripts/comparison_followup.py`. The walk stops
+when the cell reaches the minimum or at its limits. A quota stop resumes from a
+checkpoint. The script is a repository script because the freezer is one.
 
 The database is disposable derived state. Schema 2 records origin mode,
 limitations and acquisition provenance. An older database is rebuilt from the

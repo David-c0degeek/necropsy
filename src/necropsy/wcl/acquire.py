@@ -810,7 +810,7 @@ class BossAcquisition:
     coverage: dict[str, Any] = field(default_factory=dict)
 
 
-def _coverage(boss: BossAcquisition, stopped: str | None) -> dict[str, Any]:
+def boss_coverage(boss: BossAcquisition, stopped: str | None) -> dict[str, Any]:
     cfg = _live()
     target, minimum, meta_target = (
         int(cfg["deep"]),
@@ -1137,7 +1137,7 @@ def _acquire_spec_view(
         finally:
             run.client.policy = original_policy
     for boss in out.bosses:
-        boss.coverage = _coverage(boss, out.stopped)
+        boss.coverage = boss_coverage(boss, out.stopped)
     return out
 
 
@@ -1209,7 +1209,7 @@ def acquire(
         except RunStopped as stop:
             out.stopped = f"encounter {encounter}: {stop}"
             out.stop_kind = "quota-reset"
-        boss.coverage = _coverage(boss, out.stopped)
+        boss.coverage = boss_coverage(boss, out.stopped)
         if out.stopped:
             break
     return out
@@ -1393,6 +1393,7 @@ __all__ = [
     "SubjectPick",
     "acquire",
     "acquire_boss",
+    "boss_coverage",
     "boss_order",
     "faction_verdict",
     "fight_pets",

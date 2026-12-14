@@ -61,6 +61,85 @@ def _exclusions(zone_id: int) -> dict[int, list[int]]:
     }
 
 
+def judge(
+    archive: Path,
+    digest: str,
+    who: dict[str, Any],
+    *,
+    actor: int,
+    cls: str,
+    category: str | None,
+    metric: str,
+    role: str,
+    encounter: int,
+    board: tuple[str, dict[str, Any]],
+    applied: list[int],
+    work: Path,
+) -> tuple[str, dict[str, Any]]:
+    """(`admitted`, `refused` or `unverified`, entry) for one comparison's actor.
+
+    The freezer runs on the comparison's unique published row in `board` (member
+    name, document) with the exact production exclusion list `applied`.
+    """
+    name, document = board
+    rows = [
+        (page["page"], i)
+        for page in document["pages"]
+        for i, r in enumerate(page["characterRankings"]["rankings"])
+        if (
+            r["report"]["code"],
+            r["report"]["fightID"],
+            r["name"],
+            (r.get("server") or {}).get("name"),  # hidden rows have none
+            r["class"],
+            r["spec"],
+        )
+        == (who["report"], who["fight"], who["player"], who["realm"], cls, category)
+    ]
+    if len(rows) != 1:
+        return "refused", who | {"reason": "no unique matching published row"}
+    spec = {
+        "archive": archive.resolve().as_posix(),
+        "sha256": digest,
+        "report": who["report"],
+        "fight": who["fight"],
+        "actor": actor,
+        "player": who["player"],
+        "realm": who["realm"],
+        "class": cls,
+        "category": category,
+        "role": role,
+        "encounter": encounter,
+        "excluded_game_ids": applied,
+        "leaderboard_member": name,
+        "page": rows[0][0],
+        "row": rows[0][1],
+    }
+    try:
+        result = dps.compute(spec, work, metric=metric)
+    except dps.ArithmeticMismatch as error:
+        if not applied:
+            return "refused", who | {"reason": str(error)}
+        # The mismatch depends on an untested exclusion list: no verdict (D025).
+        return "unverified", who | {
+            "reason": "arithmetic mismatch under the untested production exclusions",
+            "applied_exclusions": applied,
+        }
+    except (ValueError, KeyError, TypeError) as error:
+        return "refused", who | {"reason": str(error)}
+    if not applied:
+        return "admitted", who
+    excluded = result["totals"]["excluded"]
+    if excluded == 0:
+        # Exclusion-neutral: the ranked amount is the same with or without the list.
+        return "admitted", who | {"exclusion_neutral": True, "applied_exclusions": applied}
+    return "unverified", who | {
+        "reason": "production exclusions exercised and untested",
+        "excluded_damage": excluded,
+        "applied_exclusions": applied,
+    }
+
+
 def cells(archive: Path) -> list[dict[str, Any]]:
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     with zipfile.ZipFile(archive) as z:
@@ -154,86 +233,22 @@ def cells(archive: Path) -> list[dict[str, Any]]:
             if len(matches) != 1 or matches[0] not in players:
                 cell["refused"].append(who | {"reason": "no unique selected player stream"})
                 continue
-            name, board = boards[encounter]
-            rows = [
-                (page["page"], i)
-                for page in board["pages"]
-                for i, r in enumerate(page["characterRankings"]["rankings"])
-                if (
-                    r["report"]["code"],
-                    r["report"]["fightID"],
-                    r["name"],
-                    (r.get("server") or {}).get("name"),  # hidden rows have none
-                    r["class"],
-                    r["spec"],
-                )
-                == (
-                    fight["reportID"],
-                    fight["fightID"],
-                    participant["player"],
-                    participant["server"],
-                    cls,
-                    category,
-                )
-            ]
-            if len(rows) != 1:
-                cell["refused"].append(who | {"reason": "no unique matching published row"})
-                continue
             # Production exclusion lists name damage targets; healing takes none.
-            applied = (exclusions.get(encounter) or []) if metric == "dps" else []
-            spec = {
-                "archive": archive.resolve().as_posix(),
-                "sha256": digest,
-                "report": fight["reportID"],
-                "fight": fight["fightID"],
-                "actor": matches[0],
-                "player": participant["player"],
-                "realm": participant["server"],
-                "class": cls,
-                "category": category,
-                "role": policy.role,
-                "encounter": encounter,
-                "excluded_game_ids": applied,
-                "leaderboard_member": name,
-                "page": rows[0][0],
-                "row": rows[0][1],
-            }
-            try:
-                result = dps.compute(spec, work, metric=metric)
-            except dps.ArithmeticMismatch as error:
-                if not applied:
-                    cell["refused"].append(who | {"reason": str(error)})
-                    continue
-                # The mismatch depends on an untested exclusion list: no verdict (D025).
-                cell["unverified"].append(
-                    who
-                    | {
-                        "reason": "arithmetic mismatch under the untested production exclusions",
-                        "applied_exclusions": applied,
-                    }
-                )
-                continue
-            except (ValueError, KeyError, TypeError) as error:
-                cell["refused"].append(who | {"reason": str(error)})
-                continue
-            if not applied:
-                cell["admitted"].append(who)
-                continue
-            excluded = result["totals"]["excluded"]
-            if excluded == 0:
-                # Exclusion-neutral: the ranked amount is the same with or without the list.
-                cell["admitted"].append(
-                    who | {"exclusion_neutral": True, "applied_exclusions": applied}
-                )
-            else:
-                cell["unverified"].append(
-                    who
-                    | {
-                        "reason": "production exclusions exercised and untested",
-                        "excluded_damage": excluded,
-                        "applied_exclusions": applied,
-                    }
-                )
+            verdict, judged = judge(
+                archive,
+                digest,
+                who,
+                actor=matches[0],
+                cls=cls,
+                category=category,
+                metric=metric,
+                role=policy.role,
+                encounter=encounter,
+                board=boards[encounter],
+                applied=(exclusions.get(encounter) or []) if metric == "dps" else [],
+                work=work,
+            )
+            cell[verdict].append(judged)
     scratch.cleanup()
     floor = minimum()
     out = []
