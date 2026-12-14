@@ -36,7 +36,7 @@ rows when reviewing 06.2; remaining work concerns source/class/category content
 and eligible recorded loadouts, rather than duplicating slot presentation.
 
 ## Boxes
-- [ ] **06.1** (agent) Content per boss, all classes at once: drafts by work order from 04.1 excerpts, lint-clean, Claude-verified against excerpts, then one content review per boss group.
+- [x] **06.1** (agent) Content per boss, all classes at once: drafts by work order from 04.1 excerpts, lint-clean, Claude-verified against excerpts, then one content review per boss group.
 - [ ] **06.2** (agent) Class notes and loadout rows for any class or spec that lacks them on Naxx.
 - [ ] **06.3** (agent) Receipts for every capture at the batch commit; one sampled picture per capture inspected.
 - [ ] **06.4** (agent) Batches per configuration group; `raid_batch write`, `check_raid_coverage --inventory --staged`, gate, pair review, push. Record elapsed time per batch.
@@ -46,6 +46,27 @@ and eligible recorded loadouts, rather than duplicating slot presentation.
 - [ ] Verdict is `CLOSE`
 
 ## Progress log
+
+2026-12-14 · 06.1 content review and promotion (owner delegated review,
+2026-12-14) · Claude reviewed all 48 distinct items of
+`research/naxx-strategy-proposal.yaml` (422 per-class rows) and the 6 rows of
+`research/naxx-category-strategy-proposal.yaml` against the excerpts their
+`support` keys name in `tests/golden/raids/naxx-boss-source-review.json`.
+Verdict: every item states only what its excerpts say, and disclaims assignment,
+position and observed timing. No item uses a key named in a recorded conflict
+(Noth Wrath, Faerlina cleansers, Maexxna avoidance and tank fragments, Gothik
+Harvest Soul cadence, Sapphiron third Icebolt, Kel'Thuzad Frost Blast).
+Truncated fragments (`frost_resist_healers`, `curse_failure`,
+`cocoon_destruction`) are used only for what they say. No item was withheld.
+
+The items are promoted to `strategy` in
+`src/necropsy/rules/classic_era/zones/naxxramas_guidance.yaml`: one row per
+distinct item, 50 rows in all. Class, metric and category lists are merged across
+the per-class rows; illegal combinations (such as Hunter HPS) never occur.
+`tests/unit/test_encounter_strategy.py` binds every row to its own boss's
+excerpts and refuses conflicted keys. Tank rows need a tank category. Naxx
+format-1 outputs are unchanged: the golden render, overview and Naxx subset
+passed (1,608 tests).
 
 2026-10-22 · Class/loadout path audit · All 34 legal configurations are mapped
 to their existing render and class-note paths, with source hashes. Thirty-two

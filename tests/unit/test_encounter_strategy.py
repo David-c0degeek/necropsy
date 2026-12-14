@@ -230,27 +230,36 @@ def test_unverified_bosses_and_partitions_do_not_inherit_strategy() -> None:
     assert encounter_strategy("mc", 50631, 1, 3, "dps") is None
     for partition in (3, 7, 11, True):
         assert encounter_strategy("mc", 50663, partition, 3, "dps") is None
-    assert encounter_strategy("naxxramas", 51118, 1, 3, "dps") is None
-
-
-def test_naxx_strategy_items_are_served_once_sourced(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Naxxramas uses the same seam; it has no sourced items yet, so none are served."""
-    original = load_rules
-    row = {"rule": "patchwerk-test-v1", "section": "during", "text": "Test item.", "classes": [3]}
-    entry = {"source": "https://example.test/patchwerk", "retrieved": "2026-10-21", "items": [row]}
-
-    def with_naxx_item(game: str, name: str) -> dict[str, Any]:
-        data = original(game, name)
-        if name == "zones/naxxramas_guidance":
-            return {**data, "strategy": {51118: entry}}
-        return data
-
-    monkeypatch.setattr(strategy_module, "load_rules", with_naxx_item)
-    hunter = encounter_strategy("naxxramas", 51118, 1, 3, "dps")
-    assert hunter is not None
-    assert [(i.rule, i.section) for i in hunter.items] == [("patchwerk-test-v1", "during")]
-    assert encounter_strategy("naxxramas", 51118, 1, 4, "dps") is None
     assert encounter_strategy("naxxramas", 51118, 3, 3, "dps") is None
+
+
+def test_naxx_strategy_is_bound_to_its_reviewed_source_excerpts() -> None:
+    """Each packaged Naxx item cites excerpts of its own boss and no conflicted key."""
+    review = json.loads(
+        (Path(__file__).parents[1] / "golden/raids/naxx-boss-source-review.json").read_bytes()
+    )
+    sources = {s["encounter_id"]: s for s in review["sources"]}
+    strategy = load_rules("classic_era", "zones/naxxramas_guidance")["strategy"]
+    assert len(strategy) == 15
+    for encounter_id, entry in strategy.items():
+        source = sources[encounter_id]
+        conflicted = {k for c in source.get("conflicts", []) for k in c["keys"]}
+        assert entry["source"] == source["url"]
+        for item in entry["items"]:
+            assert item["support"], item["rule"]
+            assert set(item["support"]) <= set(source["excerpts"]) - conflicted, item["rule"]
+
+
+def test_naxx_tank_items_need_a_tank_category() -> None:
+    def rules(class_id: int, category: str | None) -> set[str]:
+        found = encounter_strategy("naxxramas", 51118, 1, class_id, "dps", category=category)
+        assert found is not None
+        return {i.rule for i in found.items}
+
+    assert "patchwerk-hateful-tank-loadout-v1" in rules(11, "Protection")
+    assert "patchwerk-hateful-tank-loadout-v1" not in rules(11, "Fury")
+    assert "patchwerk-hateful-tank-loadout-v1" not in rules(11, None)
+    assert "patchwerk-reactive-healing-option-v1" not in rules(3, None)
 
 
 def test_category_restricted_strategy_requires_a_known_matching_selection(

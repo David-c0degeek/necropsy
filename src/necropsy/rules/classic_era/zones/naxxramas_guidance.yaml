@@ -87,3 +87,421 @@ pet:
     - key: frost-resistance
       text: "Frost Aura deals 600 frost damage every 2 s and can be partially resisted: give the pet Frost Resistance (up to +120 at rank 4)."
       based_on: [frost_aura, pet]
+
+# Encounter strategy: general guide advice per boss, never an observation of the
+# logged fight. Every item paraphrases the excerpts its `support` keys name in
+# tests/golden/raids/naxx-boss-source-review.json (same encounter) and uses no
+# key a recorded source conflict names. `categories` limits an item to those
+# ranking categories (tank-category items only).
+strategy:
+  51118:
+    boss: Patchwerk
+    source: https://warcraft.wiki.gg/wiki/Patchwerk_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: patchwerk-physical-damage-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Hateful Strike as physical damage mitigated by armor. Confirm the tank
+        and healing plan using actual gear and assignments; its base damage is not a prediction of any
+        one player's hit.
+      support: [hateful_strike_damage]
+    - rule: patchwerk-berserk-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The cited guide gives a 7 minute Berserk timer. Review the raid's damage plan against that
+        guide limit; the timer alone does not establish a missed personal cooldown.
+      support: [berserk_rage_timer]
+    - rule: patchwerk-hateful-allocation-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: Before the pull, confirm which tanks and healers have each Hateful Strike duty. The guide
+        describes a primary off-tank with a buffer off-tank; this analysis does not establish your assignment.
+      support: [sponge_ot_allocation]
+    - rule: patchwerk-low-health-enrage-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide places Enrage at 5% health and calls for tank defensive coordination. Confirm the
+        raid's defensive and healing plan for that point; these guide descriptions do not establish a
+        missed personal use.
+      support: [enrage_threshold, enrage_response]
+    - rule: patchwerk-reactive-healing-option-v1
+      section: during
+      classes: [2, 6, 7, 9]
+      metrics: [hps]
+      text: One guide option has 3 off-tanks healed reactively after their own Hateful Strike; it also
+        warns that this relies on low latency. Confirm the raid's chosen allocation before copying that
+        pattern.
+      support: [reactive_healing, reactive_latency]
+    - rule: patchwerk-hateful-tank-loadout-v1
+      section: before
+      classes: [2, 6, 11]
+      metrics: [dps]
+      categories: [Guardian, Protection]
+      text: For Hateful Strike tanks, the guide recommends Flasks of the Titans and Stoneshield Potions.
+        If that is your assignment, confirm the consumable plan with the raid; the ranking category alone
+        does not establish your duty or loadout.
+      support: [tank_buffs_and_spec]
+  51119:
+    boss: Sapphiron
+    source: https://warcraft.wiki.gg/wiki/Sapphiron_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: sapphiron-frost-preparation-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The cited guide calls for frost resistance across the raid to survive Frost Aura. Confirm
+        the resistance plan before the pull; these excerpts do not set a numerical gear target for your
+        character.
+      support: [sapphiron_lead_resistance, frost_resist_mandatory]
+    - rule: sapphiron-healing-resistance-balance-v1
+      section: before
+      classes: [2, 6, 7, 9]
+      metrics: [hps]
+      text: The guide cautions healers against excessive frost-resistance gear because it lowers bonus
+        healing. Agree a healing/resistance balance with the raid; this excerpt gives no numerical target
+        for your gear.
+      support: [frost_resist_healers]
+    - rule: sapphiron-phase-one-spread-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide advises spreading during phase one to reduce grouped blizzard exposure. Confirm
+        the raid's positioning plan; these logs do not record positions.
+      support: [tip_spread_phase_one]
+    - rule: sapphiron-takeoff-call-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes a knockback of nearby players when Sapphiron takes to the air. Confirm
+        the raid's transition call; this description does not establish who was nearby or whether a player
+        moved correctly.
+      support: [air_phase_start]
+    - rule: sapphiron-tank-category-duty-v1
+      section: before
+      classes: [2, 6, 11]
+      metrics: [dps]
+      categories: [Guardian, Protection]
+      text: The guide describes a single-tank encounter, with additional tanks doing damage instead. Confirm
+        your assigned job before copying a tank or damage comparison; a tank ranking category does not
+        prove that this fight assigned you to tank.
+      support: [composition_tank]
+  51107:
+    boss: Anub'Rekhan
+    source: https://warcraft.wiki.gg/wiki/Anub%27Rekhan_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: anub-rekhan-locust-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Locust Swarm damaging nearby enemies while the boss moves more slowly,
+        and scarabs appearing from corpses. Confirm the raid's swarm response and add assignments before
+        the pull; these logs do not record positions.
+      support: [ability_locust_swarm, ability_corpse_scarabs]
+    - rule: anub-rekhan-locust-restriction-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Locust Swarm damaging nearby enemies and preventing affected players from
+        attacking or casting. Review the raid's response to that restriction; it does not establish a
+        missed action or an available cast window for you.
+      support: [ability_locust_swarm, ability_locust_pacify]
+    - rule: anub-rekhan-scarab-plan-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes corpse scarabs appearing from a Crypt Guard or player corpse. Confirm
+        who handles those adds before the pull; this source does not establish which corpses or scarabs
+        appeared in the recorded fight.
+      support: [ability_corpse_scarabs]
+  51108:
+    boss: Gluth
+    source: https://warcraft.wiki.gg/wiki/Gluth_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: gluth-decimate-recovery-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Decimate reducing raid members and zombies to 5% of maximum health. Agree
+        the raid's recovery and add-handling plan before the pull; the guide does not establish an individual
+        player's healing assignment.
+      support: [decimate_effect]
+    - rule: gluth-wound-healing-context-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Mortal Wound as a stacking healing reduction on the main tank. Account
+        for that restriction when discussing tank survival; the ranking category alone does not establish
+        who tanked or which stacks were present.
+      support: [mortal_wound]
+    - rule: gluth-zombie-duty-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes zombies spawning during the encounter. Confirm add assignments with the
+        raid; no target count, successful control or duty follows from the guide alone.
+      support: [devour_zombie_spawn]
+  51109:
+    boss: Gothik the Harvester
+    source: https://warcraft.wiki.gg/wiki/Gothik_the_Harvester_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: gothik-the-harvester-split-before-pull-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Gothik becoming invulnerable and the dividing gate closing at the start.
+        Confirm the raid's side assignments before engaging; these logs do not record positions.
+      support: [phase_one_start]
+    - rule: gothik-the-harvester-volley-mark-context-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide ties the rider's Shadow Bolt Volley targeting to Shadow Mark. Keep that mechanic
+        in the raid's add plan; the source alone does not establish which player had the mark or why a
+        recorded hit occurred.
+      support: [rider_shadow_bolt_volley, rider_shadow_bolt_restriction]
+    - rule: gothik-the-harvester-gate-transition-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes the gate opening and Gothik stopping his teleports at 30% health. Confirm
+        the raid's transition call; this is a guide threshold, not an observed phase boundary or a personal
+        damage window.
+      support: [phase_two_trigger]
+  51110:
+    boss: Grand Widow Faerlina
+    source: https://warcraft.wiki.gg/wiki/Grand_Widow_Faerlina_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: grand-widow-faerlina-followers-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: 'The guide offers two plans for Followers: hold them for the fight or kill them first. Confirm
+        which plan the raid chose before copying another group''s target selection.'
+      support: [followers_two_ways]
+    - rule: grand-widow-faerlina-rain-of-fire-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Rain of Fire damaging a selected area. Follow the raid's avoidance plan;
+        these logs do not record positions and this description does not prove who could have avoided
+        an event.
+      support: [rain_of_fire]
+    - rule: grand-widow-faerlina-worshipper-coordination-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes holding Worshippers for much of the fight and later sacrificing them.
+        Confirm the add and sacrifice calls with the raid; this does not establish that your class can
+        control an add or that you had that duty.
+      support: [worshippers_role]
+  51111:
+    boss: Grobbulus
+    source: https://warcraft.wiki.gg/wiki/Grobbulus_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: grobbulus-injection-response-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Mutating Injection causing physical area damage after its delay. Agree
+        the raid's response plan before the pull; no class capability, successful handling or affected-player
+        list is established by this source alone.
+      support: [mutating_injection]
+    - rule: grobbulus-cloud-response-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes poison clouds dealing Nature damage and requiring the main tank to keep
+        moving. Confirm the raid's movement plan; these logs do not record positions.
+      support: [poison_cloud_effect, poison_cloud_damage]
+    - rule: grobbulus-spray-add-plan-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide says party members hit by Slime Spray spawn a Fallout Slime. Confirm add pickup
+        and target calls; the statement is not evidence that any particular player spawned an add.
+      support: [slime_spray_spawn]
+  51112:
+    boss: Heigan the Unclean
+    source: https://warcraft.wiki.gg/wiki/Heigan_the_Unclean_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: heigan-the-unclean-phase-call-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide distinguishes a field phase from a platform phase. Confirm the raid's phase calls
+        before the pull; the published cycle is not an observed phase timeline for these logs.
+      support: [strategy_phase1_timer, strategy_phase2_timer]
+    - rule: heigan-the-unclean-platform-eruptions-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: During the platform phase, the guide describes faster eruptions and the raid moving through
+        safe zones. Confirm the route with the raid; these logs do not record positions and no diagram
+        coordinates are inferred here.
+      support: [strategy_phase2_timer, strategy_phase2_eruptions]
+    - rule: heigan-the-unclean-fever-phase-context-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Decrepit Fever reducing maximum health during the field phase. Coordinate
+        the raid's response in that phase context; this does not establish a personal assignment or a
+        successful response.
+      support: [heigan_decrepit_fever_health, heigan_decrepit_fever_phase]
+  51113:
+    boss: Instructor Razuvious
+    source: https://warcraft.wiki.gg/wiki/Instructor_Razuvious_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: instructor-razuvious-understudy-ability-boundary-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide's Shield Wall description refers to the understudy, not a player's defensive spell.
+        Confirm the controlled-understudy plan before copying those values into a personal cooldown review.
+      support: [understudy_shield_wall]
+    - rule: instructor-razuvious-shout-line-of-sight-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide says Disrupting Shout only strikes players within line of sight. Confirm the raid's
+        line-of-sight plan; these logs do not record positions and cannot establish where a player stood.
+      support: [disrupting_shout_line_of_sight]
+    - rule: instructor-razuvious-control-handoff-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes an understudy becoming temporarily immune to charm when Mind Control ends.
+        Coordinate control handoffs with the raid rather than assuming the same understudy can immediately
+        be controlled again.
+      support: [understudy_mind_exhaustion]
+  51114:
+    boss: Kel'Thuzad
+    source: https://warcraft.wiki.gg/wiki/Kel%27Thuzad_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: kel-thuzad-opening-add-jobs-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: 'Agree the opening add jobs: the guide puts ranged on Soldiers and Soul Weavers and melee
+        on Abominations. This does not establish the logged fight''s starting phase or any player''s assignment.'
+      support: [phase_one_ranged, phase_one_melee]
+    - rule: kel-thuzad-frostbolt-distinction-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide calls for interrupting the single-target Frostbolt and distinguishes it from the
+        instant, uninterruptible room-wide version. Confirm the raid's interrupt rotation; the source
+        does not establish that your class supplied an interrupt or had an opportunity.
+      support: [frost_bolt_single, frost_bolt_multiple]
+    - rule: kel-thuzad-guardian-plan-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes five Guardians arriving at 40% health. Confirm the raid's add-control
+        and handoff plan; these guide counts do not establish observed spawns, successful control or a
+        personal duty.
+      support: [phase_three_trigger]
+  51115:
+    boss: Loatheb
+    source: https://warcraft.wiki.gg/wiki/Loatheb_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: loatheb-doom-recovery-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Inevitable Doom as delayed Shadow damage. Confirm the raid's recovery
+        plan before the pull; its description does not establish an individual's resource availability
+        or a missed survival action.
+      support: [inevitable_doom_damage]
+    - rule: loatheb-healing-restriction-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes a 1 minute shared cooldown on healing spells under Corrupted Mind. Agree
+        healing order and emergency coverage rather than judging this encounter by ordinary healing cadence.
+      support: [corrupted_mind]
+    - rule: loatheb-spore-order-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide calls for an assigned group order for Spores. Confirm your group's turn before copying
+        a damage window; the guide alone does not establish who received Fungal Bloom.
+      support: [spore_order]
+  51116:
+    boss: Maexxna
+    source: https://warcraft.wiki.gg/wiki/Maexxna_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: maexxna-wrap-rescue-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes players incapacitated in Web Wrap cocoons that can be destroyed from outside.
+        Confirm rescue targets and assigned helpers before the pull; no individual rescue duty is inferred
+        from a ranking category.
+      support: [web_wrap_effect, cocoon_destruction]
+    - rule: maexxna-spray-restriction-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes Web Spray incapacitating the raid for 8 seconds every 40 seconds. Coordinate
+        the raid's survival plan around that guide restriction; it is not an observed cast timeline, an
+        exhaustive immunity list or a missed-use grade.
+      support: [web_spray_effect]
+    - rule: maexxna-wrap-damage-response-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes continuing Nature damage while a player is encased. Coordinate healing
+        and rescue coverage with the raid; the source does not establish which player was wrapped or which
+        helper could act.
+      support: [web_wrap_damage]
+  51117:
+    boss: Noth the Plaguebringer
+    source: https://warcraft.wiki.gg/wiki/Noth_the_Plaguebringer_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: noth-the-plaguebringer-curse-response-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide warns that its curse can infect nearby allies if not handled. Agree the raid's response
+        plan; no class capability or personal assignment is established here, and no disputed damage school
+        or tick interval is asserted.
+      support: [curse_failure]
+    - rule: noth-the-plaguebringer-blink-threat-context-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes a threat wipe when Noth blinks. Review the raid's response to that mechanic
+        rather than assuming a target change establishes a tank or damage player's error.
+      support: [blink_desc]
+    - rule: noth-the-plaguebringer-blink-handoff-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: Confirm the raid's tank and target calls around Blink. Its guide description is not evidence
+        that an individual had threat, a charge ability or an assigned recovery duty.
+      support: [blink_desc]
+  51120:
+    boss: Thaddius
+    source: https://warcraft.wiki.gg/wiki/Thaddius_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: thaddius-wight-target-jobs-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide separates caster and melee jobs across Stalagg and Feugen. Confirm your target assignment
+        before copying another player's opener; the category alone does not establish that assignment.
+      support: [strategy_phase_one_roles]
+    - rule: thaddius-charge-groups-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide describes positive and negative charges and movement when polarity changes. Confirm
+        the raid's charge groups and movement calls; these logs do not record positions.
+      support: [polarity_shift, strategy_charge_movement]
+    - rule: thaddius-revival-charge-context-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide says players lose their charge on death and have neither charge after a combat revival.
+        If the raid plans a revival, confirm how it will handle that state; this is not a universal ban
+        on reviving players.
+      support: [strategy_charge_loss]
+  51121:
+    boss: The Four Horsemen
+    source: https://warcraft.wiki.gg/wiki/Four_Horsemen_(Classic)
+    retrieved: '2026-10-21'
+    items:
+    - rule: the-four-horsemen-shield-window-plan-v1
+      section: before
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide places each Horseman's Shield Wall at 50% and 20% health. Coordinate targets and
+        damage windows with the raid; a threshold alone does not establish a missed personal cooldown.
+      support: [shield_wall, shield_wall_timing]
+    - rule: the-four-horsemen-lingering-spirit-v1
+      section: during
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide says a defeated Horseman remains as a rooted spirit retaining its abilities. Keep
+        the raid's post-kill handling plan active; this does not establish an observed spirit or any player's
+        position.
+      support: [summon_spirit, summon_spirit_behavior]
+    - rule: the-four-horsemen-mark-rotation-plan-v1
+      section: raid
+      classes: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+      text: The guide gives Marks a 75 second duration. Confirm the raid's rotation and callouts; that
+        duration does not establish who had a Mark, an individual rotation duty or a safe movement route.
+      support: [mark_duration]

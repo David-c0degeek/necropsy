@@ -1,5 +1,9 @@
 # 02 - Local Work Orders
 
+**Closed 2026-12-14 (owner delegated the decision).** Local inference is retired
+for this plan. The work-order format and verifiers stay as tools, and 06.1
+content was reviewed directly. No further local-model trial is planned.
+
 Current disposition (2026-10-22, D016): local inference is out of the active
 Naxx workflow. No further model experiments are scheduled. Codex owns the
 remaining implementation, source/content work and verification. Existing trial

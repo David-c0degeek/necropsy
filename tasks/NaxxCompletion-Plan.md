@@ -187,7 +187,7 @@ with a source.
 |---|---|---|---|---|---|
 | [x] | 00 | `00-tooling-research-and-readiness.md` | DONE | agent; product-owner (XMP) | yes |
 | [x] | 01 | `01-naxx-register-and-strategy-seam.md` | DONE | agent; released 0.6.0, close-out recorded | n/a |
-| [ ] | 02 | `02-local-work-orders.md` | IN_PROGRESS — verifiers and510 drafts prepared; inference removed under D016; independent review open | agent; product-owner (local inference hold) | yes |
+| [x] | 02 | `02-local-work-orders.md` | DONE — closed 2026-12-14: local inference retired; verifiers kept as tools | agent (owner delegated) | yes |
 | [ ] | 03 | `03-naxx-captures.md` | IN_PROGRESS — real v2 smoke and independent queue/image review passed; production restarted, 34 quota-deferred; capture/intake open | agent; product-owner (Tower restart) | yes |
 | [ ] | 04 | `04-boss-research-and-raw-facts.md` | IN_PROGRESS — new-v2 NPC and actor positive facts replay; semantic/source approval open | agent | n/a |
 | [ ] | 05 | `05-ranking-oracles.md` | IN_PROGRESS — 49 new-v2 arithmetic matches/40 ownership refusals, separate 39 v1 matches; exact-cell/HPS policies open | agent | n/a |
