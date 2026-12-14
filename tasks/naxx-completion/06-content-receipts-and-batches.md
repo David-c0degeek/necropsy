@@ -45,7 +45,29 @@ and eligible recorded loadouts, rather than duplicating slot presentation.
 - [ ] Captain Hindsight review recorded
 - [ ] Verdict is `CLOSE`
 
-## Progress log
+## Batch pipeline for Naxx (2026-12-14)
+
+`scripts/check_raid_coverage.py --inventory --raid naxxramas`: 510 cells, 26
+IN_PROGRESS, 484 TODO, no problems. A cell is COMPLETE through a D036 batch
+(`scripts/raid_batch.py write SPEC`, docstring = contract). The batch needs:
+
+1. A **registered real actor source** per cell in `tests/golden/raids/coverage.json`
+   (archive, entries, provenance locator, report, fight, actor, partition). The
+   source is the configuration's captured subject in its Naxx production archive
+   (`tests/golden/raids/raw/naxx-production-2026*`); this is 03.5's intake
+   registration.
+2. **Fact cases** for that actor and fight in `tests/golden/raids/facts.json`
+   (DPS) or `healing-facts.json` (HPS), frozen by `scripts/fact_freeze.py` from
+   raw events only. This is 04.3.
+3. The cell's **ranking oracle**: the existing policy evidence
+   `tests/golden/raids/{dps,hps}-ranking-naxx-*.json` (05; 390 cells).
+4. One `render_parity` **receipt per capture** at HEAD, plus one sampled picture
+   that has been opened and read.
+5. The **content digest**: the 06.1 strategy rows, the boss facts and the policy.
+
+Scope: only the 390 cells with a policy. Cells without one stay TODO and are
+listed. Work one configuration (capture) at a time: register its sources, freeze
+its facts, write its receipt, then add it to the batch.
 
 2026-12-14 · 06.1 content review and promotion (owner delegated review,
 2026-12-14) · Claude reviewed all 48 distinct items of
