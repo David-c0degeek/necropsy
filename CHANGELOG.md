@@ -8,6 +8,11 @@ Development changes appear under **Unreleased** until built and published.
 
 ## Unreleased
 
+- Captures check each comparison or subject entry against its fight's encounter-All
+  events before using it. Cached streams of one fight can come from fetches days apart,
+  and Warcraft Logs can change event content (such as aura labels) without a new report
+  revision. A disagreeing entry now fails with a reason and the next candidate is tried;
+  before, the whole snapshot failed to read back and the capture runner stopped.
 - Development: a follow-up supplement archive (`necropsy.live-supplement`) can hold
   extra comparison candidates for one ranking cell. Its reader proves raw evidence like
   format 4 and binds every candidate to the saved leaderboard; snapshot readers refuse

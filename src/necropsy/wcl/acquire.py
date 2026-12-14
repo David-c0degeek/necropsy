@@ -66,6 +66,7 @@ from necropsy.wcl.derive import (
     DerivationUnsupported,
     project_pages,
     source_actor_ids,
+    stream_disagreement,
 )
 from necropsy.wcl.fetch import (
     REPORT_METADATA_QUERY,
@@ -668,7 +669,7 @@ class Run:
         entry.confirmed_pets = list(discovery.confirmed)
         targets = [("player", actor)] + [("pet", pid) for pid in entry.pet_ids]
         whole = None
-        whole_pages = None
+        whole_pages: Sequence[dict[str, Any]] | None = None
         if self.derive_targets:
             # The whole-fight scope comes first: every actor's target stream is taken
             # from it, and nothing is derived when it cannot be acquired.
@@ -678,6 +679,7 @@ class Run:
             whole_pages = stream.pages
             entry.encounter_streams.append(whole)
         player_events = []
+        fetched: list[tuple[str, int | None, str, list[dict[str, Any]]]] = []
         for role, actor_id in targets:
             for direction in ("source", "target"):
                 if whole is not None and direction == "target":
@@ -694,8 +696,9 @@ class Run:
                     source_known=entry.pets is not None,
                 )
                 entry.streams.append(record)
+                fetched.append((role, actor_id, direction, [e for p in data for e in p["data"]]))
                 if role == "player" and direction == "source":
-                    player_events = [e for p in data for e in p["data"]]
+                    player_events = fetched[-1][3]
         if any(e.get("sourceID") == actor for e in player_events) and not any(
             e.get("type") == "combatantinfo" and e.get("sourceID") == actor for e in player_events
         ):
@@ -710,8 +713,18 @@ class Run:
         if self.encounter_context:
             for role in ("critical",) if whole is not None else ("encounter", "critical"):
                 self.stage = f"{role} events for {where}"
-                record, _ = self._view(bundle, role, None, "all", whole, whole_pages)
+                record, pages = self._view(bundle, role, None, "all", whole, whole_pages)
                 entry.encounter_streams.append(record)
+                if role == "encounter":
+                    whole_pages = pages
+                else:
+                    fetched.append((role, None, "all", [e for p in pages for e in p["data"]]))
+            assert whole_pages is not None
+            # Cached streams of one fight may come from fetches days apart, and WCL can
+            # change event content (such as aura labels) without a new report revision.
+            reason = stream_disagreement((e for p in whole_pages for e in p["data"]), fetched)
+            if reason is not None:
+                raise InvalidResponse(f"{where}: {reason}")
         entry.status = "complete"
         entry.reason = None if entry.pets is not None else f"pets unknown: {entry.pets_reason}"
 

@@ -4,14 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import re
-from collections import Counter
 from typing import Any, Literal
 
 from pydantic import Field, ValidationError
 
 from necropsy.raids import ENCOUNTER_CONTEXT_PARTITIONS, ENCOUNTER_CONTEXT_ZONES
 from necropsy.snapshot.archive import VerifiedArchive
-from necropsy.snapshot.canonical import canonical_json
 from necropsy.snapshot.model import (
     ActorRole,
     Direction,
@@ -22,6 +20,7 @@ from necropsy.snapshot.model import (
     StreamStatus,
 )
 from necropsy.snapshot.v1 import MARKER, LiveProofs, LiveSnapshotFile, V1Snapshot, _Strict
+from necropsy.wcl.derive import stream_disagreement
 
 FORMAT = "necropsy-live-snapshot-v2"
 
@@ -160,25 +159,21 @@ class V2Snapshot(V1Snapshot):
                 r for r in refs if (r.report_code, r.fight_id) == (fight.reportID, fight.fightID)
             ]
             all_ref = next(r for r in scoped if r.role is ActorRole.ENCOUNTER)
-            all_events = self.read_stream(all_ref).events
-            complete = Counter(canonical_json(e) for e in all_events)
-            for ref in scoped:
-                if ref.role in {ActorRole.ENCOUNTER, ActorRole.PET_DISCOVERY}:
-                    continue
-                subset = Counter(canonical_json(e) for e in self.read_stream(ref).events)
-                if subset - complete:
-                    raise SnapshotError(
-                        "actor or critical events are not a subset of encounter data"
+            reason = stream_disagreement(
+                self.read_stream(all_ref).events,
+                (
+                    (
+                        ref.role.value,
+                        ref.actor_id,
+                        ref.direction.value,
+                        self.read_stream(ref).events,
                     )
-                if ref.role in {ActorRole.PLAYER, ActorRole.PET}:
-                    field = "sourceID" if ref.direction is Direction.SOURCE else "targetID"
-                    owned = Counter(
-                        canonical_json(e) for e in all_events if e.get(field) == ref.actor_id
-                    )
-                    if owned - subset:
-                        raise SnapshotError(
-                            "owned encounter events are missing from their actor direction stream"
-                        )
+                    for ref in scoped
+                    if ref.role not in {ActorRole.ENCOUNTER, ActorRole.PET_DISCOVERY}
+                ),
+            )
+            if reason is not None:
+                raise SnapshotError(reason)
 
     def _check_encounter_proof(self, proof: EncounterStream, names: list[str]) -> None:
         self._check_stream_identity(

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections import Counter
+from collections.abc import Iterable, Mapping
 from typing import Any
+
+from necropsy.snapshot.canonical import canonical_json
 
 TARGET_RULE = "target-equals-encounter-all-v1"
 SOURCE_RULE = "source-owned-encounter-all-v1"
@@ -117,3 +120,24 @@ def project_pages(
         ]
         output.append({"data": filtered, "nextPageTimestamp": page["nextPageTimestamp"]})
     return output
+
+
+def stream_disagreement(
+    whole: Iterable[Mapping[str, Any]],
+    streams: Iterable[tuple[str, int | None, str, Iterable[Mapping[str, Any]]]],
+) -> str | None:
+    """Why a fight's (role, actor, direction, events) streams contradict its encounter-All
+    events, or None when every stream is a sub-multiset and each player or pet direction
+    stream holds all of its owned events."""
+    all_events = list(whole)
+    complete = Counter(canonical_json(e) for e in all_events)
+    for role, actor_id, direction, events in streams:
+        subset = Counter(canonical_json(e) for e in events)
+        if subset - complete:
+            return "actor or critical events are not a subset of encounter data"
+        if role in {"player", "pet"}:
+            field = "sourceID" if direction == "source" else "targetID"
+            owned = Counter(canonical_json(e) for e in all_events if e.get(field) == actor_id)
+            if owned - subset:
+                return "owned encounter events are missing from their actor direction stream"
+    return None

@@ -103,10 +103,10 @@ class EncounterWcl(FakeWcl):
         )
 
 
-def _capture(root: Path, enabled: bool) -> Any:
+def _capture(root: Path, enabled: bool, wcl: type[EncounterWcl] = EncounterWcl) -> Any:
     root.mkdir()
     (root / "cache").mkdir()
-    fake = EncounterWcl([Player(f"Ally{i}") for i in range(5)], Player("Haplina"))
+    fake = wcl([Player(f"Ally{i}") for i in range(5)], Player("Haplina"))
     context = _context()
     assert context.partition is not None
     context = replace(
@@ -275,6 +275,35 @@ def test_encounter_context_reaches_normalized_events_both_pages_and_package(
     assert check_run(out, written.archive, written.entries, written.sha256, requested=(50669,))[
         "package_sha256"
     ]
+
+
+class RelabelledWcl(EncounterWcl):
+    """Ally1's actor streams carry aura labels that its encounter-All page does not:
+    WCL relabelled the aura between the two fetches without a new report revision."""
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        response = super().__call__(request)
+        body = json.loads(request.content)
+        variables = body["variables"]
+        if "NecropsyEvents" not in body["query"] or variables["code"] != "RAlly1":
+            return response
+        label = "Mana Regeneration" if variables.get("sourceID") else "Mageblood Elixir"
+        data = response.json()["data"]
+        for event in data["reportData"]["report"]["events"]["data"]:
+            if event["type"] == "combatantinfo":
+                event["auras"] = [{"ability": 24363, "name": label}]
+        return self._ok(data)
+
+
+def test_streams_from_different_wcl_generations_fail_only_their_entry(tmp_path: Path) -> None:
+    """A comparison whose actor stream contradicts the fight's encounter-All data is
+    dropped during acquisition, so the snapshot still reads back."""
+    written = _capture(tmp_path / "capture", True, RelabelledWcl)
+    with VerifiedArchive(written.archive) as archive:
+        reader = open_snapshot(archive)
+        assert reader.issues() == []
+        names = {r.actor_name for r in reader.expected_streams()}
+    assert "Ally1" not in names and {"Ally0", "Ally2", "Ally3"} <= names
 
 
 def test_default_acquisition_still_writes_only_v1_actor_streams(tmp_path: Path) -> None:
