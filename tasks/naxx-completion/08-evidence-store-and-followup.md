@@ -23,7 +23,7 @@ nas").
 | 08.4 | D023 slice A: `necropsy.live-supplement` kind, writer and strict reader built on 08.3; freezer supplement path | Refusal tests for every proof the CHALLENGE (mailbox 131) listed |
 | 08.5 | D023 slice B: orchestrator and CLI (`scripts/capture_supplement.py`; DONE 2026-12-14), fake WCL tests (moved rank, guardian refusal, minimum met, exhaustion, quota resume, generation mismatch, stale register) | Offline only |
 | 08.6 | D023 slice C: the detector reads a source plus its chain and recounts from bytes (DONE 2026-12-14) | Register replay unchanged without supplements |
-| 08.7 | Runner and queue integration, then the owner's spending ceiling | Separate checkpoint, after the campaign ends (~2026-12-30) |
+| 08.7 | Runner and queue integration under the owner's spending ceiling (recorded below) | Separate checkpoint, after the campaign ends (~2026-12-30); pilot first |
 
 ## Invariants
 
@@ -127,9 +127,27 @@ Two neutral hooks, no behaviour change:
   from the published bytes.
 - Gap: on fake WCL data the real freezer refuses (`wrong/private report`).
   Every admitted path is tested with a stubbed judgement.
-- Gap: no live run. Live use waits for 08.7 and the owner's ceiling.
+- Gap: no live run. Live use waits for 08.7 (ceiling decided, see below).
 - 08.6 should reuse `preflight`'s source and chain identity reading when it
   recounts.
+
+## 08.7 spending ceiling (owner decision, 2026-12-14)
+
+Per cell, the capture stops at the first limit reached:
+- **Target:** the minimum of 3 admitted same-faction comparisons. No capture beyond it.
+- **Captures started:** at most 2 × the cell's shortfall, capped at 6.
+- **Leaderboard rows examined:** at most the top 50.
+- A cell that reaches a cap before the target is recorded as exhausted. It is not retried.
+
+Rollout order:
+1. Pilot on 5–8 cells with mixed shortfalls, including HPS cells. Measure the
+   freezer admission rate of new captures and the WCL points per capture.
+2. Recalibrate the factor: more than 70% admitted, use 1.5×. Under 30%, stop and
+   find the refusal cause before spending more.
+3. Then run the rest, smallest shortfall first, in quota left after the campaign.
+
+Out of scope for this ceiling: the 7 DPS contradictions and the 10 HPS
+`kill: false` cells. More captures do not resolve them.
 
 ## 08.6 result (2026-12-14)
 
