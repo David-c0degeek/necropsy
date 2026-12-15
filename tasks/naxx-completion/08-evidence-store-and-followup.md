@@ -151,6 +151,15 @@ Out of scope for this ceiling: the 7 DPS contradictions and the 10 HPS
 
 ## 08.7 result (2026-12-14, code only; not deployed)
 
+- 2026-12-15: the three Horde Anub'Rekhan cells that report 3f2GVmrKdvBjzcNL
+  blocked (Warrior Protection, Warrior Fury, Shaman Restoration; 1, 0 and 0
+  admitted of 3) are among the 105 follow-ups. That report's rows stay refused
+  in the register because its archive has no `pets.json`, and supplements only
+  add new candidates. Since e4fd3b5 the analyzer also leaves the fight out of
+  pages (D038). The freezer has no clock check, so a supplement candidate from
+  another compressed fight could still count toward the minimum; the pages would
+  still leave it out.
+
 - Queue version 3 (`scripts/capture_runner.py`): follow-up entries
   (`"kind": "supplement"`) come after every capture entry. Each one carries
   `encounter_id`, `source_sha256`, `limit` and `rows_limit`; the queue carries
