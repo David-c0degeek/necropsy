@@ -18,6 +18,9 @@ Development changes appear under **Unreleased** until built and published.
   configuration, and 389 Naxx configuration and boss cells are verified complete.
 - Development: `scripts/raid_batch.py refresh` also accepts pages that differ
   from a receipt only in the version stamps of a newer release.
+- Windows setup and app updates started from a PowerShell 7 session (or a program
+  it launched) no longer stop at "Could not prepare the app runtime". Windows
+  PowerShell picked up PowerShell 7's archive module, which cannot unpack there.
 - The Hunter playbook now lists the boss's pinned encounter timings under *During
   the fight*, as the other classes' playbooks do. Before, only the report page
   showed them.

@@ -11,8 +11,11 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -lt 6) {
     # A PowerShell 7 parent can pass its module search path to Windows PowerShell.
-    # Load the host's own security module so Astral's policy check works there.
-    Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Security') -Force
+    # Load the host's own modules that setup uses: Astral's policy check needs the
+    # security module, and PowerShell 7's Expand-Archive fails on .NET Framework.
+    foreach ($module in 'Microsoft.PowerShell.Security', 'Microsoft.PowerShell.Archive') {
+        Import-Module (Join-Path $PSHOME "Modules\$module") -Force
+    }
 }
 $necropsyVersion = '0.8.0'
 $releaseBase = "https://github.com/David-c0degeek/necropsy/releases/download/v$necropsyVersion"
