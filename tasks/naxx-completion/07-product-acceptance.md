@@ -110,3 +110,30 @@ one-configuration samples, not all-class or physical-pagination acceptance.
 No draft strategy was activated; unknown ownership/faction remains explicit.
 Published assets are unchanged. Runtime smoke is complete;07 boxes, independent
 content review and owner acceptance remain open.
+
+2026-12-15 · Naxx controls (07.1) and visual sample (07.2) at 375fac7 ·
+Golden controls (Haplina, Druid and class replays, saved-output and legacy
+comparisons) pass: 2166 passed, 4 xfailed, eight workers. Acceptance: 1 passed.
+Browser suite: 96 passed, 1 failed. The failure was the mobile keyboard-jump
+focus check for one Priest Holy case ("inactive" focus on the During heading).
+The same test then passed 14 of 14 three times in a row, so it is recorded as an
+intermittent test, not a page defect. The jump handler focuses on a 0 ms timer,
+and the other 13 cases cover the same code path. The CI fast suite (package,
+distribution and release-bundle tests) passes in the gate: 3021 passed, 29 skipped.
+Intended page changes since 0.7.1 are the reviewed Naxx strategy rows (db47697)
+and the Hunter playbook timings and link spacing (c1c96f6). Both reach only
+format-2 Naxx captures, and the golden legacy controls stay byte-identical.
+
+Visual sample: one batched capture per class (all nine classes), both pages, at
+1440 and 390 px in dark and light themes, plus print media, with
+`visual_check.py --theme-storage necropsy:theme`. 90 screens, 0 findings (no
+overflow, past-edge elements, console errors or network requests). The author
+inspected mobile playbook and print report pictures for every class. No
+blocking defect. Three cosmetic nits, all older than this work, are deferred
+under D037: "1 uses" for a single use in the execution plan; an empty padded
+band above the first rule inside each collapsed context section; and print
+callout boxes that abut the next heading. Box 07.2's "findings fixed" covers
+blocking findings only.
+
+07.4 is delegated to Claude under the 2026-12-14 Endgame decision; acceptance
+rests on these controls and the release checks below.
