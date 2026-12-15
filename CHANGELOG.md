@@ -8,6 +8,16 @@ Development changes appear under **Unreleased** until built and published.
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-15
+
+- Naxxramas reports and playbooks for new captures give sourced encounter
+  guidance for all 15 bosses: 50 general and tank strategy items, each stating
+  only what its cited guide says. Tank items appear only for tank categories.
+  Pages from older Naxx captures are unchanged.
+- Development: Naxx DPS and HPS ranking policies cover every captured
+  configuration, and 389 Naxx configuration and boss cells are verified complete.
+- Development: `scripts/raid_batch.py refresh` also accepts pages that differ
+  from a receipt only in the version stamps of a newer release.
 - The Hunter playbook now lists the boss's pinned encounter timings under *During
   the fight*, as the other classes' playbooks do. Before, only the report page
   showed them.
@@ -54,7 +64,7 @@ Development changes appear under **Unreleased** until built and published.
   requested-stream path. Verified cached requests remain reusable.
 - These captures use snapshot format 4, with explicit parent hashes, ownership
   evidence and exact ordered projection checks. Readers and independent raw
-  verification/freezer tools support the new format; released 0.7.1 readers
+  verification/freezer tools support the new format; releases up to 0.7.1
   cannot open it. Existing formats remain readable. Request savings do not
   establish a reduction in billed points or elapsed capture time.
 - The ordered capture queue keeps Naxxramas ahead of AQ40, then BWL and MC,

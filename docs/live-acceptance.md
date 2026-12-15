@@ -129,9 +129,9 @@ the verified encounter-All pages when ownership and damage hit types support
 the versioned rules. Unsupported cases request the original scope. Previously
 verified requested cache entries remain reusable; corruption still stops the
 capture. The generated pages carry explicit parent/projection proofs in snapshot
-format 4, with no invented API identity or request cost. Readers released as
-0.7.1 cannot read format 4; use the matching updated reader for offline replay
-and raw verification. Existing formats remain readable. See the
+format 4, with no invented API identity or request cost. Releases up to
+0.7.1 cannot read format 4; use 0.8.0 or later for offline replay and raw
+verification. Existing formats remain readable. See the
 [event-stream evidence contract](evidence-model.md#captured-and-projected-event-streams).
 
 Secret scanning reports passed, findings, unavailable or failed. If gitleaks is

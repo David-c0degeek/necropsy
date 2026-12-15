@@ -381,8 +381,7 @@ preserves the previous archive. Other partitions keep actor-only collection.
 All four supported Era raids use the complete fight data for selected actor target observations.
 New captures also derive actor-source and critical-damage views when ownership
 and hit types support the rules, avoiding those separate event requests. These
-archives use format 4 and need the updated development reader; released 0.7.1
-readers refuse them. Unsupported scopes use the original request path, and
+archives use format 4 and need 0.8.0 or later; releases up to 0.7.1 refuse them. Unsupported scopes use the original request path, and
 verified cached requests remain reusable. Existing format 2 archives remain readable.
 Existing saved analyses can still be opened without new requests. Avoiding
 duplicate event requests does not guarantee a particular quota saving.
