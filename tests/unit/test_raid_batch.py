@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 import yaml
 
+from necropsy import __version__
 from scripts import raid_batch as rb
 
 HEAD = "raid,zone_id,encounter_id,boss,variant,class_id,class,category,metric,faction,"
@@ -69,7 +70,8 @@ def receipt(commit: str, archive_sha: str, entries_sha: str) -> dict[str, Any]:
         "archive": {"path": ARCHIVE_PATH.replace("/", "\\"), "sha256": archive_sha},
         "entries": {"path": ENTRIES_PATH.replace("/", "\\"), "sha256": entries_sha},
         "wheel": {
-            "payload": {"files": 3, "mismatched": [], "not_in_git": [], "missing_from_wheel": []}
+            "name": "necropsy-0.1.0-py3-none-any.whl",
+            "payload": {"files": 3, "mismatched": [], "not_in_git": [], "missing_from_wheel": []},
         },
         "source_equals_installed": True,
         "outputs": {
@@ -417,6 +419,32 @@ def test_refresh_reconfirms_an_engine_change_that_renders_the_same_pages(repo: P
     assert manifest["refreshed"] == manifest["attested_at"] == head != manifest["commit"]
     assert records[CELL]["references"]["batch"][0]["sha256"] == sha(repo, f"{rb.BATCHES}/b1.json")
     assert problems(repo, manifest, records) == problems(repo, manifest, records, OTHER) == []
+
+
+def test_refresh_accepts_pages_that_differ_only_in_the_release_version(repo: Path) -> None:
+    def pages(version: str) -> dict[str, bytes]:
+        analysis = f'{{"necropsy_version": "{version}"}}'.encode()
+        key = hashlib.sha256(analysis).hexdigest()
+        page = f"Necropsy {version} review key {key}, footer {key[:12]}".encode()
+        return {"analysis.json": analysis, "report.html": page, "playbook.html": page + b"!"}
+
+    work = json.loads((repo / "work/receipt.json").read_text(encoding="utf-8"))
+    for name, data in pages("0.1.0").items():
+        digest = hashlib.sha256(data).hexdigest()
+        work["outputs"][name] = {"source": digest, "installed": digest}
+    put(repo, "work/receipt.json", work)
+
+    def render(archive: Path, sha256: str, entries: Path, out: Path) -> None:
+        out.mkdir(parents=True)
+        for name, data in pages(__version__).items():
+            (out / name).write_bytes(data)
+
+    written(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "batch")
+    put(repo, "src/necropsy/engine.py", "VALUE = 2\n")
+    git(repo, "commit", "-qam", "engine change")
+    assert rb.refresh("b1", repo, render) == 0
 
 
 def test_refresh_refuses_changed_pages_content_or_a_dirty_package(repo: Path) -> None:

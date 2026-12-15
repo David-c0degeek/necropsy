@@ -41,7 +41,8 @@ manifest and sets the cells COMPLETE in coverage.json and the matrix.
 `refresh` moves a batch whose engine layer went stale to HEAD's engine without new
 receipts. It renders every capture again from the clean checkout. It proceeds
 only when each capture's analysis.json, report.html and playbook.html equal its
-receipt's bytes and no cell's content digest changed: the pages a receipt and
+receipt's bytes, apart from the version stamps and analysis digest a release
+changes, and no cell's content digest changed: the pages a receipt and
 its sampled picture attest are then exactly the pages HEAD produces. Any
 difference refuses, and the batch needs new receipts through `write`. Review of
 the batch (content diffs, receipt summaries, the register diff) stays a human
@@ -65,6 +66,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
+from necropsy import __version__
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:  # run as a script: make the sibling tools importable
@@ -549,6 +552,37 @@ def render_source(archive: Path, sha256: str, entries: Path, out: Path) -> None:
     )
 
 
+def restamped(outputs: dict[str, bytes], receipt: dict[str, Any]) -> dict[str, bytes]:
+    """OUTPUTS as the release that rendered RECEIPT stamps them.
+
+    A release changes only the version stamps (each page's generator meta and footer,
+    `necropsy_version` in analysis.json) and, through analysis.json's bytes, the
+    analysis digest that keys each page's review marks. analysis.json is still
+    compared, so swapping its digest hides no content change.
+    """
+    version = receipt["wheel"]["name"].split("-")[1]
+    analysis = outputs["analysis.json"].replace(
+        f'"necropsy_version": "{__version__}"'.encode(), f'"necropsy_version": "{version}"'.encode()
+    )
+    digest, attested = (
+        sha256_bytes(outputs["analysis.json"]),
+        receipt["outputs"]["analysis.json"]["source"],
+    )
+    # The footer shows the digest's first 12 characters; swap the full digest first.
+    swaps = [
+        (f"Necropsy {__version__}", f"Necropsy {version}"),
+        (digest, attested),
+        (digest[:12], attested[:12]),
+    ]
+    pages = {}
+    for name, data in outputs.items():
+        if name != "analysis.json":
+            for old, new in swaps:
+                data = data.replace(old.encode(), new.encode())
+        pages[name] = data
+    return {**pages, "analysis.json": analysis}
+
+
 def refresh(name: str, root: Path = ROOT, render: Render = render_source) -> int:
     """Re-confirm one batch at HEAD's engine; nothing changes unless every capture matches."""
     if _git(root, "status", "--porcelain", "--", PACKAGE).strip():
@@ -570,10 +604,9 @@ def refresh(name: str, root: Path = ROOT, render: Render = render_source) -> int
                 root / capture["entries"]["path"],
                 out,
             )
+            pages = restamped({n: (out / n).read_bytes() for n in RENDERED}, receipt)
             changed = [
-                n
-                for n in RENDERED
-                if sha256_bytes((out / n).read_bytes()) != receipt["outputs"][n]["source"]
+                n for n in RENDERED if sha256_bytes(pages[n]) != receipt["outputs"][n]["source"]
             ]
         if changed:
             raise ValueError(
