@@ -51,9 +51,10 @@ def build(out: Path, desktop_bundles: Path | None = None, *, require_all: bool =
     if require_all and available != native_names:
         raise ValueError(f"Missing desktop packages: {sorted(native_names - available)}")
     assets = [out / name for name in sorted(expected | available | {"install.ps1", "install.sh"})]
-    (out / "SHA256SUMS").write_text(
-        "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in assets),
-        encoding="utf-8",
+    (out / "SHA256SUMS").write_bytes(
+        "".join(
+            f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in assets
+        ).encode()
     )
     print(f"Release bundle ready: {out}")
 

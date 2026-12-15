@@ -21,6 +21,8 @@ Development changes appear under **Unreleased** until built and published.
 - Windows setup and app updates started from a PowerShell 7 session (or a program
   it launched) no longer stop at "Could not prepare the app runtime". Windows
   PowerShell picked up PowerShell 7's archive module, which cannot unpack there.
+- Development: `scripts/build_release.py` writes `SHA256SUMS` with LF line endings
+  on Windows too, so `sha256sum -c` accepts a bundle assembled there.
 - The Hunter playbook now lists the boss's pinned encounter timings under *During
   the fight*, as the other classes' playbooks do. Before, only the report page
   showed them.

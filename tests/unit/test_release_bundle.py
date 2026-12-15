@@ -31,7 +31,9 @@ def test_release_installers_have_unix_line_endings(
         (out / name).write_bytes(b"package fixture")
     monkeypatch.setattr(subprocess, "run", lambda *args, **kwargs: None)
     build_release.build(out)
-    manifest = (out / "SHA256SUMS").read_text(encoding="utf-8")
+    # read_bytes: `sha256sum -c` rejects a manifest with CRLF line endings.
+    manifest = (out / "SHA256SUMS").read_bytes().decode("utf-8")
+    assert "\r" not in manifest
     for name, content in scripts.items():
         actual = (out / name).read_bytes()
         assert actual == content.encode()
