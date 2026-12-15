@@ -24,3 +24,7 @@ Per-plan run notes, added as they happen. Lasting lessons migrate to `tasks/less
 - 2026-12-14 · 06 · Run the raid inventory for every raid after changing a shared fact register. The gate does not run it, and whole-file pins in `coverage.json` break when cases are added.
 - 2026-12-14 · 06 · Open the sampled pictures with a domain eye, not only for layout. A legible page showed a 191-cast ten-second opener; ranking arithmetic and stream proofs do not test physical plausibility.
 - 2026-12-14 · 06 · Keep plan references out of commit messages, even data commits (3602cc5 names "subject 06").
+- 2026-12-15 · 07 · After each push, read the result of every workflow, not only CI. The Windows desktop job was red for a month because the local gate passed and nobody read the packaging run.
+- 2026-12-15 · 07 · A version stamp is part of every rendered page and of the analysis digest that keys review marks. Any receipt comparison across releases must restamp, or a release alone looks like a content change.
+- 2026-12-15 · 07 · Test line-ending-sensitive artifacts by their bytes. read_text hides CRLF on Windows.
+- 2026-12-15 · 07 · A diagnostic workflow on a throwaway branch is a cheap way to see an error a CI-only script swallows. Delete the branch afterwards.

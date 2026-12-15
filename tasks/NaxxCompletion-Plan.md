@@ -1,6 +1,6 @@
 # NaxxCompletion-Plan.md — Complete Classic Era Naxxramas for every class, spec and faction
 
-> **Status: IN_PROGRESS — subjects 00–01 complete; eight exact-cell DPS policies recorded; v3 target derivation verified in code; shared quota fix prepared; release/image rollout pending; local inference off.** Created 2026-10-21.
+> **Status: IN_PROGRESS — subjects 00, 01, 02, 06 and 07 done; 0.8.0 released 2026-12-15 with 389 of 510 Naxx cells COMPLETE; open: 03 capture campaign (ends ~2026-12-30), 04.2–04.4 where needed, 05, 08.7 follow-up and Tower image swap.** Created 2026-10-21.
 > **Purpose.** Bring Naxxramas (zone 2006, 15 bosses) to the layer-based
 > completion bar that the parked raid work reached for Molten Core: every legal
 > boss × configuration cell COMPLETE with real actor evidence, raw-first
@@ -194,7 +194,7 @@ with a source.
 | [ ] | 04 | `04-boss-research-and-raw-facts.md` | IN_PROGRESS — new-v2 NPC and actor positive facts replay; semantic/source approval open | agent | n/a |
 | [ ] | 05 | `05-ranking-oracles.md` | IN_PROGRESS — 49 new-v2 arithmetic matches/40 ownership refusals, separate 39 v1 matches; exact-cell/HPS policies open | agent | n/a |
 | [x] | 06 | `06-content-receipts-and-batches.md` | DONE — closed 2026-12-15: 389 Naxx cells COMPLETE in 34 batches; Captain Hindsight CLOSE | agent (owner delegated) | n/a |
-| [ ] | 07 | `07-product-acceptance.md` | IN_PROGRESS — 07.1 controls and 07.2 nine-class visual sample pass (2026-12-15); 0.8.0 candidate building | agent; product-owner (delegated) | yes |
+| [x] | 07 | `07-product-acceptance.md` | DONE — closed 2026-12-15: 0.8.0 published and verified; acceptance delegated; Tower image swap in 08.7 | agent; product-owner (delegated) | yes |
 
 
 ## Endgame (2026-12-14)

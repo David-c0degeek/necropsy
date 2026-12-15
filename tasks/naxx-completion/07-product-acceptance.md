@@ -26,15 +26,15 @@ published 0.6.0 release is the acquisition baseline, not proof that unfinished
 Naxx content is accepted. Do not recut it or publish a new release early.
 
 ## Boxes
-- [ ] **07.1** (agent) Naxx controls: legacy/live/saved replays, both pages, package; intended changes listed and reviewed.
-- [ ] **07.2** (agent) Visual review at desktop, mobile and print for a sample of every class; findings fixed.
-- [ ] **07.3** (agent) Release candidate built from the reviewed commit; installed replay outside the checkout.
-- [ ] **07.4** (product-owner) Product acceptance of Naxx completion. Mirrored.
-- [ ] **07.5** (agent) Publish the release after acceptance; Tower image updated if still capturing.
+- [x] **07.1** (agent) Naxx controls: legacy/live/saved replays, both pages, package; intended changes listed and reviewed. — 2026-12-15: golden 2166 passed/4 xfailed, acceptance 1, browser 96 + 1 intermittent focus check (42 reruns pass), CI fast 3021; intended changes are db47697 and c1c96f6 (format-2 Naxx only).
+- [x] **07.2** (agent) Visual review at desktop, mobile and print for a sample of every class; findings fixed. — 2026-12-15: nine classes, 90 screens, 0 findings; three older cosmetic nits deferred (D037).
+- [x] **07.3** (agent) Release candidate built from the reviewed commit; installed replay outside the checkout. — 2026-12-15: candidate 49d945f; see research/release-0.8.0-20261215.md.
+- [x] **07.4** (product-owner) Product acceptance of Naxx completion. Mirrored. — 2026-12-15: accepted by Claude under the owner's 2026-12-14 delegation, on the 07.1–07.3 evidence. Scope: the 389 COMPLETE cells; 121 cells stay OPEN and listed (06; 08.7 follow-up).
+- [x] **07.5** (agent) Publish the release after acceptance; Tower image updated if still capturing. — 2026-12-15: v0.8.0 published and verified. Tower image swap deferred to the end of the campaign in 08.7 (D037).
 
 ## Hindsight checkpoint
-- [ ] Captain Hindsight review recorded
-- [ ] Verdict is `CLOSE`
+- [x] Captain Hindsight review recorded — 2026-12-15. Keep: the golden, browser and acceptance controls; the nine-class visual sample; and an exact-SHA candidate checked byte for byte from CI artifacts to fresh public downloads. Fixed before closing: Windows setup's archive module (CH-MISS-5), CRLF `SHA256SUMS` (CH-MISS-6), and `refresh` across releases (9956129). Recorded: D037; PM-1 Prevented, PM-2 Inconclusive; CH-MISS-5 and CH-MISS-6; four lessons. Risk: one intermittent browser focus check (1 in 43 runs); three cosmetic nits deferred; the Tower image swap waits for 08.7; 121 cells stay OPEN. A pushed commit message (db47697) names "06.1"; it cannot be changed without rewriting history.
+- [x] Verdict is `CLOSE`
 
 ## Progress log
 
@@ -137,3 +137,15 @@ blocking findings only.
 
 07.4 is delegated to Claude under the 2026-12-14 Endgame decision; acceptance
 rests on these controls and the release checks below.
+
+2026-12-15 · Release 0.8.0 (07.3–07.5) · The candidate needed two
+release-tooling fixes, both found only while preparing the release. The Windows
+desktop job had been red since 2026-11-13: Windows PowerShell inherited
+PowerShell 7's archive module and could not unpack uv. And `SHA256SUMS`
+assembled on Windows had CRLF line endings. Both are fixed, with a regression
+test for the second. The exact-SHA CI and desktop runs pass on every OS and
+platform. The local bundle matches CI's shared assets byte for byte. Bootstrap
+and distribution checks pass on Windows, and two real Naxx captures replay
+byte-identically from the installed wheel outside the checkout. Published
+2026-12-15T12:19:22Z and verified by fresh unauthenticated download. Details:
+`research/release-0.8.0-20261215.md`. Tower keeps its image until 08.7 (D037).
