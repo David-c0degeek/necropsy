@@ -105,7 +105,8 @@ def execution(
         ):
             lines.append(
                 line(
-                    f"{label}: {number(row['counts'][side])} uses · "
+                    f"{label}: {number(row['counts'][side])} "
+                    f"use{'' if row['counts'][side] == 1 else 's'} · "
                     f"{number(row['per_minute'][side], 2)} uses/min · "
                     f"first use {_first(entry, key, name)}.",
                     f"{kind}. "

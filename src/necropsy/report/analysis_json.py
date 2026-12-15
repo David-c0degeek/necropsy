@@ -24,6 +24,7 @@ from necropsy.analysis.benchmark import (
     baseline,
     best_entry,
     hunter_pet_dps,
+    implausible_fights,
     load_bosses,
     membership,
     raid_speed,
@@ -754,6 +755,11 @@ def build_document(
             "Target exclusions and encounter-specific guidance remain unvalidated."
         )
     boss_data = load_bosses(con, GAME, zone, role_overrides)
+    limitations.extend(
+        f"Comparison fight {code} #{fight} is left out: one player recorded {rate:.1f} "
+        "casts per second, which no real fight reaches, so its clock is not credible."
+        for (code, fight), rate in sorted(implausible_fights(con).items())
+    )
     if meta[9] != 3:
         from functools import partial
 

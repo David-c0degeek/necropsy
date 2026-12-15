@@ -8,6 +8,12 @@ Development changes appear under **Unreleased** until built and published.
 
 ## Unreleased
 
+- A comparison fight whose recorded clock is not credible (one player above six
+  casts per second over the whole fight) is left out of cohorts, medians and the
+  ranking reference, and the report says which fight and why.
+- Reports say "1 use" instead of "1 uses", drop the empty band above a collapsed
+  first context section, and keep printed callouts clear of the next heading.
+
 ## 0.8.0 - 2026-12-15
 
 - Naxxramas reports and playbooks for new captures give sourced encounter

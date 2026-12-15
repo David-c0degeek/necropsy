@@ -8,7 +8,7 @@ from typing import Any
 
 import duckdb
 
-from necropsy.analysis.benchmark import BossData
+from necropsy.analysis.benchmark import BossData, implausible_fights
 from necropsy.analysis.class_catalog import CLASS_NAMES
 from necropsy.analysis.evidence import EvidenceRef, observed
 from necropsy.analysis.roles import ranking_policy
@@ -26,7 +26,9 @@ def top_metadata(
     faction: str | None = None,
     class_id: int = 2,
 ) -> dict[str, Any] | None:
-    """A saved first leaderboard row is a category score, never a proven duty."""
+    """A saved first leaderboard row is a category score, never a proven duty.
+
+    Rows from implausible_fights are skipped, so the next row is the reference."""
     if category is None or acquisition is None:
         return None
     policy = ranking_policy(class_id, category, metric)
@@ -57,10 +59,13 @@ def top_metadata(
         return None
     selected = None
     faction_evidence = None
+    implausible = implausible_fights(con)
     for source, raw, index in rows:
         row = json.loads(raw) if isinstance(raw, str) else raw
         proof = guild_faction(row)
         report = row.get("report") or {}
+        if (report.get("code"), report.get("fightID")) in implausible:
+            continue
         observed_entry = next(
             (
                 e

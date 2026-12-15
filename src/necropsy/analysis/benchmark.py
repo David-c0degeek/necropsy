@@ -237,15 +237,61 @@ def analyze_entry(
     )
 
 
+IMPLAUSIBLE_CAST_RATE = 6.0
+"""Casts per second by one player, over a whole fight, that no real fight reaches.
+
+The global cooldown limits a player to about one cast per second plus a few
+abilities off the cooldown; across 2,072 recorded Era kills the highest rate is
+3.24. A fight above this limit has a compressed clock (one recorded 15.5 s
+Anub'Rekhan kill shows 13.1 casts per second), so its durations, rates and openers
+are all wrong."""
+
+
+def implausible_fights(con: duckdb.DuckDBPyConnection) -> dict[tuple[str, int], float]:
+    """Comparison fights whose busiest player records more than IMPLAUSIBLE_CAST_RATE
+    casts per second, with that rate. The subject's own fight is never listed."""
+    rows = con.execute(
+        """
+        WITH casts AS (
+            SELECT e.report_code, e.fight_id, e.source_id,
+                   count(DISTINCT (e.event_uid, e.copy_index)) AS n
+            FROM events e
+            JOIN actors a ON a.report_code = e.report_code AND a.actor_id = e.source_id
+            WHERE e.type = 'cast' AND a.type = 'Player'
+            GROUP BY ALL
+        )
+        SELECT c.report_code, c.fight_id, max(c.n * 1000.0 / (f.end_time - f.start_time))
+        FROM casts c
+        JOIN fights f ON f.report_code = c.report_code AND f.fight_id = c.fight_id
+        WHERE f.end_time > f.start_time
+          AND EXISTS (SELECT 1 FROM benchmark_participants p
+                      WHERE p.report_code = c.report_code AND p.fight_id = c.fight_id
+                        AND p.kind = 'top')
+          AND NOT EXISTS (SELECT 1 FROM benchmark_participants p
+                          WHERE p.report_code = c.report_code AND p.fight_id = c.fight_id
+                            AND p.kind = 'you')
+        GROUP BY c.report_code, c.fight_id
+        HAVING max(c.n * 1000.0 / (f.end_time - f.start_time)) > ?
+        """,
+        [IMPLAUSIBLE_CAST_RATE],
+    ).fetchall()
+    return {(code, int(fight)): float(rate) for code, fight, rate in rows}
+
+
 def load_bosses(
     con: duckdb.DuckDBPyConnection,
     game: str,
     zone: str,
     role_overrides: dict[tuple[str, int], RoleOverride] | None = None,
 ) -> list[BossData]:
+    """Every boss with its subject and comparison entries. Entries from
+    implausible_fights are left out of the comparisons."""
     overrides = role_overrides or {}
     by_encounter: dict[int, list[ParticipantFight]] = {}
-    participants = participant_fights(con)
+    implausible = implausible_fights(con)
+    participants = [
+        p for p in participant_fights(con) if (p.report_code, p.fight_id) not in implausible
+    ]
     subject_keys = {(p.report_code, p.fight_id) for p in participants if p.kind == "you"}
     if set(overrides) - subject_keys:
         raise ValueError("role overrides must identify acquired subject fights")

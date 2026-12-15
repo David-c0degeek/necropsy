@@ -42,3 +42,11 @@ def test_incomplete_actor_stream_does_not_claim_a_first_use_or_zero() -> None:
     partial["ability_use"]["value"] = None
     action = next(r for r in execution(partial, _entry(), "druid") if r["label"] == "Healing Touch")
     assert "Unknown uses · Unknown uses/min · first use Unknown" in action["lines"][0]["text"]
+
+
+def test_a_single_use_reads_as_one_use() -> None:
+    once = deepcopy(_entry())
+    once["ability_use"]["value"] = {"Healing Touch": 1}
+    action = next(r for r in execution(once, _entry(), "druid") if r["label"] == "Healing Touch")
+    assert "You: 1 use · " in action["lines"][0]["text"]
+    assert "Faction leader: 2 uses · " in action["lines"][1]["text"]

@@ -173,6 +173,7 @@ h1, h2, h3, .brand, .sidenav a > span:first-child, .picker a, .finding, .kv dd, 
 .limitations { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; padding-left: 1.1rem; }
 
 details { border-top: 1px solid var(--line); margin: 14px 0 0; padding-top: 12px; }
+.global > details:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
 details > summary { cursor: pointer; padding: 0; min-height: 44px; display: list-item; font-weight: 600; }
 details > div { padding: 6px 0 0; }
 .ev-part { border-top: 1px dashed var(--line); padding-top: 0.6rem; margin-top: 0.6rem; }
@@ -228,7 +229,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .plan-lines p { margin: 0 0 9px; }
 .plan-lines p:last-child { margin-bottom: 0; }
 .plan-lines .why { font-size: 12px; }
-.warnings { margin-top: 12px; }
+.warnings { margin: 12px 0 20px; }
 .grid.two > .dont { border-left: 3px solid var(--rose); }
 .grid.two > .ask { border-left: 3px solid var(--amber); }
 .warnings p:last-child { margin-bottom: 0; }
