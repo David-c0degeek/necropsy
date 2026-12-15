@@ -28,3 +28,4 @@ Per-plan run notes, added as they happen. Lasting lessons migrate to `tasks/less
 - 2026-12-15 · 07 · A version stamp is part of every rendered page and of the analysis digest that keys review marks. Any receipt comparison across releases must restamp, or a release alone looks like a content change.
 - 2026-12-15 · 07 · Test line-ending-sensitive artifacts by their bytes. read_text hides CRLF on Windows.
 - 2026-12-15 · 07 · A diagnostic workflow on a throwaway branch is a cheap way to see an error a CI-only script swallows. Delete the branch afterwards.
+- 2026-12-15 · A per-actor plausibility check misses a compressed clock when the slowest actor still looks normal (a resto shaman at 2.85 casts/s in a fight where warriors show 13.1). Judge time-base plausibility per fight, over the busiest player of the whole encounter.

@@ -149,3 +149,12 @@ and distribution checks pass on Windows, and two real Naxx captures replay
 byte-identically from the installed wheel outside the checkout. Published
 2026-12-15T12:19:22Z and verified by fresh unauthenticated download. Details:
 `research/release-0.8.0-20261215.md`. Tower keeps its image until 08.7 (D037).
+
+2026-12-15 · Post-release fixes re-attested · e4fd3b5 leaves out comparison
+fights with an implausible clock (D038) and fixes the three cosmetic page nits
+deferred in D037. All 38 captures (34 Naxx, 4 MC) have new render_parity
+receipts at e4fd3b5 and one opened picture each; all 35 batches were rewritten.
+`check_raid_coverage --inventory --raid naxxramas` (full and `--staged`): 510
+cells, 389 COMPLETE, no problems; `--raid mc`: no problems. In the Fury and
+Protection Horde Anub'Rekhan pages the 15.46 s fight no longer supplies the
+opener or the rank-one reference. The 7 unexplained DPS rows stay refused.
