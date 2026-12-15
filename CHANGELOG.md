@@ -13,6 +13,9 @@ Development changes appear under **Unreleased** until built and published.
   showed them.
 - A source link placed directly after a line's text is now separated from it by a
   space.
+- Development: `scripts/raid_batch.py refresh BATCH` re-confirms a batch after a
+  code change without new receipts when every capture still renders to its
+  receipt's exact pages. Otherwise it refuses, and the batch needs new receipts.
 - Development: `scripts/check_raid_coverage.py` audits cells grouped by their
   source archive, so its bounded archive cache is reused. A full Naxx inventory
   with 389 COMPLETE cells takes about an hour instead of several.

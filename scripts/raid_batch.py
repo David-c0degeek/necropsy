@@ -1,6 +1,7 @@
 """Write and verify layer-based raid completion batches (D036).
 
 Usage: uv run python scripts/raid_batch.py write SPEC
+       uv run python scripts/raid_batch.py refresh BATCH
        uv run python scripts/raid_batch.py digests CELL_ID [--rev REV]
 
 A cell is COMPLETE when four layers are green, and a batch manifest
@@ -35,7 +36,14 @@ A spec (JSON) names what the batch claims; everything else is derived:
 engine or content digests differ from HEAD's, a cell whose registered actor
 source is not that capture's, and a cell without its fact cases or ranking
 oracle. It copies each receipt to tests/golden/raids/receipts/, writes the
-manifest and sets the cells COMPLETE in coverage.json and the matrix. Review of
+manifest and sets the cells COMPLETE in coverage.json and the matrix.
+
+`refresh` moves a batch whose engine layer went stale to HEAD's engine without new
+receipts. It renders every capture again from the clean checkout. It proceeds
+only when each capture's analysis.json, report.html and playbook.html equal its
+receipt's bytes and no cell's content digest changed: the pages a receipt and
+its sampled picture attest are then exactly the pages HEAD produces. Any
+difference refuses, and the batch needs new receipts through `write`. Review of
 the batch (content diffs, receipt summaries, the register diff) stays a human
 and navigator step; this script only makes the claim mechanical and checkable.
 """
@@ -51,6 +59,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -524,17 +533,92 @@ def _publish(
     (root / MATRIX).write_bytes(out.getvalue().encode("utf-8"))
 
 
+RENDERED = ("analysis.json", "report.html", "playbook.html")
+Render = Callable[[Path, str, Path, Path], None]
+
+
+def render_source(archive: Path, sha256: str, entries: Path, out: Path) -> None:
+    subprocess.run(
+        [
+            *("uv", "run", "--frozen", "necropsy", "offline", str(archive)),
+            *("--sha256", sha256, "--entries", str(entries), "--out", str(out)),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    )
+
+
+def refresh(name: str, root: Path = ROOT, render: Render = render_source) -> int:
+    """Re-confirm one batch at HEAD's engine; nothing changes unless every capture matches."""
+    if _git(root, "status", "--porcelain", "--", PACKAGE).strip():
+        raise ValueError(f"{PACKAGE} differs from HEAD; commit before refreshing a batch")
+    head = _git(root, "rev-parse", "HEAD").strip()
+    path = f"{BATCHES}/{name}.json"
+    manifest = json.loads((root / path).read_text(encoding="utf-8"))
+    here = Tree(root)
+    for cell_id, cell in manifest["cells"].items():
+        if cell["content"] != content_digest(here, cell_id):
+            raise ValueError(f"{cell_id}: content changed; write the batch with a new receipt")
+    for capture_id, capture in manifest["captures"].items():
+        receipt = json.loads((root / capture["receipt"]["path"]).read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            render(
+                root / capture["archive"]["path"],
+                capture["archive"]["sha256"],
+                root / capture["entries"]["path"],
+                out,
+            )
+            changed = [
+                n
+                for n in RENDERED
+                if sha256_bytes((out / n).read_bytes()) != receipt["outputs"][n]["source"]
+            ]
+        if changed:
+            raise ValueError(
+                f"{capture_id}: {', '.join(changed)} differ from the receipt; "
+                "write the batch with a new receipt"
+            )
+    manifest["engine"] = {raid: engine_digest(here, raid) for raid in manifest["engine"]}
+    manifest["attested_at"] = head
+    manifest["refreshed"] = head
+    coverage = json.loads((root / COVERAGE).read_text(encoding="utf-8"))
+    records = {r["cell_id"]: r for r in coverage["records"]}
+    for cell_id in manifest["cells"]:
+        problems = manifest_problems(
+            root, manifest, cell_id, records[cell_id]["real_actor_source"], here
+        )
+        if problems:
+            raise ValueError(f"{cell_id}: {'; '.join(problems)}")
+    data = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    for cell_id in manifest["cells"]:
+        for ref in records[cell_id]["references"]["batch"]:
+            if ref["path"] == path:
+                ref["sha256"] = sha256_bytes(data)
+    (root / path).write_bytes(data)
+    (root / COVERAGE).write_bytes(
+        (json.dumps(coverage, indent=2, ensure_ascii=False) + "\n").encode()
+    )
+    print(f"{name}: {len(manifest['cells'])} cells re-confirmed at {head[:12]}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     w = sub.add_parser("write")
     w.add_argument("spec", type=Path)
+    r = sub.add_parser("refresh")
+    r.add_argument("batch")
     d = sub.add_parser("digests")
     d.add_argument("cell_id")
     d.add_argument("--rev")
     args = parser.parse_args(argv)
     if args.command == "write":
         return write(json.loads(args.spec.read_text(encoding="utf-8")))
+    if args.command == "refresh":
+        return refresh(args.batch)
     tree = Tree(ROOT, args.rev)
     raid = cell_scope(args.cell_id)[0]
     print(

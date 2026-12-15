@@ -377,6 +377,71 @@ def test_changed_manifest_bytes_fail_the_register(
     ]
 
 
+def rendered(repo: Path, pages: bytes = b"page") -> rb.Render:
+    """A batch over a receipt whose outputs are `pages`, and a renderer producing `pages`."""
+    work = json.loads((repo / "work/receipt.json").read_text(encoding="utf-8"))
+    digest = hashlib.sha256(pages).hexdigest()
+    for name in rb.RENDERED:
+        work["outputs"][name] = {"source": digest, "installed": digest}
+    put(repo, "work/receipt.json", work)
+
+    def render(archive: Path, sha256: str, entries: Path, out: Path) -> None:
+        assert (archive.read_bytes(), entries.read_bytes()) == (b"archive", b"entries")
+        out.mkdir(parents=True)
+        for name in rb.RENDERED:
+            (out / name).write_bytes(pages)
+
+    return render
+
+
+def test_refresh_reconfirms_an_engine_change_that_renders_the_same_pages(repo: Path) -> None:
+    render = rendered(repo)
+    written(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "batch")
+    put(repo, "src/necropsy/engine.py", "VALUE = 2\n")
+    git(repo, "commit", "-qam", "engine change")
+    manifest = json.loads((repo / rb.BATCHES / "b1.json").read_text(encoding="utf-8"))
+    records = {
+        r["cell_id"]: r
+        for r in json.loads((repo / rb.COVERAGE).read_text(encoding="utf-8"))["records"]
+    }
+    assert "stale engine verification: re-attest the batch" in problems(repo, manifest, records)
+    assert rb.refresh("b1", repo, render) == 0
+    manifest = json.loads((repo / rb.BATCHES / "b1.json").read_text(encoding="utf-8"))
+    records = {
+        r["cell_id"]: r
+        for r in json.loads((repo / rb.COVERAGE).read_text(encoding="utf-8"))["records"]
+    }
+    head = git(repo, "rev-parse", "HEAD")
+    assert manifest["refreshed"] == manifest["attested_at"] == head != manifest["commit"]
+    assert records[CELL]["references"]["batch"][0]["sha256"] == sha(repo, f"{rb.BATCHES}/b1.json")
+    assert problems(repo, manifest, records) == problems(repo, manifest, records, OTHER) == []
+
+
+def test_refresh_refuses_changed_pages_content_or_a_dirty_package(repo: Path) -> None:
+    rendered(repo)
+    written(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "batch")
+    put(repo, "src/necropsy/engine.py", "VALUE = 2\n")
+    git(repo, "commit", "-qam", "engine change")
+    files = [repo / rb.BATCHES / "b1.json", repo / rb.COVERAGE]
+    before = [f.read_bytes() for f in files]
+    with pytest.raises(ValueError, match="differ from the receipt"):
+        rb.refresh("b1", repo, rendered(repo, b"other"))
+    guidance = repo / "src/necropsy/rules/classic_era/zones/mc_guidance.yaml"
+    guidance.write_text(
+        guidance.read_text(encoding="utf-8").replace("one", "uno"), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="differs from HEAD"):
+        rb.refresh("b1", repo, rendered(repo))
+    git(repo, "commit", "-qam", "content change")
+    with pytest.raises(ValueError, match="content changed"):
+        rb.refresh("b1", repo, rendered(repo))
+    assert [f.read_bytes() for f in files] == before
+
+
 def test_a_receipt_from_an_equivalent_earlier_commit_is_reused(repo: Path) -> None:
     put(repo, "src/necropsy/rules/classic_era/zones/bwl.yaml", "rule: bwl\n")
     git(repo, "add", "-A")
