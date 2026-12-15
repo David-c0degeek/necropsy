@@ -13,6 +13,9 @@ Development changes appear under **Unreleased** until built and published.
   showed them.
 - A source link placed directly after a line's text is now separated from it by a
   space.
+- Development: `scripts/check_raid_coverage.py` audits cells grouped by their
+  source archive, so its bounded archive cache is reused. A full Naxx inventory
+  with 389 COMPLETE cells takes about an hour instead of several.
 - Development: `scripts/capture_supplement.py` captures a follow-up supplement for
   one register cell. It refuses a stale or unneeded register before any request.
   It finds players already captured by name and realm, not by their old rank. It

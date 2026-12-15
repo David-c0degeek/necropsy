@@ -37,13 +37,13 @@ and eligible recorded loadouts, rather than duplicating slot presentation.
 
 ## Boxes
 - [x] **06.1** (agent) Content per boss, all classes at once: drafts by work order from 04.1 excerpts, lint-clean, Claude-verified against excerpts, then one content review per boss group.
-- [ ] **06.2** (agent) Class notes and loadout rows for any class or spec that lacks them on Naxx.
-- [ ] **06.3** (agent) Receipts for every capture at the batch commit; one sampled picture per capture inspected.
-- [ ] **06.4** (agent) Batches per configuration group; `raid_batch write`, `check_raid_coverage --inventory --staged`, gate, pair review, push. Record elapsed time per batch.
+- [x] **06.2** (agent) Class notes and loadout rows for any class or spec that lacks them on Naxx. — 2026-12-14: none lacks them. All 34 configurations render their loadout rows, and missing data shows an explicit Unknown (seen in the sampled pictures). Class notes exist where a source supports them (healer notes). Every receipt finds all expected class-note texts. No new note was written.
+- [x] **06.3** (agent) Receipts for every capture at the batch commit; one sampled picture per capture inspected. — 2026-12-14: 34 Naxx + 4 MC receipts at c1c96f6, all clean; one picture per capture opened and read.
+- [x] **06.4** (agent) Batches per configuration group; `raid_batch write`, `check_raid_coverage --inventory --staged`, gate, pair review, push. Record elapsed time per batch. — 2026-12-14: 34 batches, 389 cells. Per configuration: a receipt takes about 8 min (three in parallel), `raid_batch write` about 40 s. The full Naxx inventory takes about 1 h. Pair review is replaced by Claude's own review (owner delegation, 2026-12-14).
 
 ## Hindsight checkpoint
-- [ ] Captain Hindsight review recorded
-- [ ] Verdict is `CLOSE`
+- [x] Captain Hindsight review recorded — 2026-12-15. Keep: raw-only fact cases checked by an independent method; one receipt per capture; batches verified again by a full and a staged inventory (389 COMPLETE, no problems). Fixed before closing: the stale whole-file pins (1e929fb) and the slow inventory (021bbbe). Recorded: PM-3 (Inconclusive), CH-MISS-3 (implausible time base), CH-MISS-4 (stale pins) in `pre-mortem.md`; four lessons in `lessons.md`. Risk: encounter-module outputs for the non-standard bosses are rendered but not compared with raw oracles (04.2–04.4). Report `3f2GVmrKdvBjzcNL` needs a guard before the three affected Horde cells close. Any package change stales every batch.
+- [x] Verdict is `CLOSE`
 
 ## Batch pipeline for Naxx (2026-12-14)
 
